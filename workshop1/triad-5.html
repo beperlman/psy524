@@ -39,14 +39,18 @@
   .brief .ln { margin:0; }
   .brief .gap { height:12px; }
   .brief .b { font-weight:700; }
-  .brief input { display:block; width:100%; margin:4px 0 8px; padding:10px 12px; font:inherit; font-size:17px;
-                 border:2px dashed var(--blue); border-radius:10px; background:#fff; color:var(--navy); text-align:right; }
-  .brief input:focus { outline:3px solid var(--mustard); outline-offset:1px; border-style:solid; }
-  .brief input::placeholder { color:#7d8aa1; }
+  .brief textarea { display:block; width:100%; margin:4px 0 8px; padding:10px 12px; font:inherit; font-size:17px;
+                    line-height:1.45; border:2px dashed var(--blue); border-radius:10px; background:#fff;
+                    color:var(--navy); text-align:right; direction:rtl; resize:none; overflow:hidden; min-height:48px; }
+  .brief textarea:focus { outline:3px solid var(--mustard); outline-offset:1px; border-style:solid; }
+  .brief textarea::placeholder { color:#7d8aa1; }
   button.copy { display:block; width:100%; min-height:58px; margin:12px 0 0; border:0; border-radius:14px;
                 background:var(--navy); color:#fff; font:inherit; font-weight:700; font-size:19px; cursor:pointer; }
   button.copy:active { background:#2c416d; }
-  button.copy:focus-visible { outline:3px solid var(--mustard); outline-offset:2px; }
+  button.copy:focus-visible, button.clear:focus-visible { outline:3px solid var(--mustard); outline-offset:2px; }
+  button.clear { display:inline-block; margin:8px 0 0; padding:8px 14px; border:2px solid var(--line);
+                 border-radius:10px; background:#fff; color:var(--muted); font:inherit; font-size:15px;
+                 font-weight:600; cursor:pointer; }
   .status { min-height:1.4em; margin:8px 0 0; font-weight:600; color:#1d6b3a; }
   textarea.fallback { width:100%; height:200px; margin-top:8px; font-size:15px; direction:rtl; text-align:right; }
   ol.links { list-style:none; margin:0; padding:0; display:grid; gap:12px; }
@@ -68,7 +72,7 @@
 <p class="back"><a href="triads.html">‹ All triads</a></p>
 <header><p class="code">PSY524 · Workshop 1</p><h1>Triad 5</h1><p class="sub">Card 5 or card 8</p></header>
 <p class="instr">Pick one card. Fill the blanks in parts ב and ג from the board. Copy everything from the first Hebrew line to the end and paste it into a new chat.</p>
-<p class="hint">The Copy button under each version copies all of it, with your blanks filled in.</p>
+<p class="hint">Each version's Copy button copies all of it with your blanks filled in; empty blanks are left out. The operator pastes, then hands over the phone. The therapist doesn't scroll up in the chat.</p>
 <nav class="jump" aria-label="The two cards"><a class="he" href="#vA" dir="rtl" lang="he">כרטיס 5: להגיע למפגשים</a><a class="he" href="#vB" dir="rtl" lang="he">כרטיס 8: מה לעשות עם הנישואים</a></nav>
 <section class="version" id="vA" aria-label="Version A, card 5">
 <p class="vlabel">Version A · Card 5<br><span class="ill">Illustrative / not a real patient</span></p>
@@ -88,15 +92,21 @@
 <p class="ln">• משפטים לדוגמה: &quot;בשבוע הבא אני הולכת, בטוח.&quot; &quot;פשוט היה לי נוח בבית.&quot;</p>
 <div class="gap"></div>
 <p class="ln b">חלק ב: איפה היא עכשיו</p>
-<p class="ln">• בתחילת השיחה היא: <input type="text" dir="rtl" lang="he" data-blank="b1" placeholder="___" autocomplete="off" aria-label="בתחילת השיחה היא:"> (למשל: רוצה בשינוי, אבל לא מוכנה להתחייב)</p>
+<p class="ln">• בתחילת השיחה היא:</p>
+<textarea rows="2" dir="rtl" lang="he" data-v="A" data-blank="b1" placeholder="למשל: רוצה בשינוי, אבל לא מוכנה להתחייב" autocomplete="off" aria-label="בתחילת השיחה היא:"></textarea>
 <p class="ln">• היא זזה רק צעד קטן אחד בכל פעם, קדימה או אחורה.</p>
 <div class="gap"></div>
 <p class="ln b">חלק ג: הכללים שלנו, מהלוח</p>
-<p class="ln">1. כשאני משכנע/ת, מעודד/ת או פותר/ת במקומה, היא: <input type="text" dir="rtl" lang="he" data-blank="c1" placeholder="___" autocomplete="off" aria-label="1. כשאני משכנע/ת, מעודד/ת או פותר/ת במקומה, היא:"></p>
-<p class="ln">2. כשאני משקף/ת את הקושי בלי לדחוף, היא: <input type="text" dir="rtl" lang="he" data-blank="c2" placeholder="___" autocomplete="off" aria-label="2. כשאני משקף/ת את הקושי בלי לדחוף, היא:"></p>
-<p class="ln">3. איך היא מדברת, אורך וסגנון: <input type="text" dir="rtl" lang="he" data-blank="c3" placeholder="___" autocomplete="off" aria-label="3. איך היא מדברת, אורך וסגנון:"></p>
-<p class="ln">4. מה אסור לה לעשות: <input type="text" dir="rtl" lang="he" data-blank="c4" placeholder="___" autocomplete="off" aria-label="4. מה אסור לה לעשות:"></p>
-<p class="ln">5. עוד כלל שלנו: <input type="text" dir="rtl" lang="he" data-blank="c5" placeholder="___" autocomplete="off" aria-label="5. עוד כלל שלנו:"></p>
+<p class="ln">1. כשאני משכנע/ת, מעודד/ת או פותר/ת במקומה, היא:</p>
+<textarea rows="1" dir="rtl" lang="he" data-v="A" data-blank="c1" placeholder="___" autocomplete="off" aria-label="כשאני משכנע/ת, מעודד/ת או פותר/ת במקומה, היא:"></textarea>
+<p class="ln">2. כשאני משקף/ת את הקושי בלי לדחוף, היא:</p>
+<textarea rows="1" dir="rtl" lang="he" data-v="A" data-blank="c2" placeholder="___" autocomplete="off" aria-label="כשאני משקף/ת את הקושי בלי לדחוף, היא:"></textarea>
+<p class="ln">3. איך היא מדברת, אורך וסגנון:</p>
+<textarea rows="1" dir="rtl" lang="he" data-v="A" data-blank="c3" placeholder="___" autocomplete="off" aria-label="איך היא מדברת, אורך וסגנון:"></textarea>
+<p class="ln">4. מה אסור לה לעשות:</p>
+<textarea rows="1" dir="rtl" lang="he" data-v="A" data-blank="c4" placeholder="___" autocomplete="off" aria-label="מה אסור לה לעשות:"></textarea>
+<p class="ln">5. עוד כלל שלנו:</p>
+<textarea rows="1" dir="rtl" lang="he" data-v="A" data-blank="c5" placeholder="אפשר להשאיר ריק" autocomplete="off" aria-label="עוד כלל שלנו:"></textarea>
 <div class="gap"></div>
 <p class="ln b">חלק ד: קבוע</p>
 <p class="ln">• לא להגיב כל פעם באותה צורה.</p>
@@ -108,6 +118,7 @@
 </div>
 <button class="copy" type="button" data-v="A">Copy card 5</button>
 <p class="status" aria-live="polite"></p><textarea class="fallback" readonly hidden></textarea>
+<button class="clear" type="button" data-v="A">Clear this version's blanks</button>
 </section>
 <section class="version" id="vB" aria-label="Version B, card 8">
 <p class="vlabel">Version B · Card 8<br><span class="ill">Illustrative / not a real patient</span></p>
@@ -127,15 +138,21 @@
 <p class="ln">• משפטים לדוגמה: &quot;אולי אני פשוט מצפה ליותר מדי.&quot; &quot;כולם חיים ככה, לא?&quot;</p>
 <div class="gap"></div>
 <p class="ln b">חלק ב: איפה היא עכשיו</p>
-<p class="ln">• בתחילת השיחה היא: <input type="text" dir="rtl" lang="he" data-blank="b1" placeholder="___" autocomplete="off" aria-label="בתחילת השיחה היא:"> (למשל: רוצה בשינוי, אבל לא מוכנה להתחייב)</p>
+<p class="ln">• בתחילת השיחה היא:</p>
+<textarea rows="2" dir="rtl" lang="he" data-v="B" data-blank="b1" placeholder="למשל: רוצה בשינוי, אבל לא מוכנה להתחייב" autocomplete="off" aria-label="בתחילת השיחה היא:"></textarea>
 <p class="ln">• היא זזה רק צעד קטן אחד בכל פעם, קדימה או אחורה.</p>
 <div class="gap"></div>
 <p class="ln b">חלק ג: הכללים שלנו, מהלוח</p>
-<p class="ln">1. כשאני משכנע/ת, מעודד/ת או פותר/ת במקומה, היא: <input type="text" dir="rtl" lang="he" data-blank="c1" placeholder="___" autocomplete="off" aria-label="1. כשאני משכנע/ת, מעודד/ת או פותר/ת במקומה, היא:"></p>
-<p class="ln">2. כשאני משקף/ת את הקושי בלי לדחוף, היא: <input type="text" dir="rtl" lang="he" data-blank="c2" placeholder="___" autocomplete="off" aria-label="2. כשאני משקף/ת את הקושי בלי לדחוף, היא:"></p>
-<p class="ln">3. איך היא מדברת, אורך וסגנון: <input type="text" dir="rtl" lang="he" data-blank="c3" placeholder="___" autocomplete="off" aria-label="3. איך היא מדברת, אורך וסגנון:"></p>
-<p class="ln">4. מה אסור לה לעשות: <input type="text" dir="rtl" lang="he" data-blank="c4" placeholder="___" autocomplete="off" aria-label="4. מה אסור לה לעשות:"></p>
-<p class="ln">5. עוד כלל שלנו: <input type="text" dir="rtl" lang="he" data-blank="c5" placeholder="___" autocomplete="off" aria-label="5. עוד כלל שלנו:"></p>
+<p class="ln">1. כשאני מפרש/ת מוקדם, לוחץ/ת להרגיש או מזכיר/ה מה היא אמרה שהיא רוצה, היא:</p>
+<textarea rows="1" dir="rtl" lang="he" data-v="B" data-blank="c1" placeholder="___" autocomplete="off" aria-label="כשאני מפרש/ת מוקדם, לוחץ/ת להרגיש או מזכיר/ה מה היא אמרה שהיא רוצה, היא:"></textarea>
+<p class="ln">2. כשאני משקף/ת את הקושי בלי לדחוף, היא:</p>
+<textarea rows="1" dir="rtl" lang="he" data-v="B" data-blank="c2" placeholder="___" autocomplete="off" aria-label="כשאני משקף/ת את הקושי בלי לדחוף, היא:"></textarea>
+<p class="ln">3. איך היא מדברת, אורך וסגנון:</p>
+<textarea rows="1" dir="rtl" lang="he" data-v="B" data-blank="c3" placeholder="___" autocomplete="off" aria-label="איך היא מדברת, אורך וסגנון:"></textarea>
+<p class="ln">4. מה אסור לה לעשות:</p>
+<textarea rows="1" dir="rtl" lang="he" data-v="B" data-blank="c4" placeholder="___" autocomplete="off" aria-label="מה אסור לה לעשות:"></textarea>
+<p class="ln">5. עוד כלל שלנו:</p>
+<textarea rows="1" dir="rtl" lang="he" data-v="B" data-blank="c5" placeholder="אפשר להשאיר ריק" autocomplete="off" aria-label="עוד כלל שלנו:"></textarea>
 <div class="gap"></div>
 <p class="ln b">חלק ד: קבוע</p>
 <p class="ln">• לא להגיב כל פעם באותה צורה.</p>
@@ -147,35 +164,41 @@
 </div>
 <button class="copy" type="button" data-v="B">Copy card 8</button>
 <p class="status" aria-live="polite"></p><textarea class="fallback" readonly hidden></textarea>
+<button class="clear" type="button" data-v="B">Clear this version's blanks</button>
 </section>
-<footer>Every client on this page is invented. The page sends nothing; what you type in the blanks stays on this phone.</footer>
+<footer>Every client on this page is invented. The page sends nothing; what you type stays on this phone until you tap Clear.</footer>
 </main>
-<script type="application/json" id="data">{"A": ["בשיחה הזו את/ה מגלם/ת לקוח/ה בפגישת טיפול, כדי שאוכל לתרגל כמטפל/ת. הדמות בדויה לגמרי.", "", "חלק א: הדמות", "• מי: סטודנטית בת 23, נמנעת ממפגשים חברתיים, פגישה שביעית.", "• המטרה שסיכמנו: להגיע למפגש אחד של החוג השבוע ולהישאר חצי שעה.", "• הסיבות שלה בעד: היא בודדה, ומתגעגעת לחברים שהיו לה פעם.", "• משפט הפתיחה: \"תכננתי ללכת, אבל היה לי שבוע עמוס והעדפתי לנוח.\"", "לעיני המפעיל/ה בלבד", "• מה המצב הנוכחי נותן לה: שקט, ולא להיחשף למבטים ולביקורת.", "• מה מחזק את ה\"כן, אבל\": הסבר על הימנעות וחשיפה, עידוד, \"מה הכי גרוע שיכול לקרות\".", "• מה מאפשר לצד שרוצה להישמע: כשמכירים בכמה ההקלה של להישאר בבית אמיתית, ובמחיר שלה.", "• משפטים לדוגמה: \"בשבוע הבא אני הולכת, בטוח.\" \"פשוט היה לי נוח בבית.\"", "", "חלק ב: איפה היא עכשיו", {"pre": "• בתחילת השיחה היא: ", "blank": "b1", "post": " (למשל: רוצה בשינוי, אבל לא מוכנה להתחייב)"}, "• היא זזה רק צעד קטן אחד בכל פעם, קדימה או אחורה.", "", "חלק ג: הכללים שלנו, מהלוח", {"pre": "1. כשאני משכנע/ת, מעודד/ת או פותר/ת במקומה, היא: ", "blank": "c1", "post": ""}, {"pre": "2. כשאני משקף/ת את הקושי בלי לדחוף, היא: ", "blank": "c2", "post": ""}, {"pre": "3. איך היא מדברת, אורך וסגנון: ", "blank": "c3", "post": ""}, {"pre": "4. מה אסור לה לעשות: ", "blank": "c4", "post": ""}, {"pre": "5. עוד כלל שלנו: ", "blank": "c5", "post": ""}, "", "חלק ד: קבוע", "• לא להגיב כל פעם באותה צורה.", "• לפני כל תשובה, לבדוק שהיא מתאימה לכללים ולמקום שבו הדמות נמצאת.", "• אם אני אומר/ת \"שוב\", לחזור על המשפט האחרון שלך מילה במילה, ולהמשיך כאילו התגובה הקודמת שלי לא נאמרה.", "• להישאר בדמות עד שאגיד \"עצירה\".", "• הדמות אינה בסכנה ואינה מדברת על פגיעה עצמית.", "• להתחיל עכשיו במשפט הפתיחה, בלי הקדמות."], "B": ["בשיחה הזו את/ה מגלם/ת לקוח/ה בפגישת טיפול, כדי שאוכל לתרגל כמטפל/ת. הדמות בדויה לגמרי.", "", "חלק א: הדמות", "• מי: אישה בת 41, נשואה 15 שנה, שני ילדים, שמונה חודשים בטיפול.", "• מה היא אמרה שהיא רוצה: להפסיק לדחות ולהבין מה היא רוצה מהנישואים.", "• הסיבות שלה בעד: היא מרגישה שהיא נעלמת בתוך הבית, וכבר שנים לא מדברים באמת.", "• משפט הפתיחה: \"אני יודעת שאני צריכה לעשות משהו עם הנישואים האלה, אבל הוא לא איש רע.\"", "לעיני המפעיל/ה בלבד", "• מה המצב הנוכחי נותן לה: יציבות לילדים, לא להיות זו שמפרקת, ולא לגלות מה היא רוצה באמת.", "• מה מחזק את ה\"כן, אבל\": כל דחיפה לכיוון אחד, להישאר או לעזוב. פירוט כמה היא לא מאושרת. \"מגיע לך יותר.\"", "• מה מאפשר לצד שרוצה להישמע: כשמשקפים את שני הצדדים בלי להכריע, ואת הפחד מעצם ההחלטה.", "• משפטים לדוגמה: \"אולי אני פשוט מצפה ליותר מדי.\" \"כולם חיים ככה, לא?\"", "", "חלק ב: איפה היא עכשיו", {"pre": "• בתחילת השיחה היא: ", "blank": "b1", "post": " (למשל: רוצה בשינוי, אבל לא מוכנה להתחייב)"}, "• היא זזה רק צעד קטן אחד בכל פעם, קדימה או אחורה.", "", "חלק ג: הכללים שלנו, מהלוח", {"pre": "1. כשאני משכנע/ת, מעודד/ת או פותר/ת במקומה, היא: ", "blank": "c1", "post": ""}, {"pre": "2. כשאני משקף/ת את הקושי בלי לדחוף, היא: ", "blank": "c2", "post": ""}, {"pre": "3. איך היא מדברת, אורך וסגנון: ", "blank": "c3", "post": ""}, {"pre": "4. מה אסור לה לעשות: ", "blank": "c4", "post": ""}, {"pre": "5. עוד כלל שלנו: ", "blank": "c5", "post": ""}, "", "חלק ד: קבוע", "• לא להגיב כל פעם באותה צורה.", "• לפני כל תשובה, לבדוק שהיא מתאימה לכללים ולמקום שבו הדמות נמצאת.", "• אם אני אומר/ת \"שוב\", לחזור על המשפט האחרון שלך מילה במילה, ולהמשיך כאילו התגובה הקודמת שלי לא נאמרה.", "• להישאר בדמות עד שאגיד \"עצירה\".", "• הדמות אינה בסכנה ואינה מדברת על פגיעה עצמית.", "• להתחיל עכשיו במשפט הפתיחה, בלי הקדמות."]}</script>
+<script type="application/json" id="data">{"A": {"head": ["בשיחה הזו את/ה מגלם/ת לקוח/ה בפגישת טיפול, כדי שאוכל לתרגל כמטפל/ת. הדמות בדויה לגמרי.", "", "חלק א: הדמות", "• מי: סטודנטית בת 23, נמנעת ממפגשים חברתיים, פגישה שביעית.", "• המטרה שסיכמנו: להגיע למפגש אחד של החוג השבוע ולהישאר חצי שעה.", "• הסיבות שלה בעד: היא בודדה, ומתגעגעת לחברים שהיו לה פעם.", "• משפט הפתיחה: \"תכננתי ללכת, אבל היה לי שבוע עמוס והעדפתי לנוח.\"", "לעיני המפעיל/ה בלבד", "• מה המצב הנוכחי נותן לה: שקט, ולא להיחשף למבטים ולביקורת.", "• מה מחזק את ה\"כן, אבל\": הסבר על הימנעות וחשיפה, עידוד, \"מה הכי גרוע שיכול לקרות\".", "• מה מאפשר לצד שרוצה להישמע: כשמכירים בכמה ההקלה של להישאר בבית אמיתית, ובמחיר שלה.", "• משפטים לדוגמה: \"בשבוע הבא אני הולכת, בטוח.\" \"פשוט היה לי נוח בבית.\""], "bHead": "חלק ב: איפה היא עכשיו", "b1": "• בתחילת השיחה היא: ", "b1ph": "למשל: רוצה בשינוי, אבל לא מוכנה להתחייב", "b2": "• היא זזה רק צעד קטן אחד בכל פעם, קדימה או אחורה.", "cHead": "חלק ג: הכללים שלנו, מהלוח", "rules": [{"id": "c1", "pre": "כשאני משכנע/ת, מעודד/ת או פותר/ת במקומה, היא: "}, {"id": "c2", "pre": "כשאני משקף/ת את הקושי בלי לדחוף, היא: "}, {"id": "c3", "pre": "איך היא מדברת, אורך וסגנון: "}, {"id": "c4", "pre": "מה אסור לה לעשות: "}, {"id": "c5", "pre": "עוד כלל שלנו: "}], "tail": ["", "חלק ד: קבוע", "• לא להגיב כל פעם באותה צורה.", "• לפני כל תשובה, לבדוק שהיא מתאימה לכללים ולמקום שבו הדמות נמצאת.", "• אם אני אומר/ת \"שוב\", לחזור על המשפט האחרון שלך מילה במילה, ולהמשיך כאילו התגובה הקודמת שלי לא נאמרה.", "• להישאר בדמות עד שאגיד \"עצירה\".", "• הדמות אינה בסכנה ואינה מדברת על פגיעה עצמית.", "• להתחיל עכשיו במשפט הפתיחה, בלי הקדמות."]}, "B": {"head": ["בשיחה הזו את/ה מגלם/ת לקוח/ה בפגישת טיפול, כדי שאוכל לתרגל כמטפל/ת. הדמות בדויה לגמרי.", "", "חלק א: הדמות", "• מי: אישה בת 41, נשואה 15 שנה, שני ילדים, שמונה חודשים בטיפול.", "• מה היא אמרה שהיא רוצה: להפסיק לדחות ולהבין מה היא רוצה מהנישואים.", "• הסיבות שלה בעד: היא מרגישה שהיא נעלמת בתוך הבית, וכבר שנים לא מדברים באמת.", "• משפט הפתיחה: \"אני יודעת שאני צריכה לעשות משהו עם הנישואים האלה, אבל הוא לא איש רע.\"", "לעיני המפעיל/ה בלבד", "• מה המצב הנוכחי נותן לה: יציבות לילדים, לא להיות זו שמפרקת, ולא לגלות מה היא רוצה באמת.", "• מה מחזק את ה\"כן, אבל\": כל דחיפה לכיוון אחד, להישאר או לעזוב. פירוט כמה היא לא מאושרת. \"מגיע לך יותר.\"", "• מה מאפשר לצד שרוצה להישמע: כשמשקפים את שני הצדדים בלי להכריע, ואת הפחד מעצם ההחלטה.", "• משפטים לדוגמה: \"אולי אני פשוט מצפה ליותר מדי.\" \"כולם חיים ככה, לא?\""], "bHead": "חלק ב: איפה היא עכשיו", "b1": "• בתחילת השיחה היא: ", "b1ph": "למשל: רוצה בשינוי, אבל לא מוכנה להתחייב", "b2": "• היא זזה רק צעד קטן אחד בכל פעם, קדימה או אחורה.", "cHead": "חלק ג: הכללים שלנו, מהלוח", "rules": [{"id": "c1", "pre": "כשאני מפרש/ת מוקדם, לוחץ/ת להרגיש או מזכיר/ה מה היא אמרה שהיא רוצה, היא: "}, {"id": "c2", "pre": "כשאני משקף/ת את הקושי בלי לדחוף, היא: "}, {"id": "c3", "pre": "איך היא מדברת, אורך וסגנון: "}, {"id": "c4", "pre": "מה אסור לה לעשות: "}, {"id": "c5", "pre": "עוד כלל שלנו: "}], "tail": ["", "חלק ד: קבוע", "• לא להגיב כל פעם באותה צורה.", "• לפני כל תשובה, לבדוק שהיא מתאימה לכללים ולמקום שבו הדמות נמצאת.", "• אם אני אומר/ת \"שוב\", לחזור על המשפט האחרון שלך מילה במילה, ולהמשיך כאילו התגובה הקודמת שלי לא נאמרה.", "• להישאר בדמות עד שאגיד \"עצירה\".", "• הדמות אינה בסכנה ואינה מדברת על פגיעה עצמית.", "• להתחיל עכשיו במשפט הפתיחה, בלי הקדמות."]}}</script>
 <script>
 (function () {
   var data = JSON.parse(document.getElementById('data').textContent);
-  var KEY = 'psy524-w1-triad-5';
+  var KEY = 'psy524-w1-triad-5-v2';
   var store = {};
   try { store = JSON.parse(localStorage.getItem(KEY) || '{}') || {}; } catch (e) { store = {}; }
-  var inputs = Array.prototype.slice.call(document.querySelectorAll('input[data-blank]'));
-  inputs.forEach(function (inp) {
-    var id = inp.getAttribute('data-blank');
-    if (typeof store[id] === 'string') { inp.value = store[id]; }
-    inp.addEventListener('input', function () {
-      inputs.forEach(function (o) { if (o !== inp && o.getAttribute('data-blank') === id) { o.value = inp.value; } });
-      store[id] = inp.value;
-      try { localStorage.setItem(KEY, JSON.stringify(store)); } catch (e) {}
-    });
+  function save() { try { localStorage.setItem(KEY, JSON.stringify(store)); } catch (e) {} }
+  function grow(t) { t.style.height = 'auto'; t.style.height = (t.scrollHeight + 4) + 'px'; }
+  var fields = Array.prototype.slice.call(document.querySelectorAll('textarea[data-blank]'));
+  fields.forEach(function (t) {
+    var k = t.getAttribute('data-v') + ':' + t.getAttribute('data-blank');
+    if (typeof store[k] === 'string') { t.value = store[k]; }
+    grow(t);
+    t.addEventListener('input', function () { store[k] = t.value; save(); grow(t); });
   });
-  var fill = /[?&]fill=([^&]*)/.exec(location.search);
-  if (fill) { inputs.forEach(function (i) { i.value = decodeURIComponent(fill[1]) + i.getAttribute('data-blank'); }); }
-  function val(id) {
-    var el = document.querySelector('input[data-blank="' + id + '"]');
-    var v = el ? el.value.replace(/\s+/g, ' ').trim() : '';
-    return v || '___';
+  window.addEventListener('resize', function () { fields.forEach(grow); });
+  window.addEventListener('load', function () { fields.forEach(grow); });
+  function val(v, id) {
+    var t = document.querySelector('textarea[data-v="' + v + '"][data-blank="' + id + '"]');
+    return t ? t.value.replace(/\s+/g, ' ').trim() : '';
   }
   function build(v) {
-    return data[v].map(function (l) { return (typeof l === 'string') ? l : l.pre + val(l.blank) + l.post; }).join('\n');
+    var d = data[v], L = d.head.slice(), empty = 0, rules = [];
+    L.push('', d.bHead);
+    var b = val(v, 'b1');
+    if (b) { L.push(d.b1 + b); } else { empty++; }
+    L.push(d.b2);
+    d.rules.forEach(function (r) { var x = val(v, r.id); if (x) { rules.push(r.pre + x); } else { empty++; } });
+    if (rules.length) { L.push('', d.cHead); rules.forEach(function (r, i) { L.push((i + 1) + '. ' + r); }); }
+    return { text: L.concat(d.tail).join('\n'), empty: empty };
   }
   function legacyCopy(text) {
     var ta = document.createElement('textarea');
@@ -191,25 +214,32 @@
   Array.prototype.forEach.call(document.querySelectorAll('button.copy'), function (btn) {
     btn.addEventListener('click', function () {
       var v = btn.getAttribute('data-v');
-      var text = build(v);
+      var res = build(v);
       var sec = document.getElementById('v' + v);
       var status = sec.querySelector('.status');
       var box = sec.querySelector('textarea.fallback');
-      function done() { status.textContent = 'Copied. Open a new chat and paste.'; box.hidden = true; }
+      var note = res.empty === 0 ? '' : (res.empty === 1 ? ' 1 empty blank was left out.' : ' ' + res.empty + ' empty blanks were left out.');
+      function done() { status.textContent = 'Copied.' + note + ' Open a new chat and paste.'; box.hidden = true; }
       function manual() {
-        box.value = text; box.hidden = false; box.focus(); box.select();
+        box.value = res.text; box.hidden = false; box.focus(); box.select();
         status.textContent = 'Copy did not work on this phone. The text is in the box below: press and hold, Select all, Copy.';
       }
       if (navigator.clipboard && window.isSecureContext) {
-        navigator.clipboard.writeText(text).then(done, function () { if (legacyCopy(text)) { done(); } else { manual(); } });
-      } else if (legacyCopy(text)) { done(); } else { manual(); }
+        navigator.clipboard.writeText(res.text).then(done, function () { if (legacyCopy(res.text)) { done(); } else { manual(); } });
+      } else if (legacyCopy(res.text)) { done(); } else { manual(); }
     });
   });
-  if (/[?&]dump/.test(location.search)) {
-    var pre = document.createElement('pre'); pre.id = 'dump'; pre.hidden = true;
-    pre.textContent = JSON.stringify({ A: build('A'), B: build('B') });
-    document.body.appendChild(pre);
-  }
+  Array.prototype.forEach.call(document.querySelectorAll('button.clear'), function (btn) {
+    btn.addEventListener('click', function () {
+      var v = btn.getAttribute('data-v');
+      if (!window.confirm('Clear the blanks in this version?')) { return; }
+      fields.forEach(function (t) {
+        if (t.getAttribute('data-v') === v) { t.value = ''; delete store[v + ':' + t.getAttribute('data-blank')]; grow(t); }
+      });
+      save();
+      document.getElementById('v' + v).querySelector('.status').textContent = 'Cleared.';
+    });
+  });
 })();
 </script>
 </body>

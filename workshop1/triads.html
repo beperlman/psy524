@@ -39,14 +39,18 @@
   .brief .ln { margin:0; }
   .brief .gap { height:12px; }
   .brief .b { font-weight:700; }
-  .brief input { display:block; width:100%; margin:4px 0 8px; padding:10px 12px; font:inherit; font-size:17px;
-                 border:2px dashed var(--blue); border-radius:10px; background:#fff; color:var(--navy); text-align:right; }
-  .brief input:focus { outline:3px solid var(--mustard); outline-offset:1px; border-style:solid; }
-  .brief input::placeholder { color:#7d8aa1; }
+  .brief textarea { display:block; width:100%; margin:4px 0 8px; padding:10px 12px; font:inherit; font-size:17px;
+                    line-height:1.45; border:2px dashed var(--blue); border-radius:10px; background:#fff;
+                    color:var(--navy); text-align:right; direction:rtl; resize:none; overflow:hidden; min-height:48px; }
+  .brief textarea:focus { outline:3px solid var(--mustard); outline-offset:1px; border-style:solid; }
+  .brief textarea::placeholder { color:#7d8aa1; }
   button.copy { display:block; width:100%; min-height:58px; margin:12px 0 0; border:0; border-radius:14px;
                 background:var(--navy); color:#fff; font:inherit; font-weight:700; font-size:19px; cursor:pointer; }
   button.copy:active { background:#2c416d; }
-  button.copy:focus-visible { outline:3px solid var(--mustard); outline-offset:2px; }
+  button.copy:focus-visible, button.clear:focus-visible { outline:3px solid var(--mustard); outline-offset:2px; }
+  button.clear { display:inline-block; margin:8px 0 0; padding:8px 14px; border:2px solid var(--line);
+                 border-radius:10px; background:#fff; color:var(--muted); font:inherit; font-size:15px;
+                 font-weight:600; cursor:pointer; }
   .status { min-height:1.4em; margin:8px 0 0; font-weight:600; color:#1d6b3a; }
   textarea.fallback { width:100%; height:200px; margin-top:8px; font-size:15px; direction:rtl; text-align:right; }
   ol.links { list-style:none; margin:0; padding:0; display:grid; gap:12px; }
