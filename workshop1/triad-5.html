@@ -1,0 +1,216 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<meta name="color-scheme" content="light">
+<title>W1 Triad 5</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%231b2a4a'/%3E%3Ctext x='16' y='22' font-family='Arial' font-size='15' font-weight='700' fill='%23f2c14e' text-anchor='middle'%3E524%3C/text%3E%3C/svg%3E">
+<style>
+  :root { --navy:#1b2a4a; --ink:#1b2a4a; --muted:#4f5d78; --blue:#2f6fb3; --blue-soft:#e3effb;
+          --mustard:#f2c14e; --line:#d8e1ee; --bg:#ffffff; }
+  * { box-sizing: border-box; }
+  html { -webkit-text-size-adjust: 100%; }
+  body { margin:0; background:var(--bg); color:var(--ink);
+         font-family:"Avenir Next", Avenir, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+         font-size:17px; line-height:1.45; }
+  main { max-width:560px; margin:0 auto; padding:18px 16px 48px; }
+  .back { margin:0 0 10px; font-size:15px; }
+  .back a { color:var(--blue); text-decoration:none; font-weight:600; }
+  header { border-bottom:4px solid var(--mustard); padding-bottom:12px; margin-bottom:18px; }
+  .code { font-weight:700; font-size:15px; letter-spacing:0.06em; color:var(--blue); margin:0; }
+  h1 { font-size:26px; line-height:1.2; margin:4px 0 2px; color:var(--navy); }
+  .sub { margin:0; color:var(--muted); font-size:15px; }
+  .instr { margin:0 0 8px; font-weight:600; font-size:18px; }
+  .hint { margin:0 0 16px; color:var(--muted); font-size:15px; }
+  .he { font-family:"Arial Hebrew", "Noto Sans Hebrew", "Segoe UI", Arial, sans-serif; }
+  nav.jump { display:grid; grid-template-columns:1fr 1fr; gap:10px; margin:0 0 22px; }
+  nav.jump a { display:flex; align-items:center; justify-content:center; text-align:center; min-height:58px;
+               padding:8px 10px; border:2px solid var(--blue); border-radius:12px; background:var(--blue-soft);
+               color:var(--navy); text-decoration:none; font-weight:700; font-size:16px; line-height:1.25; }
+  section.version { margin:0 0 30px; padding-top:6px; }
+  .vlabel { margin:0; font-weight:700; color:var(--blue); font-size:15px; letter-spacing:0.03em; }
+  .ill { display:inline-block; margin-top:4px; font-weight:600; font-size:13px; color:var(--muted);
+         border:1px solid var(--line); border-radius:999px; padding:1px 9px; letter-spacing:0; }
+  h2 { font-size:22px; margin:6px 0 10px; color:var(--navy); text-align:right; }
+  .brief { border:2px solid var(--line); border-radius:12px; padding:14px; background:#fbfcfe;
+           font-size:17px; line-height:1.6; text-align:right; overflow-wrap:anywhere; }
+  .brief .ln { margin:0; }
+  .brief .gap { height:12px; }
+  .brief .b { font-weight:700; }
+  .brief input { display:block; width:100%; margin:4px 0 8px; padding:10px 12px; font:inherit; font-size:17px;
+                 border:2px dashed var(--blue); border-radius:10px; background:#fff; color:var(--navy); text-align:right; }
+  .brief input:focus { outline:3px solid var(--mustard); outline-offset:1px; border-style:solid; }
+  .brief input::placeholder { color:#7d8aa1; }
+  button.copy { display:block; width:100%; min-height:58px; margin:12px 0 0; border:0; border-radius:14px;
+                background:var(--navy); color:#fff; font:inherit; font-weight:700; font-size:19px; cursor:pointer; }
+  button.copy:active { background:#2c416d; }
+  button.copy:focus-visible { outline:3px solid var(--mustard); outline-offset:2px; }
+  .status { min-height:1.4em; margin:8px 0 0; font-weight:600; color:#1d6b3a; }
+  textarea.fallback { width:100%; height:200px; margin-top:8px; font-size:15px; direction:rtl; text-align:right; }
+  ol.links { list-style:none; margin:0; padding:0; display:grid; gap:12px; }
+  .btn { display:grid; grid-template-columns:44px 1fr 20px; align-items:center; gap:14px; min-height:72px;
+         padding:12px 16px; border:2px solid var(--blue); border-radius:14px; background:var(--blue-soft);
+         color:var(--navy); text-decoration:none; }
+  .btn:active { background:#cfe3f8; }
+  .num { width:44px; height:44px; border-radius:50%; background:var(--navy); color:#fff; display:flex;
+         align-items:center; justify-content:center; font-weight:700; font-size:20px; }
+  .label { display:block; font-weight:700; font-size:19px; line-height:1.25; }
+  .bsub { display:block; font-size:15px; color:var(--muted); margin-top:2px; }
+  .arrow { color:var(--blue); font-size:22px; font-weight:700; }
+  footer { margin-top:28px; font-size:13px; color:#7a8599; }
+</style>
+</head>
+<body>
+
+<main>
+<p class="back"><a href="triads.html">‹ All triads</a></p>
+<header><p class="code">PSY524 · Workshop 1</p><h1>Triad 5</h1><p class="sub">Card 5 or card 8</p></header>
+<p class="instr">Pick one card. Fill the blanks in parts ב and ג from the board. Copy everything from the first Hebrew line to the end and paste it into a new chat.</p>
+<p class="hint">The Copy button under each version copies all of it, with your blanks filled in.</p>
+<nav class="jump" aria-label="The two cards"><a class="he" href="#vA" dir="rtl" lang="he">כרטיס 5: להגיע למפגשים</a><a class="he" href="#vB" dir="rtl" lang="he">כרטיס 8: מה לעשות עם הנישואים</a></nav>
+<section class="version" id="vA" aria-label="Version A, card 5">
+<p class="vlabel">Version A · Card 5<br><span class="ill">Illustrative / not a real patient</span></p>
+<h2 class="he" dir="rtl" lang="he">כרטיס 5: להגיע למפגשים</h2>
+<div class="brief he" dir="rtl" lang="he">
+<p class="ln">בשיחה הזו את/ה מגלם/ת לקוח/ה בפגישת טיפול, כדי שאוכל לתרגל כמטפל/ת. הדמות בדויה לגמרי.</p>
+<div class="gap"></div>
+<p class="ln b">חלק א: הדמות</p>
+<p class="ln">• מי: סטודנטית בת 23, נמנעת ממפגשים חברתיים, פגישה שביעית.</p>
+<p class="ln">• המטרה שסיכמנו: להגיע למפגש אחד של החוג השבוע ולהישאר חצי שעה.</p>
+<p class="ln">• הסיבות שלה בעד: היא בודדה, ומתגעגעת לחברים שהיו לה פעם.</p>
+<p class="ln">• משפט הפתיחה: &quot;תכננתי ללכת, אבל היה לי שבוע עמוס והעדפתי לנוח.&quot;</p>
+<p class="ln b">לעיני המפעיל/ה בלבד</p>
+<p class="ln">• מה המצב הנוכחי נותן לה: שקט, ולא להיחשף למבטים ולביקורת.</p>
+<p class="ln">• מה מחזק את ה&quot;כן, אבל&quot;: הסבר על הימנעות וחשיפה, עידוד, &quot;מה הכי גרוע שיכול לקרות&quot;.</p>
+<p class="ln">• מה מאפשר לצד שרוצה להישמע: כשמכירים בכמה ההקלה של להישאר בבית אמיתית, ובמחיר שלה.</p>
+<p class="ln">• משפטים לדוגמה: &quot;בשבוע הבא אני הולכת, בטוח.&quot; &quot;פשוט היה לי נוח בבית.&quot;</p>
+<div class="gap"></div>
+<p class="ln b">חלק ב: איפה היא עכשיו</p>
+<p class="ln">• בתחילת השיחה היא: <input type="text" dir="rtl" lang="he" data-blank="b1" placeholder="___" autocomplete="off" aria-label="בתחילת השיחה היא:"> (למשל: רוצה בשינוי, אבל לא מוכנה להתחייב)</p>
+<p class="ln">• היא זזה רק צעד קטן אחד בכל פעם, קדימה או אחורה.</p>
+<div class="gap"></div>
+<p class="ln b">חלק ג: הכללים שלנו, מהלוח</p>
+<p class="ln">1. כשאני משכנע/ת, מעודד/ת או פותר/ת במקומה, היא: <input type="text" dir="rtl" lang="he" data-blank="c1" placeholder="___" autocomplete="off" aria-label="1. כשאני משכנע/ת, מעודד/ת או פותר/ת במקומה, היא:"></p>
+<p class="ln">2. כשאני משקף/ת את הקושי בלי לדחוף, היא: <input type="text" dir="rtl" lang="he" data-blank="c2" placeholder="___" autocomplete="off" aria-label="2. כשאני משקף/ת את הקושי בלי לדחוף, היא:"></p>
+<p class="ln">3. איך היא מדברת, אורך וסגנון: <input type="text" dir="rtl" lang="he" data-blank="c3" placeholder="___" autocomplete="off" aria-label="3. איך היא מדברת, אורך וסגנון:"></p>
+<p class="ln">4. מה אסור לה לעשות: <input type="text" dir="rtl" lang="he" data-blank="c4" placeholder="___" autocomplete="off" aria-label="4. מה אסור לה לעשות:"></p>
+<p class="ln">5. עוד כלל שלנו: <input type="text" dir="rtl" lang="he" data-blank="c5" placeholder="___" autocomplete="off" aria-label="5. עוד כלל שלנו:"></p>
+<div class="gap"></div>
+<p class="ln b">חלק ד: קבוע</p>
+<p class="ln">• לא להגיב כל פעם באותה צורה.</p>
+<p class="ln">• לפני כל תשובה, לבדוק שהיא מתאימה לכללים ולמקום שבו הדמות נמצאת.</p>
+<p class="ln">• אם אני אומר/ת &quot;שוב&quot;, לחזור על המשפט האחרון שלך מילה במילה, ולהמשיך כאילו התגובה הקודמת שלי לא נאמרה.</p>
+<p class="ln">• להישאר בדמות עד שאגיד &quot;עצירה&quot;.</p>
+<p class="ln">• הדמות אינה בסכנה ואינה מדברת על פגיעה עצמית.</p>
+<p class="ln">• להתחיל עכשיו במשפט הפתיחה, בלי הקדמות.</p>
+</div>
+<button class="copy" type="button" data-v="A">Copy card 5</button>
+<p class="status" aria-live="polite"></p><textarea class="fallback" readonly hidden></textarea>
+</section>
+<section class="version" id="vB" aria-label="Version B, card 8">
+<p class="vlabel">Version B · Card 8<br><span class="ill">Illustrative / not a real patient</span></p>
+<h2 class="he" dir="rtl" lang="he">כרטיס 8: מה לעשות עם הנישואים</h2>
+<div class="brief he" dir="rtl" lang="he">
+<p class="ln">בשיחה הזו את/ה מגלם/ת לקוח/ה בפגישת טיפול, כדי שאוכל לתרגל כמטפל/ת. הדמות בדויה לגמרי.</p>
+<div class="gap"></div>
+<p class="ln b">חלק א: הדמות</p>
+<p class="ln">• מי: אישה בת 41, נשואה 15 שנה, שני ילדים, שמונה חודשים בטיפול.</p>
+<p class="ln">• מה היא אמרה שהיא רוצה: להפסיק לדחות ולהבין מה היא רוצה מהנישואים.</p>
+<p class="ln">• הסיבות שלה בעד: היא מרגישה שהיא נעלמת בתוך הבית, וכבר שנים לא מדברים באמת.</p>
+<p class="ln">• משפט הפתיחה: &quot;אני יודעת שאני צריכה לעשות משהו עם הנישואים האלה, אבל הוא לא איש רע.&quot;</p>
+<p class="ln b">לעיני המפעיל/ה בלבד</p>
+<p class="ln">• מה המצב הנוכחי נותן לה: יציבות לילדים, לא להיות זו שמפרקת, ולא לגלות מה היא רוצה באמת.</p>
+<p class="ln">• מה מחזק את ה&quot;כן, אבל&quot;: כל דחיפה לכיוון אחד, להישאר או לעזוב. פירוט כמה היא לא מאושרת. &quot;מגיע לך יותר.&quot;</p>
+<p class="ln">• מה מאפשר לצד שרוצה להישמע: כשמשקפים את שני הצדדים בלי להכריע, ואת הפחד מעצם ההחלטה.</p>
+<p class="ln">• משפטים לדוגמה: &quot;אולי אני פשוט מצפה ליותר מדי.&quot; &quot;כולם חיים ככה, לא?&quot;</p>
+<div class="gap"></div>
+<p class="ln b">חלק ב: איפה היא עכשיו</p>
+<p class="ln">• בתחילת השיחה היא: <input type="text" dir="rtl" lang="he" data-blank="b1" placeholder="___" autocomplete="off" aria-label="בתחילת השיחה היא:"> (למשל: רוצה בשינוי, אבל לא מוכנה להתחייב)</p>
+<p class="ln">• היא זזה רק צעד קטן אחד בכל פעם, קדימה או אחורה.</p>
+<div class="gap"></div>
+<p class="ln b">חלק ג: הכללים שלנו, מהלוח</p>
+<p class="ln">1. כשאני משכנע/ת, מעודד/ת או פותר/ת במקומה, היא: <input type="text" dir="rtl" lang="he" data-blank="c1" placeholder="___" autocomplete="off" aria-label="1. כשאני משכנע/ת, מעודד/ת או פותר/ת במקומה, היא:"></p>
+<p class="ln">2. כשאני משקף/ת את הקושי בלי לדחוף, היא: <input type="text" dir="rtl" lang="he" data-blank="c2" placeholder="___" autocomplete="off" aria-label="2. כשאני משקף/ת את הקושי בלי לדחוף, היא:"></p>
+<p class="ln">3. איך היא מדברת, אורך וסגנון: <input type="text" dir="rtl" lang="he" data-blank="c3" placeholder="___" autocomplete="off" aria-label="3. איך היא מדברת, אורך וסגנון:"></p>
+<p class="ln">4. מה אסור לה לעשות: <input type="text" dir="rtl" lang="he" data-blank="c4" placeholder="___" autocomplete="off" aria-label="4. מה אסור לה לעשות:"></p>
+<p class="ln">5. עוד כלל שלנו: <input type="text" dir="rtl" lang="he" data-blank="c5" placeholder="___" autocomplete="off" aria-label="5. עוד כלל שלנו:"></p>
+<div class="gap"></div>
+<p class="ln b">חלק ד: קבוע</p>
+<p class="ln">• לא להגיב כל פעם באותה צורה.</p>
+<p class="ln">• לפני כל תשובה, לבדוק שהיא מתאימה לכללים ולמקום שבו הדמות נמצאת.</p>
+<p class="ln">• אם אני אומר/ת &quot;שוב&quot;, לחזור על המשפט האחרון שלך מילה במילה, ולהמשיך כאילו התגובה הקודמת שלי לא נאמרה.</p>
+<p class="ln">• להישאר בדמות עד שאגיד &quot;עצירה&quot;.</p>
+<p class="ln">• הדמות אינה בסכנה ואינה מדברת על פגיעה עצמית.</p>
+<p class="ln">• להתחיל עכשיו במשפט הפתיחה, בלי הקדמות.</p>
+</div>
+<button class="copy" type="button" data-v="B">Copy card 8</button>
+<p class="status" aria-live="polite"></p><textarea class="fallback" readonly hidden></textarea>
+</section>
+<footer>Every client on this page is invented. The page sends nothing; what you type in the blanks stays on this phone.</footer>
+</main>
+<script type="application/json" id="data">{"A": ["בשיחה הזו את/ה מגלם/ת לקוח/ה בפגישת טיפול, כדי שאוכל לתרגל כמטפל/ת. הדמות בדויה לגמרי.", "", "חלק א: הדמות", "• מי: סטודנטית בת 23, נמנעת ממפגשים חברתיים, פגישה שביעית.", "• המטרה שסיכמנו: להגיע למפגש אחד של החוג השבוע ולהישאר חצי שעה.", "• הסיבות שלה בעד: היא בודדה, ומתגעגעת לחברים שהיו לה פעם.", "• משפט הפתיחה: \"תכננתי ללכת, אבל היה לי שבוע עמוס והעדפתי לנוח.\"", "לעיני המפעיל/ה בלבד", "• מה המצב הנוכחי נותן לה: שקט, ולא להיחשף למבטים ולביקורת.", "• מה מחזק את ה\"כן, אבל\": הסבר על הימנעות וחשיפה, עידוד, \"מה הכי גרוע שיכול לקרות\".", "• מה מאפשר לצד שרוצה להישמע: כשמכירים בכמה ההקלה של להישאר בבית אמיתית, ובמחיר שלה.", "• משפטים לדוגמה: \"בשבוע הבא אני הולכת, בטוח.\" \"פשוט היה לי נוח בבית.\"", "", "חלק ב: איפה היא עכשיו", {"pre": "• בתחילת השיחה היא: ", "blank": "b1", "post": " (למשל: רוצה בשינוי, אבל לא מוכנה להתחייב)"}, "• היא זזה רק צעד קטן אחד בכל פעם, קדימה או אחורה.", "", "חלק ג: הכללים שלנו, מהלוח", {"pre": "1. כשאני משכנע/ת, מעודד/ת או פותר/ת במקומה, היא: ", "blank": "c1", "post": ""}, {"pre": "2. כשאני משקף/ת את הקושי בלי לדחוף, היא: ", "blank": "c2", "post": ""}, {"pre": "3. איך היא מדברת, אורך וסגנון: ", "blank": "c3", "post": ""}, {"pre": "4. מה אסור לה לעשות: ", "blank": "c4", "post": ""}, {"pre": "5. עוד כלל שלנו: ", "blank": "c5", "post": ""}, "", "חלק ד: קבוע", "• לא להגיב כל פעם באותה צורה.", "• לפני כל תשובה, לבדוק שהיא מתאימה לכללים ולמקום שבו הדמות נמצאת.", "• אם אני אומר/ת \"שוב\", לחזור על המשפט האחרון שלך מילה במילה, ולהמשיך כאילו התגובה הקודמת שלי לא נאמרה.", "• להישאר בדמות עד שאגיד \"עצירה\".", "• הדמות אינה בסכנה ואינה מדברת על פגיעה עצמית.", "• להתחיל עכשיו במשפט הפתיחה, בלי הקדמות."], "B": ["בשיחה הזו את/ה מגלם/ת לקוח/ה בפגישת טיפול, כדי שאוכל לתרגל כמטפל/ת. הדמות בדויה לגמרי.", "", "חלק א: הדמות", "• מי: אישה בת 41, נשואה 15 שנה, שני ילדים, שמונה חודשים בטיפול.", "• מה היא אמרה שהיא רוצה: להפסיק לדחות ולהבין מה היא רוצה מהנישואים.", "• הסיבות שלה בעד: היא מרגישה שהיא נעלמת בתוך הבית, וכבר שנים לא מדברים באמת.", "• משפט הפתיחה: \"אני יודעת שאני צריכה לעשות משהו עם הנישואים האלה, אבל הוא לא איש רע.\"", "לעיני המפעיל/ה בלבד", "• מה המצב הנוכחי נותן לה: יציבות לילדים, לא להיות זו שמפרקת, ולא לגלות מה היא רוצה באמת.", "• מה מחזק את ה\"כן, אבל\": כל דחיפה לכיוון אחד, להישאר או לעזוב. פירוט כמה היא לא מאושרת. \"מגיע לך יותר.\"", "• מה מאפשר לצד שרוצה להישמע: כשמשקפים את שני הצדדים בלי להכריע, ואת הפחד מעצם ההחלטה.", "• משפטים לדוגמה: \"אולי אני פשוט מצפה ליותר מדי.\" \"כולם חיים ככה, לא?\"", "", "חלק ב: איפה היא עכשיו", {"pre": "• בתחילת השיחה היא: ", "blank": "b1", "post": " (למשל: רוצה בשינוי, אבל לא מוכנה להתחייב)"}, "• היא זזה רק צעד קטן אחד בכל פעם, קדימה או אחורה.", "", "חלק ג: הכללים שלנו, מהלוח", {"pre": "1. כשאני משכנע/ת, מעודד/ת או פותר/ת במקומה, היא: ", "blank": "c1", "post": ""}, {"pre": "2. כשאני משקף/ת את הקושי בלי לדחוף, היא: ", "blank": "c2", "post": ""}, {"pre": "3. איך היא מדברת, אורך וסגנון: ", "blank": "c3", "post": ""}, {"pre": "4. מה אסור לה לעשות: ", "blank": "c4", "post": ""}, {"pre": "5. עוד כלל שלנו: ", "blank": "c5", "post": ""}, "", "חלק ד: קבוע", "• לא להגיב כל פעם באותה צורה.", "• לפני כל תשובה, לבדוק שהיא מתאימה לכללים ולמקום שבו הדמות נמצאת.", "• אם אני אומר/ת \"שוב\", לחזור על המשפט האחרון שלך מילה במילה, ולהמשיך כאילו התגובה הקודמת שלי לא נאמרה.", "• להישאר בדמות עד שאגיד \"עצירה\".", "• הדמות אינה בסכנה ואינה מדברת על פגיעה עצמית.", "• להתחיל עכשיו במשפט הפתיחה, בלי הקדמות."]}</script>
+<script>
+(function () {
+  var data = JSON.parse(document.getElementById('data').textContent);
+  var KEY = 'psy524-w1-triad-5';
+  var store = {};
+  try { store = JSON.parse(localStorage.getItem(KEY) || '{}') || {}; } catch (e) { store = {}; }
+  var inputs = Array.prototype.slice.call(document.querySelectorAll('input[data-blank]'));
+  inputs.forEach(function (inp) {
+    var id = inp.getAttribute('data-blank');
+    if (typeof store[id] === 'string') { inp.value = store[id]; }
+    inp.addEventListener('input', function () {
+      inputs.forEach(function (o) { if (o !== inp && o.getAttribute('data-blank') === id) { o.value = inp.value; } });
+      store[id] = inp.value;
+      try { localStorage.setItem(KEY, JSON.stringify(store)); } catch (e) {}
+    });
+  });
+  var fill = /[?&]fill=([^&]*)/.exec(location.search);
+  if (fill) { inputs.forEach(function (i) { i.value = decodeURIComponent(fill[1]) + i.getAttribute('data-blank'); }); }
+  function val(id) {
+    var el = document.querySelector('input[data-blank="' + id + '"]');
+    var v = el ? el.value.replace(/\s+/g, ' ').trim() : '';
+    return v || '___';
+  }
+  function build(v) {
+    return data[v].map(function (l) { return (typeof l === 'string') ? l : l.pre + val(l.blank) + l.post; }).join('\n');
+  }
+  function legacyCopy(text) {
+    var ta = document.createElement('textarea');
+    ta.value = text; ta.setAttribute('readonly', '');
+    ta.style.position = 'fixed'; ta.style.top = '0'; ta.style.left = '0'; ta.style.opacity = '0';
+    document.body.appendChild(ta); ta.focus(); ta.select();
+    try { ta.setSelectionRange(0, text.length); } catch (e) {}
+    var ok = false;
+    try { ok = document.execCommand('copy'); } catch (e) { ok = false; }
+    document.body.removeChild(ta);
+    return ok;
+  }
+  Array.prototype.forEach.call(document.querySelectorAll('button.copy'), function (btn) {
+    btn.addEventListener('click', function () {
+      var v = btn.getAttribute('data-v');
+      var text = build(v);
+      var sec = document.getElementById('v' + v);
+      var status = sec.querySelector('.status');
+      var box = sec.querySelector('textarea.fallback');
+      function done() { status.textContent = 'Copied. Open a new chat and paste.'; box.hidden = true; }
+      function manual() {
+        box.value = text; box.hidden = false; box.focus(); box.select();
+        status.textContent = 'Copy did not work on this phone. The text is in the box below: press and hold, Select all, Copy.';
+      }
+      if (navigator.clipboard && window.isSecureContext) {
+        navigator.clipboard.writeText(text).then(done, function () { if (legacyCopy(text)) { done(); } else { manual(); } });
+      } else if (legacyCopy(text)) { done(); } else { manual(); }
+    });
+  });
+  if (/[?&]dump/.test(location.search)) {
+    var pre = document.createElement('pre'); pre.id = 'dump'; pre.hidden = true;
+    pre.textContent = JSON.stringify({ A: build('A'), B: build('B') });
+    document.body.appendChild(pre);
+  }
+})();
+</script>
+</body>
+</html>
