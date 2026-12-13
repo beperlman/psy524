@@ -1,0 +1,9 @@
+{
+  "endpoint": "https://wall-production-e2e4ae70.up.railway.app",
+  "boards": [
+    { "id": "mine", "question": "השיקוף שלי" },
+    { "id": "criteria", "question": "שיקוף טוב עושה ___" },
+    { "id": "judge", "question": "מי תפס את החלש?" },
+    { "id": "fifth", "question": "רק מטופל אמיתי יכול לומר לי ___" }
+  ]
+}

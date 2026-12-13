@@ -1,0 +1,320 @@
+<!doctype html>
+<html lang="he" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<meta name="color-scheme" content="light">
+<title>הקיר · PSY524</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%231b2a4a'/%3E%3Ctext x='16' y='22' font-family='Arial' font-size='15' font-weight='700' fill='%23f2c14e' text-anchor='middle'%3E524%3C/text%3E%3C/svg%3E">
+<style>
+  :root { --navy:#1b2a4a; --ink:#1b2a4a; --muted:#4f5d78; --blue:#2f6fb3; --blue-soft:#e3effb;
+          --mustard:#f2c14e; --line:#d8e1ee; --bg:#ffffff; --ok:#1d6b3a; --err:#9a3412; --pfs:34px; }
+  * { box-sizing:border-box; }
+  [hidden] { display:none !important; }
+  html { -webkit-text-size-adjust:100%; }
+  body { margin:0; background:var(--bg); color:var(--ink);
+         font-family:"Arial Hebrew", "Noto Sans Hebrew", "Segoe UI", Roboto, Arial, "Apple Color Emoji", "Segoe UI Emoji", "Noto Color Emoji", sans-serif;
+         font-size:17px; line-height:1.55; }
+  main { max-width:560px; margin:0 auto; padding:18px 16px 48px; }
+  header { border-bottom:4px solid var(--mustard); padding-bottom:12px; margin-bottom:16px; }
+  .code { margin:0; font-weight:700; font-size:15px; letter-spacing:0.06em; color:var(--blue);
+          font-family:"Avenir Next", Avenir, "Segoe UI", Roboto, Arial, sans-serif; }
+  h1 { font-size:26px; line-height:1.25; margin:4px 0 2px; color:var(--navy); }
+  textarea.in { display:block; width:100%; padding:10px 12px; font:inherit; font-size:17px; line-height:1.45;
+                border:2px solid var(--blue); border-radius:10px; background:#fff; color:var(--navy); resize:none;
+                overflow:hidden; min-height:80px; unicode-bidi:plaintext; }
+  .meta { display:flex; justify-content:flex-end; margin:4px 0 0; font-size:14px; color:var(--muted); }
+  .count.over { color:var(--err); font-weight:700; }
+  button.send { display:block; width:100%; min-height:56px; margin:8px 0 0; border:0; border-radius:14px;
+                background:var(--navy); color:#fff; font:inherit; font-weight:700; font-size:19px; cursor:pointer; }
+  button.send:active { background:#2c416d; }
+  button.send:disabled { opacity:0.6; }
+  button:focus-visible, a:focus-visible, textarea:focus-visible { outline:3px solid var(--mustard); outline-offset:2px; }
+  .status { min-height:1.4em; margin:8px 0 0; font-weight:700; color:var(--ok); }
+  .status.err { color:var(--err); }
+  .hint { margin:2px 0 0; color:var(--muted); font-size:14px; }
+  .net { margin:12px 0 0; padding:8px 12px; border-radius:10px; background:#fff4e5; color:var(--err); font-weight:700; font-size:15px; }
+  h2.wall { font-size:18px; margin:22px 0 8px; color:var(--navy); }
+  ol.posts { list-style:none; margin:0; padding:0; display:grid; gap:10px; }
+  li.post { border:2px solid var(--line); border-radius:14px; padding:10px 12px; background:#fbfcfe;
+            display:flex; gap:10px; align-items:flex-start; }
+  li.post.new { animation:pop 0.5s ease-out; }
+  @keyframes pop { from { opacity:0; transform:translateY(8px); } to { opacity:1; transform:none; } }
+  .n { flex:0 0 auto; min-width:28px; height:28px; padding:0 6px; border-radius:999px; background:var(--blue-soft); color:var(--blue);
+       font-weight:700; font-size:14px; display:flex; align-items:center; justify-content:center;
+       font-family:"Avenir Next", Avenir, "Segoe UI", Roboto, Arial, sans-serif; }
+  .txt { margin:0; flex:1 1 auto; white-space:pre-wrap; overflow-wrap:anywhere; unicode-bidi:plaintext; text-align:start; }
+  button.hide { flex:0 0 auto; border:2px solid var(--err); background:#fff; color:var(--err); border-radius:10px;
+                padding:3px 10px; font:inherit; font-weight:700; font-size:14px; cursor:pointer; }
+  .empty { color:var(--muted); margin:6px 0 0; }
+  .adminbar { margin:14px 0 0; padding:10px 12px; border:2px dashed var(--err); border-radius:12px;
+              display:flex; flex-wrap:wrap; gap:8px 14px; align-items:center; font-size:15px; }
+  .adminbar .label { font-weight:700; color:var(--err); }
+  button.danger { border:0; background:var(--err); color:#fff; border-radius:10px; padding:7px 14px; font:inherit;
+                  font-weight:700; font-size:15px; cursor:pointer; }
+  button.link, .adminbar a { background:none; border:0; padding:0; color:var(--blue); text-decoration:underline; font:inherit;
+                             font-size:15px; font-weight:700; cursor:pointer; }
+  #admin-status { font-weight:700; color:var(--ok); }
+  #admin-status.err { color:var(--err); }
+  nav.boards a.big { display:block; padding:18px; margin:0 0 6px; border:2px solid var(--blue); border-radius:14px;
+                     background:var(--blue-soft); color:var(--navy); text-decoration:none; font-weight:700; font-size:21px; }
+  nav.boards a.small { display:block; margin:0 0 14px; color:var(--blue); font-weight:700; font-size:15px; }
+
+  /* Classroom screen: ?view=projector */
+  body.proj main { max-width:none; padding:22px 32px 32px; }
+  body.proj header { margin-bottom:18px; }
+  body.proj .code { font-size:18px; }
+  body.proj h1 { font-size:48px; line-height:1.15; }
+  body.proj ol.posts { grid-template-columns:repeat(auto-fill, minmax(min(100%, 380px), 1fr)); gap:14px; }
+  body.proj li.post { font-size:var(--pfs); line-height:1.3; padding:14px 16px; border-width:3px; }
+  body.proj .n { min-width:calc(var(--pfs) * 0.95); height:calc(var(--pfs) * 0.95); font-size:calc(var(--pfs) * 0.5); }
+  body.proj h2.wall { display:none; }
+  body.proj .empty { font-size:28px; }
+</style>
+</head>
+<body>
+<main>
+  <header><p class="code"><span dir="ltr">PSY524</span> · הקיר</p><h1 id="q"></h1></header>
+
+  <section id="compose" hidden>
+    <textarea class="in" id="t" rows="3" dir="auto" placeholder="כתבו כאן" aria-labelledby="q"></textarea>
+    <div class="meta"><span class="count" id="count" dir="ltr">0/300</span></div>
+    <button class="send" type="button" id="send">שליחה</button>
+    <p class="status" id="status" aria-live="polite"></p>
+    <p class="hint">אנונימי. לא נשמר שם או פרט מזהה. אל תכתבו פרטים על מטופלים.</p>
+  </section>
+
+  <div class="adminbar" id="adminbar" hidden>
+    <span class="label">מצב ניהול</span>
+    <button class="danger" type="button" id="clear-board">ניקוי הלוח</button>
+    <a id="export" href="#" target="_blank" rel="noopener">הורדה (CSV)</a>
+    <button class="link" type="button" id="admin-exit">יציאה ממצב ניהול</button>
+    <span id="admin-status" aria-live="polite"></span>
+  </div>
+
+  <p class="net" id="net" hidden>אין חיבור כרגע. מנסים שוב.</p>
+  <h2 class="wall" id="wallh" hidden>על הקיר</h2>
+  <ol class="posts" id="posts"></ol>
+  <p class="empty" id="empty" hidden>עוד אין כאן כלום.</p>
+  <nav class="boards" id="boards" hidden></nav>
+</main>
+<script>
+(function () {
+  'use strict';
+  var MAX = 300;
+  var AKEY = 'psy524-wall-admin';
+  var qs = new URLSearchParams(location.search);
+  var boardId = (qs.get('board') || '').trim();
+  var proj = qs.get('view') === 'projector';
+  var adminKey = '';
+  if (qs.has('admin')) {
+    adminKey = qs.get('admin') || '';
+    try { sessionStorage.setItem(AKEY, adminKey); } catch (e) {}
+    qs.delete('admin');
+    var rest = qs.toString();
+    try { history.replaceState(null, '', location.pathname + (rest ? '?' + rest : '') + location.hash); } catch (e) {}
+  } else {
+    try { adminKey = sessionStorage.getItem(AKEY) || ''; } catch (e) {}
+  }
+  if (proj) { document.body.classList.add('proj'); }
+
+  function $(id) { return document.getElementById(id); }
+  var el = { q: $('q'), compose: $('compose'), t: $('t'), count: $('count'), send: $('send'), status: $('status'),
+             net: $('net'), wallh: $('wallh'), posts: $('posts'), empty: $('empty'), boards: $('boards'),
+             adminbar: $('adminbar'), clearBoard: $('clear-board'), exp: $('export'), adminExit: $('admin-exit'),
+             adminStatus: $('admin-status') };
+
+  var endpoint = '', boards = [], board = null;
+  var version = '', timer = null, inflight = false, failures = 0, firstRender = true, adminOk = null;
+  var items = new Map();
+  var POLL = proj ? 3000 : 5000;
+
+  function say(node, msg, isErr) { node.textContent = msg; node.classList.toggle('err', !!isErr); }
+  function chars(s) { return Array.from(s).length; }
+
+  function request(path, body) {
+    var ctl = ('AbortController' in window) ? new AbortController() : null;
+    var to = setTimeout(function () { if (ctl) { ctl.abort(); } }, 15000);
+    return fetch(endpoint + path, { method: 'POST', headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+                                    body: JSON.stringify(body), cache: 'no-store', signal: ctl ? ctl.signal : undefined })
+      .then(function (r) { clearTimeout(to); return r.json(); }, function (e) { clearTimeout(to); throw e; });
+  }
+
+  function showBoards(title) {
+    el.q.textContent = title;
+    el.boards.textContent = '';
+    boards.forEach(function (b) {
+      var a = document.createElement('a');
+      a.className = 'big'; a.href = '?board=' + encodeURIComponent(b.id); a.textContent = b.question;
+      el.boards.appendChild(a);
+      if (adminKey) {
+        var p = document.createElement('a');
+        p.className = 'small'; p.href = '?board=' + encodeURIComponent(b.id) + '&view=projector'; p.textContent = 'מסך הכיתה';
+        el.boards.appendChild(p);
+      }
+    });
+    el.boards.hidden = false;
+  }
+
+  function fit() {
+    if (!proj) { return; }
+    var root = document.documentElement, size = 34;
+    root.style.setProperty('--pfs', size + 'px');
+    while (size > 16 && root.scrollHeight > window.innerHeight + 2) { size -= 2; root.style.setProperty('--pfs', size + 'px'); }
+  }
+  window.addEventListener('resize', fit);
+
+  function render(list) {
+    var seen = new Set();
+    list.forEach(function (p, i) {
+      seen.add(p.id);
+      var li = items.get(p.id);
+      if (!li) {
+        li = document.createElement('li');
+        li.className = 'post' + (firstRender ? '' : ' new');
+        li.addEventListener('animationend', function () { li.classList.remove('new'); });
+        var n = document.createElement('span'); n.className = 'n'; li.appendChild(n);
+        var t = document.createElement('p'); t.className = 'txt'; t.dir = 'auto'; t.textContent = p.text; li.appendChild(t);
+        if (adminKey && adminOk !== false) {
+          var h = document.createElement('button');
+          h.type = 'button'; h.className = 'hide'; h.textContent = 'הסתר';
+          h.addEventListener('click', function () { hidePost(p.id, li, h); });
+          li.appendChild(h);
+        }
+        items.set(p.id, li);
+        el.posts.appendChild(li);
+      }
+      li.firstChild.textContent = String(i + 1);
+    });
+    items.forEach(function (li, id) { if (!seen.has(id)) { li.remove(); items.delete(id); } });
+    el.empty.hidden = list.length > 0;
+    firstRender = false;
+    fit();
+  }
+
+  function poll(now) {
+    clearTimeout(timer);
+    if (document.hidden && !now) { return; }
+    if (inflight) { timer = setTimeout(function () { poll(now); }, 500); return; }
+    inflight = true;
+    var ctl = ('AbortController' in window) ? new AbortController() : null;
+    var to = setTimeout(function () { if (ctl) { ctl.abort(); } }, 10000);
+    var url = endpoint + '/posts?board=' + encodeURIComponent(board.id) + (version ? '&v=' + encodeURIComponent(version) : '');
+    fetch(url, { cache: 'no-store', signal: ctl ? ctl.signal : undefined })
+      .then(function (r) { return r.json(); })
+      .then(function (d) {
+        clearTimeout(to); inflight = false;
+        if (!d || !d.ok) { throw new Error('bad reply'); }
+        failures = 0; el.net.hidden = true;
+        if (!d.same) { render(d.posts || []); }
+        version = d.v || '';
+        timer = setTimeout(poll, POLL + Math.floor(Math.random() * 800));
+      })
+      .catch(function () {
+        clearTimeout(to); inflight = false; failures++;
+        el.net.hidden = failures < 2;
+        timer = setTimeout(poll, Math.min(30000, POLL * Math.pow(2, Math.min(failures, 3))));
+      });
+  }
+  document.addEventListener('visibilitychange', function () { if (!document.hidden && board && endpoint) { poll(true); } });
+
+  function setupCompose() {
+    var DKEY = 'psy524-wall-draft-' + board.id;
+    try { el.t.value = localStorage.getItem(DKEY) || ''; } catch (e) {}
+    function grow() { el.t.style.height = 'auto'; el.t.style.height = (el.t.scrollHeight + 4) + 'px'; }
+    function count() { var n = chars(el.t.value.trim()); el.count.textContent = n + '/' + MAX; el.count.classList.toggle('over', n > MAX); }
+    el.t.addEventListener('input', function () {
+      try { localStorage.setItem(DKEY, el.t.value); } catch (e) {}
+      grow(); count();
+      if (el.status.classList.contains('err')) { say(el.status, '', false); }
+    });
+    window.addEventListener('load', grow);
+    el.compose.hidden = false;
+    grow(); count();
+    var okTimer = null;
+    el.send.addEventListener('click', function () {
+      var text = el.t.value.replace(/\r\n?/g, '\n').trim();
+      if (!text) { say(el.status, 'כתבו משהו קודם.', true); return; }
+      var n = chars(text);
+      if (n > MAX) { say(el.status, 'ארוך מדי: עד 300 תווים (כרגע ' + n + ').', true); return; }
+      el.send.disabled = true; say(el.status, '', false);
+      request('/posts', { board: board.id, text: text }).then(function (d) {
+        el.send.disabled = false;
+        if (d && d.ok) {
+          el.t.value = '';
+          try { localStorage.removeItem(DKEY); } catch (e) {}
+          grow(); count();
+          say(el.status, 'נשלח', false);
+          clearTimeout(okTimer);
+          okTimer = setTimeout(function () { if (el.status.textContent === 'נשלח') { say(el.status, '', false); } }, 4000);
+          version = ''; poll(true);
+        } else if (d && d.error === 'too_long') {
+          say(el.status, 'ארוך מדי: עד 300 תווים' + (d.length ? ' (כרגע ' + d.length + ').' : '.'), true);
+        } else if (d && d.error === 'empty') {
+          say(el.status, 'כתבו משהו קודם.', true);
+        } else {
+          say(el.status, 'השליחה לא עברה. נסו שוב.', true);
+        }
+      }, function () { el.send.disabled = false; say(el.status, 'השליחה לא עברה. נסו שוב.', true); });
+    });
+  }
+
+  function badKey() {
+    adminOk = false;
+    say(el.adminStatus, 'מפתח הניהול לא נכון.', true);
+    el.clearBoard.disabled = true;
+    Array.prototype.forEach.call(document.querySelectorAll('button.hide'), function (b) { b.remove(); });
+  }
+
+  function hidePost(id, li, btn) {
+    btn.disabled = true;
+    request('/admin', { key: adminKey, action: 'hide', board: board.id, id: id }).then(function (d) {
+      if (d && d.ok) { li.remove(); items.delete(id); version = ''; poll(true); }
+      else if (d && d.error === 'forbidden') { badKey(); }
+      else { btn.disabled = false; say(el.adminStatus, 'ההסתרה לא עברה.', true); }
+    }, function () { btn.disabled = false; say(el.adminStatus, 'ההסתרה לא עברה.', true); });
+  }
+
+  function setupAdmin() {
+    el.adminbar.hidden = false;
+    el.exp.href = endpoint + '/export.csv?board=' + encodeURIComponent(board.id) + '&key=' + encodeURIComponent(adminKey);
+    el.adminExit.addEventListener('click', function () {
+      try { sessionStorage.removeItem(AKEY); } catch (e) {}
+      location.reload();
+    });
+    request('/admin', { key: adminKey, action: 'check' }).then(function (d) {
+      if (d && d.ok) { adminOk = true; } else { badKey(); }
+    }, function () {});
+    el.clearBoard.addEventListener('click', function () {
+      if (!window.confirm('לנקות את כל הלוח?')) { return; }
+      el.clearBoard.disabled = true;
+      request('/admin', { key: adminKey, action: 'clear', board: board.id }).then(function (d) {
+        el.clearBoard.disabled = false;
+        if (d && d.ok) { say(el.adminStatus, 'הלוח נוקה.', false); version = ''; poll(true); }
+        else if (d && d.error === 'forbidden') { badKey(); }
+        else { say(el.adminStatus, 'הניקוי לא עבר. נסו שוב.', true); }
+      }, function () { el.clearBoard.disabled = false; say(el.adminStatus, 'הניקוי לא עבר. נסו שוב.', true); });
+    });
+  }
+
+  fetch('boards.json', { cache: 'no-store' })
+    .then(function (r) { if (!r.ok) { throw new Error('boards ' + r.status); } return r.json(); })
+    .then(function (cfg) {
+      endpoint = String(cfg.endpoint || '').replace(/\/+$/, '');
+      boards = Array.isArray(cfg.boards) ? cfg.boards : [];
+      if (!boardId) { showBoards('הקיר'); return; }
+      board = boards.filter(function (b) { return b.id === boardId; })[0] || null;
+      if (!board) { showBoards('אין לוח בשם הזה'); return; }
+      document.title = board.question + ' · הקיר';
+      el.q.textContent = board.question;
+      if (!endpoint) { el.compose.hidden = false; el.send.disabled = true; say(el.status, 'הקיר עוד לא מחובר.', true); return; }
+      if (!proj) { setupCompose(); el.wallh.hidden = false; }
+      if (adminKey) { setupAdmin(); }
+      poll(true);
+    })
+    .catch(function () { el.q.textContent = 'הדף לא נטען. רעננו את הדף.'; });
+})();
+</script>
+</body>
+</html>
