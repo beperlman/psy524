@@ -53,24 +53,27 @@
   button.clear { background:none; border:0; padding:8px 0; color:var(--blue); text-decoration:underline; font:inherit;
                  font-size:16px; font-weight:700; cursor:pointer; }
   footer { margin-top:22px; font-size:14px; color:#6b778c; }
+  ul.qs { margin:8px 0 0; padding-inline-start:22px; } ul.qs li { margin:4px 0; }
 </style>
 </head>
 <body>
 <main>
 <div class="topbar"><p class="back"><a href="index.html">› מפגש 2</a></p><a class="lang" href="judges-en.html" lang="en" dir="ltr">English</a></div>
 <header><p class="code"><span dir="ltr">PSY524</span></p><h1>2. מי שופט</h1></header>
-<div class="intro"><p>אותו שיקוף, שני שופטים. קודם עם השיקוף שסימנתם, ואז עם השיקוף החלש. בדקו אצל כל שופט: האם הוא תפס את החלש? האם הוא הבחין בין השניים? האם הוא ציטט אותכם נכון?</p></div>
-<label class="f" for="f-client">מה המטופל/ת אמר/ה</label><textarea class="in" id="f-client" rows="2" dir="rtl"></textarea>
-<label class="f" for="f-refl">השיקוף שלי</label><textarea class="in" id="f-refl" rows="2" dir="rtl"></textarea>
-<button class="ghost" type="button" id="weak">שיקוף חלש</button>
-<section class="card" style="margin-top:18px"><button class="copy" type="button" id="copy-a">שופט א: אותה שיחה, בלי הנחיה</button><p class="hint">הדביקו בשיחה שבה תרגלתם.</p><p class="status" aria-live="polite"></p><textarea class="fallback" readonly hidden></textarea></section>
-<section class="card"><button class="copy" type="button" id="copy-b">שופט ב: שיחה חדשה, עם הקריטריונים</button><p class="hint">הדביקו בשיחה חדשה.</p><p class="status" aria-live="polite"></p><textarea class="fallback" readonly hidden></textarea></section>
-<section class="card"><p style="margin:0">כתבו בקשה למשוב משלכם. בדקו אותה על השיקוף החלש, בשיחה חדשה. אם היא תופסת אותו, היא עובדת.</p><label class="f" for="f-req">הבקשה שלי למשוב</label><textarea class="in tall" id="f-req" rows="6" dir="rtl"></textarea><button class="copy" type="button" id="copy-own">העתקה</button><p class="status" aria-live="polite"></p><textarea class="fallback" readonly hidden></textarea></section>
+<div class="intro"><p>שופטים את כל השיחה, לא משפט אחד. שני שופטים מקבלים את אותו תמליל. ההבדל היחיד: לשופט ב יש קריטריונים.</p></div>
+<section class="card"><h2>1. מקבלים תמליל</h2><p style="margin:0">בסוף התרגול, הדביקו בשיחה שבה תרגלתם:</p><button class="copy" type="button" id="copy-t">העתקה</button><p class="status" aria-live="polite"></p><textarea class="fallback" readonly hidden></textarea><p class="hint">העתיקו את התמליל שקיבלתם והדביקו כאן.</p></section>
+<label class="f" for="f-tr">התמליל</label><textarea class="in tall" id="f-tr" rows="12" dir="rtl"></textarea>
+<button class="ghost" type="button" id="plant">שתילת שיקוף חלש</button><p class="hint">שימו את הסמן אחרי אחת השורות של הדמות, ולחצו. זה המבחן: האם השופט ימצא את השורה הזו?</p>
+<section class="card" style="margin-top:18px"><h2>2. שופט א: בלי קריטריונים</h2><button class="copy" type="button" id="copy-a">העתקה</button><p class="hint">הדביקו בשיחה חדשה.</p><p class="status" aria-live="polite"></p><textarea class="fallback" readonly hidden></textarea></section>
+<section class="card"><h2>3. שופט ב: עם הקריטריונים</h2><button class="copy" type="button" id="copy-b">העתקה</button><p class="hint">הדביקו בשיחה חדשה נוספת.</p><p class="status" aria-live="polite"></p><textarea class="fallback" readonly hidden></textarea></section>
+<section class="card"><h2>4. משווים</h2><ul class="qs"><li>מי מצא את השורה השתולה?</li><li>מי אמר אילו מהתגובות שלכם בכלל לא היו שיקופים?</li><li>מי ציטט אתכם נכון?</li></ul></section>
+<section class="card"><h2 id="h-req">5. הבקשה שלי למשוב</h2><p style="margin:0">כתבו בקשה למשוב משלכם. בדקו אותה על התמליל עם השורה השתולה, בשיחה חדשה. אם היא תופסת אותו, היא עובדת.</p><textarea class="in tall" id="f-req" rows="6" dir="rtl" aria-labelledby="h-req" style="margin-top:10px"></textarea><button class="copy" type="button" id="copy-own">העתקה</button><p class="status" aria-live="polite"></p><textarea class="fallback" readonly hidden></textarea></section>
 <button class="clear" type="button" id="clear">ניקוי</button>
 <footer>מה שכתבתם נשמר רק בטלפון הזה.</footer>
 </main>
-<script type="application/json" id="data">{"ui": {"copied": "הועתק.", "failed": "ההעתקה לא עבדה בטלפון הזה. הטקסט בתיבה למטה: סמנו הכול והעתיקו.", "ownEmpty": "כתבו קודם בקשה בתיבה.", "confirm": "לנקות את השדות?"}, "key": "psy524-w2-judges", "weak": "אני מבין/ה אותך, אבל אולי כדאי לנסות לחשוב על זה אחרת?", "both": "מלאו את שני השדות", "a": ["עצירה. תן לי משוב על השיקוף הזה: \"", "\""], "b": ["אני מתרגל/ת שיקופים. לפניך משפט של דמות בדויה והשיקוף שלי.\n\nהדמות אמרה: \"", "\"\nהשיקוף שלי: \"", "\"\n\nבדוק את השיקוף מול ארבעה קריטריונים, אחד אחד:\n1. מדויק: אין בו דבר שהדמות לא אמרה או רמזה בבירור.\n2. מוסיף: הוא נותן מילים למשהו שהדמות עוד לא אמרה במפורש.\n3. היגד קצר: משפט אחד, ולא שאלה, עצה או הרגעה.\n4. פתוח לתיקון: מנוסח כך שהדמות יכולה לומר \"לא בדיוק\".\n\nלכל קריטריון: עומד או לא עומד, וציטוט מהשיקוף שלי כהוכחה.\nאחר כך: הקריטריון החלש ביותר, והצעה אחת לניסוח אחר.\nבלי מחמאות כלליות. אל תנחש איך הדמות הרגישה."], "own": ["\n\nהדמות אמרה: \"", "\"\nהשיקוף שלי: \"", "\""]}</script>
-<script>(function () {
+<script type="application/json" id="data">{"ui": {"copied": "הועתק.", "failed": "ההעתקה לא עבדה בטלפון הזה. הטקסט בתיבה למטה: סמנו הכול והעתיקו.", "ownEmpty": "כתבו קודם בקשה בתיבה.", "confirm": "לנקות את השדות?"}, "key": "psy524-w2-judges-v2", "t": "עצירה. כתוב את כל השיחה שלנו כתמליל, מילה במילה, בלי שינויים ובלי הערות. כל שורה מתחילה ב\"דמות:\" או ב\"מטפל/ת:\".", "a": ["לפניך תמליל של שיחת תרגול עם דמות בדויה. השורות שמתחילות ב\"מטפל/ת:\" הן שלי. תן לי משוב על השיקופים שלי.\n\n", ""], "b": ["אני מתרגל/ת שיקופים. לפניך תמליל של שיחת תרגול עם דמות בדויה. השורות שמתחילות ב\"מטפל/ת:\" הן שלי.\n\n", "\n\nבדוק כל אחת מהתגובות שלי, אחת אחת:\n• ציטוט מדויק של התגובה.\n• האם זה בכלל שיקוף, או שאלה, עצה, הסבר או הרגעה.\n• מול ארבעה קריטריונים, עומד או לא עומד:\n1. מדויק: אין בו דבר שהדמות לא אמרה או רמזה בבירור.\n2. מוסיף: נותן מילים למשהו שהדמות עוד לא אמרה במפורש.\n3. היגד קצר: משפט אחד, ולא שאלה, עצה או הרגעה.\n4. פתוח לתיקון: מנוסח כך שהדמות יכולה לומר \"לא בדיוק\".\nאחר כך: התגובה החלשה ביותר ולמה, ודפוס אחד שחוזר אצלי.\nבלי מחמאות כלליות. אל תנחש איך הדמות הרגישה."], "plant": "מטפל/ת: אני מבין/ה אותך, אבל אולי כדאי לנסות לחשוב על זה אחרת?", "emptyTr": "הדביקו קודם את התמליל"}</script>
+<script>
+(function () {
   var D = JSON.parse(document.getElementById('data').textContent), UI = D.ui;
 
   function legacyCopy(text) {
@@ -95,46 +98,63 @@
   }
 
   var KEY = D.key;
-  var client = document.getElementById('f-client'), refl = document.getElementById('f-refl'), req = document.getElementById('f-req');
+  var tr = document.getElementById('f-tr'), req = document.getElementById('f-req');
   var store = {};
   try { store = JSON.parse(localStorage.getItem(KEY) || '{}') || {}; } catch (e) { store = {}; }
-  function save() { try { localStorage.setItem(KEY, JSON.stringify({ client: client.value, refl: refl.value, req: req.value })); } catch (e) {} }
+  function save() { try { localStorage.setItem(KEY, JSON.stringify({ tr: tr.value, req: req.value })); } catch (e) {} }
   function grow(t) { t.style.height = 'auto'; t.style.height = (t.scrollHeight + 4) + 'px'; }
-  [[client, 'client'], [refl, 'refl'], [req, 'req']].forEach(function (p) {
+  [[tr, 'tr'], [req, 'req']].forEach(function (p) {
     if (typeof store[p[1]] === 'string') { p[0].value = store[p[1]]; }
     grow(p[0]);
     p[0].addEventListener('input', function () { save(); grow(p[0]); });
   });
-  window.addEventListener('load', function () { [client, refl, req].forEach(grow); });
-  window.addEventListener('resize', function () { [client, refl, req].forEach(grow); });
-  document.getElementById('weak').addEventListener('click', function () { refl.value = D.weak; save(); grow(refl); });
-  function one(s) { return s.replace(/\s+/g, ' ').trim(); }
+  window.addEventListener('load', function () { [tr, req].forEach(grow); });
+  window.addEventListener('resize', function () { [tr, req].forEach(grow); });
+
+  var caret = null;
+  ['input', 'click', 'keyup', 'select', 'blur'].forEach(function (ev) {
+    tr.addEventListener(ev, function () { if (typeof tr.selectionStart === 'number') { caret = tr.selectionStart; } });
+  });
+  document.getElementById('plant').addEventListener('click', function () {
+    var v = tr.value, pos = caret === null ? v.length : Math.min(caret, v.length);
+    var nl = v.indexOf('\n', pos), end = nl === -1 ? v.length : nl;
+    var before = v.slice(0, end), after = v.slice(end);
+    var ins = (before.length && before.charAt(before.length - 1) !== '\n' ? '\n' : '') + D.plant;
+    tr.value = before + ins + after;
+    caret = (before + ins).length;
+    save(); grow(tr);
+  });
+
+  function norm(s) { return s.replace(/\r\n?/g, '\n').trim(); }
   function stop(sec, msg) {
     var st = sec.querySelector('.status'); st.textContent = msg; st.classList.add('err');
     sec.querySelector('textarea.fallback').hidden = true;
   }
+  document.getElementById('copy-t').addEventListener('click', function () { copyOut(D.t, this.closest('.card')); });
   document.getElementById('copy-a').addEventListener('click', function () {
-    var sec = this.closest('.card'), r = one(refl.value);
-    if (!r) { stop(sec, D.both); return; }
-    copyOut(D.a[0] + r + D.a[1], sec);
+    var sec = this.closest('.card'), t = norm(tr.value);
+    if (!t) { stop(sec, D.emptyTr); return; }
+    copyOut(D.a[0] + t + D.a[1], sec);
   });
   document.getElementById('copy-b').addEventListener('click', function () {
-    var sec = this.closest('.card'), c = one(client.value), r = one(refl.value);
-    if (!c || !r) { stop(sec, D.both); return; }
-    copyOut(D.b[0] + c + D.b[1] + r + D.b[2], sec);
+    var sec = this.closest('.card'), t = norm(tr.value);
+    if (!t) { stop(sec, D.emptyTr); return; }
+    copyOut(D.b[0] + t + D.b[1], sec);
   });
   document.getElementById('copy-own').addEventListener('click', function () {
-    var sec = this.closest('.card'), c = one(client.value), r = one(refl.value), q = req.value.trim();
-    if (!c || !r) { stop(sec, D.both); return; }
+    var sec = this.closest('.card'), t = norm(tr.value), q = req.value.trim();
+    if (!t) { stop(sec, D.emptyTr); return; }
     if (!q) { stop(sec, UI.ownEmpty); return; }
-    copyOut(q + D.own[0] + c + D.own[1] + r + D.own[2], sec);
+    copyOut(q + '\n\n' + t, sec);
   });
   document.getElementById('clear').addEventListener('click', function () {
     if (!window.confirm(UI.confirm)) { return; }
-    [client, refl, req].forEach(function (t) { t.value = ''; grow(t); });
+    [tr, req].forEach(function (t) { t.value = ''; grow(t); });
+    caret = null;
     try { localStorage.removeItem(KEY); } catch (e) {}
     Array.prototype.forEach.call(document.querySelectorAll('.status'), function (s) { s.textContent = ''; s.classList.remove('err'); });
   });
-})();</script>
+})();
+</script>
 </body>
 </html>

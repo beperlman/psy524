@@ -53,24 +53,27 @@
   button.clear { background:none; border:0; padding:8px 0; color:var(--blue); text-decoration:underline; font:inherit;
                  font-size:16px; font-weight:700; cursor:pointer; }
   footer { margin-top:22px; font-size:14px; color:#6b778c; }
+  ul.qs { margin:8px 0 0; padding-inline-start:22px; } ul.qs li { margin:4px 0; }
 </style>
 </head>
 <body>
 <main>
 <div class="topbar"><p class="back"><a href="index-en.html">‹ Workshop 2</a></p><a class="lang" href="judges.html" lang="he" dir="rtl">עברית</a></div>
 <header><p class="code"><span dir="ltr">PSY524</span></p><h1>2. Who judges</h1></header>
-<div class="intro"><p>Same reflection, two judges. First with the reflection you marked, then with the weak reflection. Check with each judge: did it catch the weak one? Did it tell the two apart? Did it quote you correctly?</p></div>
-<label class="f" for="f-client">What the client said</label><textarea class="in" id="f-client" rows="2" dir="ltr"></textarea>
-<label class="f" for="f-refl">My reflection</label><textarea class="in" id="f-refl" rows="2" dir="ltr"></textarea>
-<button class="ghost" type="button" id="weak">Weak reflection</button>
-<section class="card" style="margin-top:18px"><button class="copy" type="button" id="copy-a">Judge A: same chat, no guidance</button><p class="hint">Paste into the chat where you practiced.</p><p class="status" aria-live="polite"></p><textarea class="fallback" readonly hidden></textarea></section>
-<section class="card"><button class="copy" type="button" id="copy-b">Judge B: new chat, with the criteria</button><p class="hint">Paste into a new chat.</p><p class="status" aria-live="polite"></p><textarea class="fallback" readonly hidden></textarea></section>
-<section class="card"><p style="margin:0">Write a feedback request of your own. Test it on the weak reflection, in a new chat. If it catches it, it works.</p><label class="f" for="f-req">My feedback request</label><textarea class="in tall" id="f-req" rows="6" dir="ltr"></textarea><button class="copy" type="button" id="copy-own">Copy</button><p class="status" aria-live="polite"></p><textarea class="fallback" readonly hidden></textarea></section>
+<div class="intro"><p>Judge the whole conversation, not one sentence. Two judges get the same transcript. The only difference: Judge B has criteria.</p></div>
+<section class="card"><h2>1. Get a transcript</h2><p style="margin:0">At the end of your practice, paste into the chat where you practiced:</p><button class="copy" type="button" id="copy-t">Copy</button><p class="status" aria-live="polite"></p><textarea class="fallback" readonly hidden></textarea><p class="hint">Copy the transcript you get and paste it here.</p></section>
+<label class="f" for="f-tr">Transcript</label><textarea class="in tall" id="f-tr" rows="12" dir="ltr"></textarea>
+<button class="ghost" type="button" id="plant">Plant a weak reflection</button><p class="hint">Put the cursor after one of the character&#x27;s lines, then tap. This is the test: will the judge find this line?</p>
+<section class="card" style="margin-top:18px"><h2>2. Judge A: no criteria</h2><button class="copy" type="button" id="copy-a">Copy</button><p class="hint">Paste into a new chat.</p><p class="status" aria-live="polite"></p><textarea class="fallback" readonly hidden></textarea></section>
+<section class="card"><h2>3. Judge B: with the criteria</h2><button class="copy" type="button" id="copy-b">Copy</button><p class="hint">Paste into another new chat.</p><p class="status" aria-live="polite"></p><textarea class="fallback" readonly hidden></textarea></section>
+<section class="card"><h2>4. Compare</h2><ul class="qs"><li>Who found the planted line?</li><li>Who said which of your responses were not reflections at all?</li><li>Who quoted you correctly?</li></ul></section>
+<section class="card"><h2 id="h-req">5. My feedback request</h2><p style="margin:0">Write a feedback request of your own. Test it on the transcript with the planted line, in a new chat. If it catches it, it works.</p><textarea class="in tall" id="f-req" rows="6" dir="ltr" aria-labelledby="h-req" style="margin-top:10px"></textarea><button class="copy" type="button" id="copy-own">Copy</button><p class="status" aria-live="polite"></p><textarea class="fallback" readonly hidden></textarea></section>
 <button class="clear" type="button" id="clear">Clear</button>
 <footer>What you type is kept only on this phone.</footer>
 </main>
-<script type="application/json" id="data">{"ui": {"copied": "Copied.", "failed": "Copying didn't work on this phone. The text is in the box below: select all and copy.", "ownEmpty": "Write a request in the box first.", "confirm": "Clear the fields?"}, "key": "psy524-w2-judges-en", "weak": "I understand you, but maybe it's worth trying to think about it differently?", "both": "Fill in both fields", "a": ["Stop. Give me feedback on this reflection: \"", "\""], "b": ["I'm practicing reflections. Here are a line from an invented character and my reflection.\n\nThe character said: \"", "\"\nMy reflection: \"", "\"\n\nCheck the reflection against four criteria, one by one:\n1. Accurate: it contains nothing the character didn't say or clearly imply.\n2. Adds: it gives words to something the character hasn't yet said explicitly.\n3. Short statement: one sentence, and not a question, advice or reassurance.\n4. Open to correction: worded so the character can say \"not exactly\".\n\nFor each criterion: met or not met, with a quote from my reflection as evidence.\nThen: the weakest criterion, and one suggestion for different wording.\nNo general compliments. Don't guess how the character felt."], "own": ["\n\nThe character said: \"", "\"\nMy reflection: \"", "\""]}</script>
-<script>(function () {
+<script type="application/json" id="data">{"ui": {"copied": "Copied.", "failed": "Copying didn't work on this phone. The text is in the box below: select all and copy.", "ownEmpty": "Write a request in the box first.", "confirm": "Clear the fields?"}, "key": "psy524-w2-judges-en-v2", "t": "Stop. Write out our whole conversation as a transcript, word for word, with no changes and no comments. Every line starts with \"Character:\" or \"Therapist:\".", "a": ["Here is a transcript of a practice conversation with an invented character. The lines that start with \"Therapist:\" are mine. Give me feedback on my reflections.\n\n", ""], "b": ["I'm practicing reflections. Here is a transcript of a practice conversation with an invented character. The lines that start with \"Therapist:\" are mine.\n\n", "\n\nCheck each of my responses, one by one:\n• An exact quote of the response.\n• Is it a reflection at all, or a question, advice, an explanation or reassurance?\n• Against four criteria, met or not met:\n1. Accurate: it contains nothing the character didn't say or clearly imply.\n2. Adds: it gives words to something the character hasn't yet said explicitly.\n3. Short statement: one sentence, and not a question, advice or reassurance.\n4. Open to correction: worded so the character can say \"not exactly\".\nThen: my weakest response and why, and one pattern that keeps coming back in my responses.\nNo general compliments. Don't guess how the character felt."], "plant": "Therapist: I understand you, but maybe it's worth trying to think about it differently?", "emptyTr": "Paste the transcript first"}</script>
+<script>
+(function () {
   var D = JSON.parse(document.getElementById('data').textContent), UI = D.ui;
 
   function legacyCopy(text) {
@@ -95,46 +98,63 @@
   }
 
   var KEY = D.key;
-  var client = document.getElementById('f-client'), refl = document.getElementById('f-refl'), req = document.getElementById('f-req');
+  var tr = document.getElementById('f-tr'), req = document.getElementById('f-req');
   var store = {};
   try { store = JSON.parse(localStorage.getItem(KEY) || '{}') || {}; } catch (e) { store = {}; }
-  function save() { try { localStorage.setItem(KEY, JSON.stringify({ client: client.value, refl: refl.value, req: req.value })); } catch (e) {} }
+  function save() { try { localStorage.setItem(KEY, JSON.stringify({ tr: tr.value, req: req.value })); } catch (e) {} }
   function grow(t) { t.style.height = 'auto'; t.style.height = (t.scrollHeight + 4) + 'px'; }
-  [[client, 'client'], [refl, 'refl'], [req, 'req']].forEach(function (p) {
+  [[tr, 'tr'], [req, 'req']].forEach(function (p) {
     if (typeof store[p[1]] === 'string') { p[0].value = store[p[1]]; }
     grow(p[0]);
     p[0].addEventListener('input', function () { save(); grow(p[0]); });
   });
-  window.addEventListener('load', function () { [client, refl, req].forEach(grow); });
-  window.addEventListener('resize', function () { [client, refl, req].forEach(grow); });
-  document.getElementById('weak').addEventListener('click', function () { refl.value = D.weak; save(); grow(refl); });
-  function one(s) { return s.replace(/\s+/g, ' ').trim(); }
+  window.addEventListener('load', function () { [tr, req].forEach(grow); });
+  window.addEventListener('resize', function () { [tr, req].forEach(grow); });
+
+  var caret = null;
+  ['input', 'click', 'keyup', 'select', 'blur'].forEach(function (ev) {
+    tr.addEventListener(ev, function () { if (typeof tr.selectionStart === 'number') { caret = tr.selectionStart; } });
+  });
+  document.getElementById('plant').addEventListener('click', function () {
+    var v = tr.value, pos = caret === null ? v.length : Math.min(caret, v.length);
+    var nl = v.indexOf('\n', pos), end = nl === -1 ? v.length : nl;
+    var before = v.slice(0, end), after = v.slice(end);
+    var ins = (before.length && before.charAt(before.length - 1) !== '\n' ? '\n' : '') + D.plant;
+    tr.value = before + ins + after;
+    caret = (before + ins).length;
+    save(); grow(tr);
+  });
+
+  function norm(s) { return s.replace(/\r\n?/g, '\n').trim(); }
   function stop(sec, msg) {
     var st = sec.querySelector('.status'); st.textContent = msg; st.classList.add('err');
     sec.querySelector('textarea.fallback').hidden = true;
   }
+  document.getElementById('copy-t').addEventListener('click', function () { copyOut(D.t, this.closest('.card')); });
   document.getElementById('copy-a').addEventListener('click', function () {
-    var sec = this.closest('.card'), r = one(refl.value);
-    if (!r) { stop(sec, D.both); return; }
-    copyOut(D.a[0] + r + D.a[1], sec);
+    var sec = this.closest('.card'), t = norm(tr.value);
+    if (!t) { stop(sec, D.emptyTr); return; }
+    copyOut(D.a[0] + t + D.a[1], sec);
   });
   document.getElementById('copy-b').addEventListener('click', function () {
-    var sec = this.closest('.card'), c = one(client.value), r = one(refl.value);
-    if (!c || !r) { stop(sec, D.both); return; }
-    copyOut(D.b[0] + c + D.b[1] + r + D.b[2], sec);
+    var sec = this.closest('.card'), t = norm(tr.value);
+    if (!t) { stop(sec, D.emptyTr); return; }
+    copyOut(D.b[0] + t + D.b[1], sec);
   });
   document.getElementById('copy-own').addEventListener('click', function () {
-    var sec = this.closest('.card'), c = one(client.value), r = one(refl.value), q = req.value.trim();
-    if (!c || !r) { stop(sec, D.both); return; }
+    var sec = this.closest('.card'), t = norm(tr.value), q = req.value.trim();
+    if (!t) { stop(sec, D.emptyTr); return; }
     if (!q) { stop(sec, UI.ownEmpty); return; }
-    copyOut(q + D.own[0] + c + D.own[1] + r + D.own[2], sec);
+    copyOut(q + '\n\n' + t, sec);
   });
   document.getElementById('clear').addEventListener('click', function () {
     if (!window.confirm(UI.confirm)) { return; }
-    [client, refl, req].forEach(function (t) { t.value = ''; grow(t); });
+    [tr, req].forEach(function (t) { t.value = ''; grow(t); });
+    caret = null;
     try { localStorage.removeItem(KEY); } catch (e) {}
     Array.prototype.forEach.call(document.querySelectorAll('.status'), function (s) { s.textContent = ''; s.classList.remove('err'); });
   });
-})();</script>
+})();
+</script>
 </body>
 </html>
