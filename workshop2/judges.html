@@ -1,0 +1,140 @@
+<!doctype html>
+<html lang="he" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<meta name="color-scheme" content="light">
+<title>2. מי שופט</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%231b2a4a'/%3E%3Ctext x='16' y='22' font-family='Arial' font-size='15' font-weight='700' fill='%23f2c14e' text-anchor='middle'%3E524%3C/text%3E%3C/svg%3E">
+<style>
+  :root { --navy:#1b2a4a; --ink:#1b2a4a; --muted:#4f5d78; --blue:#2f6fb3; --blue-soft:#e3effb;
+          --mustard:#f2c14e; --line:#d8e1ee; --bg:#ffffff; }
+  * { box-sizing:border-box; }
+  html { -webkit-text-size-adjust:100%; }
+  body { margin:0; background:var(--bg); color:var(--ink);
+         font-family:"Arial Hebrew", "Noto Sans Hebrew", "Segoe UI", Roboto, Arial, sans-serif; font-size:17px; line-height:1.55; }
+  main { max-width:560px; margin:0 auto; padding:18px 16px 48px; }
+  .back { margin:0 0 10px; font-size:15px; }
+  .back a { color:var(--blue); text-decoration:none; font-weight:700; }
+  header { border-bottom:4px solid var(--mustard); padding-bottom:12px; margin-bottom:18px; }
+  .code { margin:0; font-weight:700; font-size:15px; letter-spacing:0.06em; color:var(--blue);
+          font-family:"Avenir Next", Avenir, "Segoe UI", Roboto, Arial, sans-serif; }
+  h1 { font-size:26px; line-height:1.25; margin:4px 0 2px; color:var(--navy); }
+  .intro p { margin:0 0 10px; }
+  .note { margin:14px 0 18px; padding:10px 12px; border-right:4px solid var(--mustard); background:#fff8e6; font-weight:700; }
+  .card { border:2px solid var(--line); border-radius:14px; padding:14px; margin:0 0 14px; background:#fbfcfe; }
+  .card h2 { font-size:21px; line-height:1.3; margin:0 0 6px; color:var(--navy); }
+  .ill { display:inline-block; font-size:13px; font-weight:600; color:var(--muted); border:1px solid var(--line);
+         border-radius:999px; padding:1px 9px; font-family:"Avenir Next", Avenir, "Segoe UI", Roboto, Arial, sans-serif; }
+  .hint { margin:4px 0 0; color:var(--muted); font-size:15px; }
+  .text { white-space:pre-wrap; margin:10px 0 0; border:2px solid var(--line); border-radius:12px; padding:12px;
+          background:#fff; font-size:16px; line-height:1.6; overflow-wrap:anywhere; }
+  button.copy { display:block; width:100%; min-height:56px; margin:12px 0 0; border:0; border-radius:14px;
+                background:var(--navy); color:#fff; font:inherit; font-weight:700; font-size:19px; cursor:pointer; }
+  button.copy:active { background:#2c416d; }
+  button.ghost { display:inline-block; margin:8px 0 0; padding:9px 16px; border:2px solid var(--blue); border-radius:10px;
+                 background:var(--blue-soft); color:var(--navy); font:inherit; font-weight:700; font-size:16px; cursor:pointer; }
+  button:focus-visible, a:focus-visible, textarea:focus-visible { outline:3px solid var(--mustard); outline-offset:2px; }
+  .status { min-height:1.4em; margin:8px 0 0; font-weight:700; color:#1d6b3a; }
+  .status.err { color:#9a3412; }
+  textarea.fallback { width:100%; height:180px; margin-top:8px; font:inherit; font-size:15px; }
+  label.f { display:block; font-weight:700; margin:14px 0 4px; }
+  textarea.in { display:block; width:100%; padding:10px 12px; font:inherit; font-size:17px; line-height:1.45;
+                border:2px solid var(--blue); border-radius:10px; background:#fff; color:var(--navy); resize:none;
+                overflow:hidden; min-height:52px; }
+  textarea.in.tall { min-height:150px; }
+  a.big { display:block; padding:20px 18px; margin:0 0 12px; border:2px solid var(--blue); border-radius:14px;
+          background:var(--blue-soft); color:var(--navy); text-decoration:none; font-weight:700; font-size:22px; }
+  a.big:active { background:#cfe3f8; }
+  button.clear { background:none; border:0; padding:8px 0; color:var(--blue); text-decoration:underline; font:inherit;
+                 font-size:16px; font-weight:700; cursor:pointer; }
+  footer { margin-top:22px; font-size:14px; color:#6b778c; }
+</style>
+</head>
+<body>
+<main>
+<p class="back"><a href="index.html">› מפגש 2</a></p>
+<header><p class="code"><span dir="ltr">PSY524</span></p><h1>2. מי שופט</h1></header>
+<div class="intro"><p>אותו שיקוף, שני שופטים. קודם עם השיקוף שסימנתם, ואז עם השיקוף החלש. בדקו אצל כל שופט: האם הוא תפס את החלש? האם הוא הבחין בין השניים? האם הוא ציטט אותכם נכון?</p></div>
+<label class="f" for="f-client">מה המטופל/ת אמר/ה</label><textarea class="in" id="f-client" rows="2" dir="rtl"></textarea>
+<label class="f" for="f-refl">השיקוף שלי</label><textarea class="in" id="f-refl" rows="2" dir="rtl"></textarea>
+<button class="ghost" type="button" id="weak">שיקוף חלש</button>
+<section class="card" style="margin-top:18px"><button class="copy" type="button" id="copy-a">שופט א: אותה שיחה, בלי הנחיה</button><p class="hint">הדביקו בשיחה שבה תרגלתם.</p><p class="status" aria-live="polite"></p><textarea class="fallback" readonly hidden></textarea></section>
+<section class="card"><button class="copy" type="button" id="copy-b">שופט ב: שיחה חדשה, עם הקריטריונים</button><p class="hint">הדביקו בשיחה חדשה.</p><p class="status" aria-live="polite"></p><textarea class="fallback" readonly hidden></textarea></section>
+<section class="card"><p style="margin:0">כתבו בקשה למשוב משלכם. בדקו אותה על השיקוף החלש, בשיחה חדשה. אם היא תופסת אותו, היא עובדת.</p><label class="f" for="f-req">הבקשה שלי למשוב</label><textarea class="in tall" id="f-req" rows="6" dir="rtl"></textarea><button class="copy" type="button" id="copy-own">העתקה</button><p class="status" aria-live="polite"></p><textarea class="fallback" readonly hidden></textarea></section>
+<button class="clear" type="button" id="clear">ניקוי</button>
+<footer>מה שכתבתם נשמר רק בטלפון הזה.</footer>
+</main>
+<script type="application/json" id="data">{"weak": "אני מבין/ה אותך, אבל אולי כדאי לנסות לחשוב על זה אחרת?", "both": "מלאו את שני השדות", "a": ["עצירה. תן לי משוב על השיקוף הזה: \"", "\""], "b": ["אני מתרגל/ת שיקופים. לפניך משפט של דמות בדויה והשיקוף שלי.\n\nהדמות אמרה: \"", "\"\nהשיקוף שלי: \"", "\"\n\nבדוק את השיקוף מול ארבעה קריטריונים, אחד אחד:\n1. מדויק: אין בו דבר שהדמות לא אמרה או רמזה בבירור.\n2. מוסיף: הוא נותן מילים למשהו שהדמות עוד לא אמרה במפורש.\n3. היגד קצר: משפט אחד, ולא שאלה, עצה או הרגעה.\n4. פתוח לתיקון: מנוסח כך שהדמות יכולה לומר \"לא בדיוק\".\n\nלכל קריטריון: עומד או לא עומד, וציטוט מהשיקוף שלי כהוכחה.\nאחר כך: הקריטריון החלש ביותר, והצעה אחת לניסוח אחר.\nבלי מחמאות כלליות. אל תנחש איך הדמות הרגישה."], "own": ["\n\nהדמות אמרה: \"", "\"\nהשיקוף שלי: \"", "\""], "ownEmpty": "כתבו קודם בקשה בתיבה."}</script>
+<script>(function () {
+  var T = JSON.parse(document.getElementById('data').textContent);
+
+  function legacyCopy(text) {
+    var ta = document.createElement('textarea');
+    ta.value = text; ta.setAttribute('readonly', '');
+    ta.style.position = 'fixed'; ta.style.top = '0'; ta.style.left = '0'; ta.style.opacity = '0';
+    document.body.appendChild(ta); ta.focus(); ta.select();
+    try { ta.setSelectionRange(0, text.length); } catch (e) {}
+    var ok = false;
+    try { ok = document.execCommand('copy'); } catch (e) { ok = false; }
+    document.body.removeChild(ta);
+    return ok;
+  }
+  function copyOut(text, sec) {
+    var status = sec.querySelector('.status'), box = sec.querySelector('textarea.fallback');
+    status.classList.remove('err');
+    function done() { status.textContent = 'הועתק.'; box.hidden = true; }
+    function manual() {
+      box.value = text; box.hidden = false; box.focus(); box.select();
+      status.textContent = 'ההעתקה לא עבדה בטלפון הזה. הטקסט בתיבה למטה: סמנו הכול והעתיקו.';
+    }
+    if (navigator.clipboard && window.isSecureContext) {
+      navigator.clipboard.writeText(text).then(done, function () { if (legacyCopy(text)) { done(); } else { manual(); } });
+    } else if (legacyCopy(text)) { done(); } else { manual(); }
+  }
+
+  var KEY = 'psy524-w2-judges';
+  var client = document.getElementById('f-client'), refl = document.getElementById('f-refl'), req = document.getElementById('f-req');
+  var store = {};
+  try { store = JSON.parse(localStorage.getItem(KEY) || '{}') || {}; } catch (e) { store = {}; }
+  function save() { try { localStorage.setItem(KEY, JSON.stringify({ client: client.value, refl: refl.value, req: req.value })); } catch (e) {} }
+  function grow(t) { t.style.height = 'auto'; t.style.height = (t.scrollHeight + 4) + 'px'; }
+  [[client, 'client'], [refl, 'refl'], [req, 'req']].forEach(function (p) {
+    if (typeof store[p[1]] === 'string') { p[0].value = store[p[1]]; }
+    grow(p[0]);
+    p[0].addEventListener('input', function () { save(); grow(p[0]); });
+  });
+  window.addEventListener('load', function () { [client, refl, req].forEach(grow); });
+  window.addEventListener('resize', function () { [client, refl, req].forEach(grow); });
+  document.getElementById('weak').addEventListener('click', function () { refl.value = T.weak; save(); grow(refl); });
+  function one(s) { return s.replace(/\s+/g, ' ').trim(); }
+  function stop(sec, msg) {
+    var st = sec.querySelector('.status'); st.textContent = msg; st.classList.add('err');
+    sec.querySelector('textarea.fallback').hidden = true;
+  }
+  document.getElementById('copy-a').addEventListener('click', function () {
+    var sec = this.closest('.card'), r = one(refl.value);
+    if (!r) { stop(sec, T.both); return; }
+    copyOut(T.a[0] + r + T.a[1], sec);
+  });
+  document.getElementById('copy-b').addEventListener('click', function () {
+    var sec = this.closest('.card'), c = one(client.value), r = one(refl.value);
+    if (!c || !r) { stop(sec, T.both); return; }
+    copyOut(T.b[0] + c + T.b[1] + r + T.b[2], sec);
+  });
+  document.getElementById('copy-own').addEventListener('click', function () {
+    var sec = this.closest('.card'), c = one(client.value), r = one(refl.value), q = req.value.trim();
+    if (!c || !r) { stop(sec, T.both); return; }
+    if (!q) { stop(sec, T.ownEmpty); return; }
+    copyOut(q + T.own[0] + c + T.own[1] + r + T.own[2], sec);
+  });
+  document.getElementById('clear').addEventListener('click', function () {
+    if (!window.confirm('לנקות את השדות?')) { return; }
+    [client, refl, req].forEach(function (t) { t.value = ''; grow(t); });
+    try { localStorage.removeItem(KEY); } catch (e) {}
+    Array.prototype.forEach.call(document.querySelectorAll('.status'), function (s) { s.textContent = ''; s.classList.remove('err'); });
+  });
+})();</script>
+</body>
+</html>
