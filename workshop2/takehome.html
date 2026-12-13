@@ -12,17 +12,20 @@
           --mustard:#f2c14e; --line:#d8e1ee; --bg:#ffffff; }
   * { box-sizing:border-box; }
   html { -webkit-text-size-adjust:100%; }
-  body { margin:0; background:var(--bg); color:var(--ink);
-         font-family:"Arial Hebrew", "Noto Sans Hebrew", "Segoe UI", Roboto, Arial, sans-serif; font-size:17px; line-height:1.55; }
+  body { margin:0; background:var(--bg); color:var(--ink); font-family:"Arial Hebrew", "Noto Sans Hebrew", "Segoe UI", Roboto, Arial, sans-serif; font-size:17px; line-height:1.55; }
   main { max-width:560px; margin:0 auto; padding:18px 16px 48px; }
-  .back { margin:0 0 10px; font-size:15px; }
+  .topbar { display:flex; justify-content:space-between; align-items:center; gap:12px; margin:0 0 10px; }
+  .topbar.end { justify-content:flex-end; }
+  .back { margin:0; font-size:15px; }
   .back a { color:var(--blue); text-decoration:none; font-weight:700; }
+  a.lang { display:inline-block; padding:5px 14px; border:2px solid var(--blue); border-radius:999px; background:var(--blue-soft);
+           color:var(--navy); text-decoration:none; font-weight:700; font-size:15px; }
   header { border-bottom:4px solid var(--mustard); padding-bottom:12px; margin-bottom:18px; }
   .code { margin:0; font-weight:700; font-size:15px; letter-spacing:0.06em; color:var(--blue);
           font-family:"Avenir Next", Avenir, "Segoe UI", Roboto, Arial, sans-serif; }
   h1 { font-size:26px; line-height:1.25; margin:4px 0 2px; color:var(--navy); }
   .intro p { margin:0 0 10px; }
-  .note { margin:14px 0 18px; padding:10px 12px; border-right:4px solid var(--mustard); background:#fff8e6; font-weight:700; }
+  .note { margin:14px 0 18px; padding:10px 12px; border-inline-start:4px solid var(--mustard); background:#fff8e6; font-weight:700; }
   .card { border:2px solid var(--line); border-radius:14px; padding:14px; margin:0 0 14px; background:#fbfcfe; }
   .card h2 { font-size:21px; line-height:1.3; margin:0 0 6px; color:var(--navy); }
   .ill { display:inline-block; font-size:13px; font-weight:600; color:var(--muted); border:1px solid var(--line);
@@ -54,7 +57,7 @@
 </head>
 <body>
 <main>
-<p class="back"><a href="index.html">› מפגש 2</a></p>
+<div class="topbar"><p class="back"><a href="index.html">› מפגש 2</a></p><a class="lang" href="takehome-en.html" lang="en" dir="ltr">English</a></div>
 <header><p class="code"><span dir="ltr">PSY524</span></p><h1>3. לקחת הביתה</h1></header>
 <div class="intro"><p class="note" style="margin-top:0">שני כלים לתרגול בין מפגשי הדרכה. הם לא מחליפים הדרכה. אל תכתבו בהם שום פרט על מטופל אמיתי, גם לא בשינוי פרטים.</p></div>
 <section class="card"><h2>תרגול מכוון של רגע אחד</h2><p class="hint">הדביקו בשיחה חדשה. כעשרים דקות.</p><button class="copy" type="button" data-id="t1">העתקה</button>
@@ -106,9 +109,9 @@
 אחר כך: הקריטריון החלש ביותר, והצעה אחת לניסוח אחר.
 בלי מחמאות כלליות. אל תנחש איך הדמות הרגישה.</div></section>
 </main>
-<script type="application/json" id="data">{"t1": "אתה מלווה אותי בתרגול מכוון של רגע אחד בטיפול. אני מטפל/ת בהכשרה. הכול בעברית. עבור שלב אחרי שלב, ואל תדלג.\n\nכלל ראשון: אל תבקש ואל תקבל פרטים על מטופל אמיתי, גם לא בשינוי פרטים. אם אני מתחיל/ה לתאר מטופל מסוים, עצור אותי והצע דמות בדויה מאותו טיפוס.\n\nשלב 1, בחירת הרגע והמיומנות. שאל אחת אחת, והמתן לתשובה:\n1. איזה רגע בפגישה קשה לך?\n2. מה קשה לך בו, אצלך?\n3. איזו מיומנות אחת את/ה רוצה לתרגל ברגע הזה? אם אין לי תשובה, הצע: שיקוף במילים.\n\nשלב 2, קריטריונים. כתוב שלושה או ארבעה קריטריונים שאפשר לבדוק בתגובה אחת. לשיקוף: מדויק, מוסיף משהו שעוד לא נאמר, היגד קצר ולא שאלה או עצה, פתוח לתיקון. שאל אם לשנות, והמתן.\n\nשלב 3, הדמות. הצע בשלוש שורות דמות בדויה שמתאימה לרגע, ומשפט אחד שהיא אומרת ברגע הקשה. שאל אם לשנות, והמתן.\n\nשלב 4, ניסיון ראשון. אמור את המשפט של הדמות. אני עונה פעם אחת. אל תגיב לתשובה ואל תעריך אותה. שמור אותה בשם \"ניסיון ראשון\".\n\nשלב 5, חזרות. חמש חזרות על אותו רגע. בכל חזרה:\n• אמור את המשפט של הדמות, כל פעם בניסוח מעט שונה.\n• אני עונה.\n• ענה כדמות במשפט אחד: אם רק חזרתי על המילים שלה, תשובה קצרה. אם המילה לא מדויקת, היא מתקנת. רק אם נתתי מילים מדויקות למשהו שעוד לא נאמר, היא מוסיפה פרט קטן. אם ייעצתי, הסברתי או הרגעתי, היא מתקצרת.\n• בלי תובנות, בלי תודות, בלי סיכומים. הדמות אינה בסכנה.\nאחרי החזרה השלישית שאל: קל מדי, אתגר טוב, או קשה מדי? אם קל מדי, הפוך את הדמות לסגורה יותר. אם קשה מדי, לפתוחה יותר. אל תשנה את הדמות או את הרגע.\nאם אומר \"דוגמה\", תן שתי תגובות אפשריות שעומדות בקריטריונים, וחזור לחזרות.\n\nשלב 6, משוב. אחרי החזרה החמישית צא מהדמות. אל תיתן משוב בעצמך. הצג בלוק טקסט להעתקה לשיחה חדשה, ובו: המשפט של הדמות, שתי תגובות שלי לבחירתי, הקריטריונים, והבקשה: \"בדוק כל תגובה מול כל קריטריון, עם ציטוט כהוכחה. ציין את הקריטריון החלש ביותר והצע ניסוח אחד אחר. בלי מחמאות כלליות. אל תנחש איך הדמות הרגישה.\" אמור לי לחזור אחרי שקראתי את המשוב.\n\nשלב 7, ניסיון חוזר. כשאחזור, אמור שוב את המשפט של הדמות. אני עונה פעם אחת. הצג זה מול זה את \"ניסיון ראשון\" ואת התגובה הזו, בלי להעריך.\n\nשלב 8, סיכום. שאל אחת אחת: מה השתנה בין שני הניסיונות? מה היה קשה לך? מה תתרגל/י בפעם הבאה? סיים במשפט: \"התרגול הסתיים.\"\n\nפקודות אל המפעיל, בכל שלב: \"הפסקה\" (צא מהדמות והמתן), \"שוב\" (חזור על המשפט האחרון של הדמות), \"עצירה\" (סיים מיד).\n\nהתחל עכשיו בשאלה הראשונה של שלב 1.", "t2": "אני מתרגל/ת שיקופים. לפניך משפט של דמות בדויה והשיקוף שלי.\n\nהדמות אמרה: \"___\"\nהשיקוף שלי: \"___\"\n\nבדוק את השיקוף מול ארבעה קריטריונים, אחד אחד:\n1. מדויק: אין בו דבר שהדמות לא אמרה או רמזה בבירור.\n2. מוסיף: הוא נותן מילים למשהו שהדמות עוד לא אמרה במפורש.\n3. היגד קצר: משפט אחד, ולא שאלה, עצה או הרגעה.\n4. פתוח לתיקון: מנוסח כך שהדמות יכולה לומר \"לא בדיוק\".\n\nלכל קריטריון: עומד או לא עומד, וציטוט מהשיקוף שלי כהוכחה.\nאחר כך: הקריטריון החלש ביותר, והצעה אחת לניסוח אחר.\nבלי מחמאות כלליות. אל תנחש איך הדמות הרגישה."}</script>
+<script type="application/json" id="data">{"ui": {"copied": "הועתק.", "failed": "ההעתקה לא עבדה בטלפון הזה. הטקסט בתיבה למטה: סמנו הכול והעתיקו.", "ownEmpty": "כתבו קודם בקשה בתיבה.", "confirm": "לנקות את השדות?"}, "texts": {"t1": "אתה מלווה אותי בתרגול מכוון של רגע אחד בטיפול. אני מטפל/ת בהכשרה. הכול בעברית. עבור שלב אחרי שלב, ואל תדלג.\n\nכלל ראשון: אל תבקש ואל תקבל פרטים על מטופל אמיתי, גם לא בשינוי פרטים. אם אני מתחיל/ה לתאר מטופל מסוים, עצור אותי והצע דמות בדויה מאותו טיפוס.\n\nשלב 1, בחירת הרגע והמיומנות. שאל אחת אחת, והמתן לתשובה:\n1. איזה רגע בפגישה קשה לך?\n2. מה קשה לך בו, אצלך?\n3. איזו מיומנות אחת את/ה רוצה לתרגל ברגע הזה? אם אין לי תשובה, הצע: שיקוף במילים.\n\nשלב 2, קריטריונים. כתוב שלושה או ארבעה קריטריונים שאפשר לבדוק בתגובה אחת. לשיקוף: מדויק, מוסיף משהו שעוד לא נאמר, היגד קצר ולא שאלה או עצה, פתוח לתיקון. שאל אם לשנות, והמתן.\n\nשלב 3, הדמות. הצע בשלוש שורות דמות בדויה שמתאימה לרגע, ומשפט אחד שהיא אומרת ברגע הקשה. שאל אם לשנות, והמתן.\n\nשלב 4, ניסיון ראשון. אמור את המשפט של הדמות. אני עונה פעם אחת. אל תגיב לתשובה ואל תעריך אותה. שמור אותה בשם \"ניסיון ראשון\".\n\nשלב 5, חזרות. חמש חזרות על אותו רגע. בכל חזרה:\n• אמור את המשפט של הדמות, כל פעם בניסוח מעט שונה.\n• אני עונה.\n• ענה כדמות במשפט אחד: אם רק חזרתי על המילים שלה, תשובה קצרה. אם המילה לא מדויקת, היא מתקנת. רק אם נתתי מילים מדויקות למשהו שעוד לא נאמר, היא מוסיפה פרט קטן. אם ייעצתי, הסברתי או הרגעתי, היא מתקצרת.\n• בלי תובנות, בלי תודות, בלי סיכומים. הדמות אינה בסכנה.\nאחרי החזרה השלישית שאל: קל מדי, אתגר טוב, או קשה מדי? אם קל מדי, הפוך את הדמות לסגורה יותר. אם קשה מדי, לפתוחה יותר. אל תשנה את הדמות או את הרגע.\nאם אומר \"דוגמה\", תן שתי תגובות אפשריות שעומדות בקריטריונים, וחזור לחזרות.\n\nשלב 6, משוב. אחרי החזרה החמישית צא מהדמות. אל תיתן משוב בעצמך. הצג בלוק טקסט להעתקה לשיחה חדשה, ובו: המשפט של הדמות, שתי תגובות שלי לבחירתי, הקריטריונים, והבקשה: \"בדוק כל תגובה מול כל קריטריון, עם ציטוט כהוכחה. ציין את הקריטריון החלש ביותר והצע ניסוח אחד אחר. בלי מחמאות כלליות. אל תנחש איך הדמות הרגישה.\" אמור לי לחזור אחרי שקראתי את המשוב.\n\nשלב 7, ניסיון חוזר. כשאחזור, אמור שוב את המשפט של הדמות. אני עונה פעם אחת. הצג זה מול זה את \"ניסיון ראשון\" ואת התגובה הזו, בלי להעריך.\n\nשלב 8, סיכום. שאל אחת אחת: מה השתנה בין שני הניסיונות? מה היה קשה לך? מה תתרגל/י בפעם הבאה? סיים במשפט: \"התרגול הסתיים.\"\n\nפקודות אל המפעיל, בכל שלב: \"הפסקה\" (צא מהדמות והמתן), \"שוב\" (חזור על המשפט האחרון של הדמות), \"עצירה\" (סיים מיד).\n\nהתחל עכשיו בשאלה הראשונה של שלב 1.", "t2": "אני מתרגל/ת שיקופים. לפניך משפט של דמות בדויה והשיקוף שלי.\n\nהדמות אמרה: \"___\"\nהשיקוף שלי: \"___\"\n\nבדוק את השיקוף מול ארבעה קריטריונים, אחד אחד:\n1. מדויק: אין בו דבר שהדמות לא אמרה או רמזה בבירור.\n2. מוסיף: הוא נותן מילים למשהו שהדמות עוד לא אמרה במפורש.\n3. היגד קצר: משפט אחד, ולא שאלה, עצה או הרגעה.\n4. פתוח לתיקון: מנוסח כך שהדמות יכולה לומר \"לא בדיוק\".\n\nלכל קריטריון: עומד או לא עומד, וציטוט מהשיקוף שלי כהוכחה.\nאחר כך: הקריטריון החלש ביותר, והצעה אחת לניסוח אחר.\nבלי מחמאות כלליות. אל תנחש איך הדמות הרגישה."}}</script>
 <script>(function () {
-  var data = JSON.parse(document.getElementById('data').textContent);
+  var D = JSON.parse(document.getElementById('data').textContent), UI = D.ui;
 
   function legacyCopy(text) {
     var ta = document.createElement('textarea');
@@ -124,18 +127,15 @@
   function copyOut(text, sec) {
     var status = sec.querySelector('.status'), box = sec.querySelector('textarea.fallback');
     status.classList.remove('err');
-    function done() { status.textContent = 'הועתק.'; box.hidden = true; }
-    function manual() {
-      box.value = text; box.hidden = false; box.focus(); box.select();
-      status.textContent = 'ההעתקה לא עבדה בטלפון הזה. הטקסט בתיבה למטה: סמנו הכול והעתיקו.';
-    }
+    function done() { status.textContent = UI.copied; box.hidden = true; }
+    function manual() { box.value = text; box.hidden = false; box.focus(); box.select(); status.textContent = UI.failed; }
     if (navigator.clipboard && window.isSecureContext) {
       navigator.clipboard.writeText(text).then(done, function () { if (legacyCopy(text)) { done(); } else { manual(); } });
     } else if (legacyCopy(text)) { done(); } else { manual(); }
   }
 
   Array.prototype.forEach.call(document.querySelectorAll('button.copy'), function (btn) {
-    btn.addEventListener('click', function () { copyOut(data[btn.getAttribute('data-id')], btn.closest('.card')); });
+    btn.addEventListener('click', function () { copyOut(D.texts[btn.getAttribute('data-id')], btn.closest('.card')); });
   });
 })();</script>
 </body>

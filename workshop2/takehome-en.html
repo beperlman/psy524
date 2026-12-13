@@ -1,0 +1,142 @@
+<!doctype html>
+<html lang="en" dir="ltr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<meta name="color-scheme" content="light">
+<title>3. Take home</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%231b2a4a'/%3E%3Ctext x='16' y='22' font-family='Arial' font-size='15' font-weight='700' fill='%23f2c14e' text-anchor='middle'%3E524%3C/text%3E%3C/svg%3E">
+<style>
+  :root { --navy:#1b2a4a; --ink:#1b2a4a; --muted:#4f5d78; --blue:#2f6fb3; --blue-soft:#e3effb;
+          --mustard:#f2c14e; --line:#d8e1ee; --bg:#ffffff; }
+  * { box-sizing:border-box; }
+  html { -webkit-text-size-adjust:100%; }
+  body { margin:0; background:var(--bg); color:var(--ink); font-family:"Avenir Next", Avenir, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif; font-size:17px; line-height:1.55; }
+  main { max-width:560px; margin:0 auto; padding:18px 16px 48px; }
+  .topbar { display:flex; justify-content:space-between; align-items:center; gap:12px; margin:0 0 10px; }
+  .topbar.end { justify-content:flex-end; }
+  .back { margin:0; font-size:15px; }
+  .back a { color:var(--blue); text-decoration:none; font-weight:700; }
+  a.lang { display:inline-block; padding:5px 14px; border:2px solid var(--blue); border-radius:999px; background:var(--blue-soft);
+           color:var(--navy); text-decoration:none; font-weight:700; font-size:15px; }
+  header { border-bottom:4px solid var(--mustard); padding-bottom:12px; margin-bottom:18px; }
+  .code { margin:0; font-weight:700; font-size:15px; letter-spacing:0.06em; color:var(--blue);
+          font-family:"Avenir Next", Avenir, "Segoe UI", Roboto, Arial, sans-serif; }
+  h1 { font-size:26px; line-height:1.25; margin:4px 0 2px; color:var(--navy); }
+  .intro p { margin:0 0 10px; }
+  .note { margin:14px 0 18px; padding:10px 12px; border-inline-start:4px solid var(--mustard); background:#fff8e6; font-weight:700; }
+  .card { border:2px solid var(--line); border-radius:14px; padding:14px; margin:0 0 14px; background:#fbfcfe; }
+  .card h2 { font-size:21px; line-height:1.3; margin:0 0 6px; color:var(--navy); }
+  .ill { display:inline-block; font-size:13px; font-weight:600; color:var(--muted); border:1px solid var(--line);
+         border-radius:999px; padding:1px 9px; font-family:"Avenir Next", Avenir, "Segoe UI", Roboto, Arial, sans-serif; }
+  .hint { margin:4px 0 0; color:var(--muted); font-size:15px; }
+  .text { white-space:pre-wrap; margin:10px 0 0; border:2px solid var(--line); border-radius:12px; padding:12px;
+          background:#fff; font-size:16px; line-height:1.6; overflow-wrap:anywhere; }
+  button.copy { display:block; width:100%; min-height:56px; margin:12px 0 0; border:0; border-radius:14px;
+                background:var(--navy); color:#fff; font:inherit; font-weight:700; font-size:19px; cursor:pointer; }
+  button.copy:active { background:#2c416d; }
+  button.ghost { display:inline-block; margin:8px 0 0; padding:9px 16px; border:2px solid var(--blue); border-radius:10px;
+                 background:var(--blue-soft); color:var(--navy); font:inherit; font-weight:700; font-size:16px; cursor:pointer; }
+  button:focus-visible, a:focus-visible, textarea:focus-visible { outline:3px solid var(--mustard); outline-offset:2px; }
+  .status { min-height:1.4em; margin:8px 0 0; font-weight:700; color:#1d6b3a; }
+  .status.err { color:#9a3412; }
+  textarea.fallback { width:100%; height:180px; margin-top:8px; font:inherit; font-size:15px; }
+  label.f { display:block; font-weight:700; margin:14px 0 4px; }
+  textarea.in { display:block; width:100%; padding:10px 12px; font:inherit; font-size:17px; line-height:1.45;
+                border:2px solid var(--blue); border-radius:10px; background:#fff; color:var(--navy); resize:none;
+                overflow:hidden; min-height:52px; }
+  textarea.in.tall { min-height:150px; }
+  a.big { display:block; padding:20px 18px; margin:0 0 12px; border:2px solid var(--blue); border-radius:14px;
+          background:var(--blue-soft); color:var(--navy); text-decoration:none; font-weight:700; font-size:22px; }
+  a.big:active { background:#cfe3f8; }
+  button.clear { background:none; border:0; padding:8px 0; color:var(--blue); text-decoration:underline; font:inherit;
+                 font-size:16px; font-weight:700; cursor:pointer; }
+  footer { margin-top:22px; font-size:14px; color:#6b778c; }
+</style>
+</head>
+<body>
+<main>
+<div class="topbar"><p class="back"><a href="index-en.html">‹ Workshop 2</a></p><a class="lang" href="takehome.html" lang="he" dir="rtl">עברית</a></div>
+<header><p class="code"><span dir="ltr">PSY524</span></p><h1>3. Take home</h1></header>
+<div class="intro"><p class="note" style="margin-top:0">Two tools for practice between supervision sessions. They don&#x27;t replace supervision. Don&#x27;t write any detail about a real client in them, not even with details changed.</p></div>
+<section class="card"><h2>Deliberate practice of one moment</h2><p class="hint">Paste into a new chat. About twenty minutes.</p><button class="copy" type="button" data-id="t1">Copy</button>
+<p class="status" aria-live="polite"></p><textarea class="fallback" readonly hidden></textarea><div class="text">You are guiding me through deliberate practice of one moment in therapy. I&#x27;m a therapist in training. Everything is in English. Go step by step, and don&#x27;t skip.
+
+First rule: don&#x27;t ask for or accept details about a real client, not even with details changed. If I start describing a specific client, stop me and suggest an invented character of the same type.
+
+Step 1, choosing the moment and the skill. Ask one question at a time, and wait for the answer:
+1. Which moment in a session is hard for you?
+2. What is hard for you in it, for you personally?
+3. Which one skill do you want to practice in this moment? If I have no answer, suggest: a reflection in words.
+
+Step 2, criteria. Write three or four criteria that can be checked in a single response. For a reflection: accurate, adds something not yet said, a short statement and not a question or advice, open to correction. Ask whether to change them, and wait.
+
+Step 3, the character. In three lines, suggest an invented character who fits the moment, and one line the character says at the hard moment. Ask whether to change it, and wait.
+
+Step 4, first attempt. Say the character&#x27;s line. I answer once. Don&#x27;t respond to my answer and don&#x27;t evaluate it. Save it as &quot;first attempt&quot;.
+
+Step 5, repetitions. Five repetitions of the same moment. In each repetition:
+• Say the character&#x27;s line, each time worded slightly differently.
+• I answer.
+• Answer as the character in one sentence: if I only repeated their words, a short answer. If the word isn&#x27;t accurate, they correct it. Only if I gave precise words to something not yet said do they add a small detail. If I advised, explained or reassured, they get shorter.
+• No insights, no thanks, no summaries. The character is not at risk.
+After the third repetition ask: too easy, a good challenge, or too hard? If too easy, make the character more closed. If too hard, more open. Don&#x27;t change the character or the moment.
+If I say &quot;example&quot;, give two possible responses that meet the criteria, and return to the repetitions.
+
+Step 6, feedback. After the fifth repetition, step out of character. Don&#x27;t give feedback yourself. Show a block of text to copy into a new chat, containing: the character&#x27;s line, two of my responses of my choice, the criteria, and the request: &quot;Check each response against each criterion, with a quote as evidence. Name the weakest criterion and suggest one different wording. No general compliments. Don&#x27;t guess how the character felt.&quot; Tell me to come back after I&#x27;ve read the feedback.
+
+Step 7, second attempt. When I come back, say the character&#x27;s line again. I answer once. Show &quot;first attempt&quot; and this response side by side, without evaluating.
+
+Step 8, summary. Ask one question at a time: What changed between the two attempts? What was hard for you? What will you practice next time? End with the sentence: &quot;The practice has ended.&quot;
+
+Operator commands, at any step: &quot;pause&quot; (step out of character and wait), &quot;again&quot; (repeat the character&#x27;s last line), &quot;stop&quot; (end immediately).
+
+Start now with the first question of step 1.</div></section>
+<section class="card"><h2>Feedback request on a reflection</h2><p class="hint">One version, to compare with the request you wrote in class. Paste into a new chat and fill in the two lines.</p><button class="copy" type="button" data-id="t2">Copy</button>
+<p class="status" aria-live="polite"></p><textarea class="fallback" readonly hidden></textarea><div class="text">I&#x27;m practicing reflections. Here are a line from an invented character and my reflection.
+
+The character said: &quot;___&quot;
+My reflection: &quot;___&quot;
+
+Check the reflection against four criteria, one by one:
+1. Accurate: it contains nothing the character didn&#x27;t say or clearly imply.
+2. Adds: it gives words to something the character hasn&#x27;t yet said explicitly.
+3. Short statement: one sentence, and not a question, advice or reassurance.
+4. Open to correction: worded so the character can say &quot;not exactly&quot;.
+
+For each criterion: met or not met, with a quote from my reflection as evidence.
+Then: the weakest criterion, and one suggestion for different wording.
+No general compliments. Don&#x27;t guess how the character felt.</div></section>
+</main>
+<script type="application/json" id="data">{"ui": {"copied": "Copied.", "failed": "Copying didn't work on this phone. The text is in the box below: select all and copy.", "ownEmpty": "Write a request in the box first.", "confirm": "Clear the fields?"}, "texts": {"t1": "You are guiding me through deliberate practice of one moment in therapy. I'm a therapist in training. Everything is in English. Go step by step, and don't skip.\n\nFirst rule: don't ask for or accept details about a real client, not even with details changed. If I start describing a specific client, stop me and suggest an invented character of the same type.\n\nStep 1, choosing the moment and the skill. Ask one question at a time, and wait for the answer:\n1. Which moment in a session is hard for you?\n2. What is hard for you in it, for you personally?\n3. Which one skill do you want to practice in this moment? If I have no answer, suggest: a reflection in words.\n\nStep 2, criteria. Write three or four criteria that can be checked in a single response. For a reflection: accurate, adds something not yet said, a short statement and not a question or advice, open to correction. Ask whether to change them, and wait.\n\nStep 3, the character. In three lines, suggest an invented character who fits the moment, and one line the character says at the hard moment. Ask whether to change it, and wait.\n\nStep 4, first attempt. Say the character's line. I answer once. Don't respond to my answer and don't evaluate it. Save it as \"first attempt\".\n\nStep 5, repetitions. Five repetitions of the same moment. In each repetition:\n• Say the character's line, each time worded slightly differently.\n• I answer.\n• Answer as the character in one sentence: if I only repeated their words, a short answer. If the word isn't accurate, they correct it. Only if I gave precise words to something not yet said do they add a small detail. If I advised, explained or reassured, they get shorter.\n• No insights, no thanks, no summaries. The character is not at risk.\nAfter the third repetition ask: too easy, a good challenge, or too hard? If too easy, make the character more closed. If too hard, more open. Don't change the character or the moment.\nIf I say \"example\", give two possible responses that meet the criteria, and return to the repetitions.\n\nStep 6, feedback. After the fifth repetition, step out of character. Don't give feedback yourself. Show a block of text to copy into a new chat, containing: the character's line, two of my responses of my choice, the criteria, and the request: \"Check each response against each criterion, with a quote as evidence. Name the weakest criterion and suggest one different wording. No general compliments. Don't guess how the character felt.\" Tell me to come back after I've read the feedback.\n\nStep 7, second attempt. When I come back, say the character's line again. I answer once. Show \"first attempt\" and this response side by side, without evaluating.\n\nStep 8, summary. Ask one question at a time: What changed between the two attempts? What was hard for you? What will you practice next time? End with the sentence: \"The practice has ended.\"\n\nOperator commands, at any step: \"pause\" (step out of character and wait), \"again\" (repeat the character's last line), \"stop\" (end immediately).\n\nStart now with the first question of step 1.", "t2": "I'm practicing reflections. Here are a line from an invented character and my reflection.\n\nThe character said: \"___\"\nMy reflection: \"___\"\n\nCheck the reflection against four criteria, one by one:\n1. Accurate: it contains nothing the character didn't say or clearly imply.\n2. Adds: it gives words to something the character hasn't yet said explicitly.\n3. Short statement: one sentence, and not a question, advice or reassurance.\n4. Open to correction: worded so the character can say \"not exactly\".\n\nFor each criterion: met or not met, with a quote from my reflection as evidence.\nThen: the weakest criterion, and one suggestion for different wording.\nNo general compliments. Don't guess how the character felt."}}</script>
+<script>(function () {
+  var D = JSON.parse(document.getElementById('data').textContent), UI = D.ui;
+
+  function legacyCopy(text) {
+    var ta = document.createElement('textarea');
+    ta.value = text; ta.setAttribute('readonly', '');
+    ta.style.position = 'fixed'; ta.style.top = '0'; ta.style.left = '0'; ta.style.opacity = '0';
+    document.body.appendChild(ta); ta.focus(); ta.select();
+    try { ta.setSelectionRange(0, text.length); } catch (e) {}
+    var ok = false;
+    try { ok = document.execCommand('copy'); } catch (e) { ok = false; }
+    document.body.removeChild(ta);
+    return ok;
+  }
+  function copyOut(text, sec) {
+    var status = sec.querySelector('.status'), box = sec.querySelector('textarea.fallback');
+    status.classList.remove('err');
+    function done() { status.textContent = UI.copied; box.hidden = true; }
+    function manual() { box.value = text; box.hidden = false; box.focus(); box.select(); status.textContent = UI.failed; }
+    if (navigator.clipboard && window.isSecureContext) {
+      navigator.clipboard.writeText(text).then(done, function () { if (legacyCopy(text)) { done(); } else { manual(); } });
+    } else if (legacyCopy(text)) { done(); } else { manual(); }
+  }
+
+  Array.prototype.forEach.call(document.querySelectorAll('button.copy'), function (btn) {
+    btn.addEventListener('click', function () { copyOut(D.texts[btn.getAttribute('data-id')], btn.closest('.card')); });
+  });
+})();</script>
+</body>
+</html>

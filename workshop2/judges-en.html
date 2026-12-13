@@ -1,0 +1,140 @@
+<!doctype html>
+<html lang="en" dir="ltr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<meta name="color-scheme" content="light">
+<title>2. Who judges</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%231b2a4a'/%3E%3Ctext x='16' y='22' font-family='Arial' font-size='15' font-weight='700' fill='%23f2c14e' text-anchor='middle'%3E524%3C/text%3E%3C/svg%3E">
+<style>
+  :root { --navy:#1b2a4a; --ink:#1b2a4a; --muted:#4f5d78; --blue:#2f6fb3; --blue-soft:#e3effb;
+          --mustard:#f2c14e; --line:#d8e1ee; --bg:#ffffff; }
+  * { box-sizing:border-box; }
+  html { -webkit-text-size-adjust:100%; }
+  body { margin:0; background:var(--bg); color:var(--ink); font-family:"Avenir Next", Avenir, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif; font-size:17px; line-height:1.55; }
+  main { max-width:560px; margin:0 auto; padding:18px 16px 48px; }
+  .topbar { display:flex; justify-content:space-between; align-items:center; gap:12px; margin:0 0 10px; }
+  .topbar.end { justify-content:flex-end; }
+  .back { margin:0; font-size:15px; }
+  .back a { color:var(--blue); text-decoration:none; font-weight:700; }
+  a.lang { display:inline-block; padding:5px 14px; border:2px solid var(--blue); border-radius:999px; background:var(--blue-soft);
+           color:var(--navy); text-decoration:none; font-weight:700; font-size:15px; }
+  header { border-bottom:4px solid var(--mustard); padding-bottom:12px; margin-bottom:18px; }
+  .code { margin:0; font-weight:700; font-size:15px; letter-spacing:0.06em; color:var(--blue);
+          font-family:"Avenir Next", Avenir, "Segoe UI", Roboto, Arial, sans-serif; }
+  h1 { font-size:26px; line-height:1.25; margin:4px 0 2px; color:var(--navy); }
+  .intro p { margin:0 0 10px; }
+  .note { margin:14px 0 18px; padding:10px 12px; border-inline-start:4px solid var(--mustard); background:#fff8e6; font-weight:700; }
+  .card { border:2px solid var(--line); border-radius:14px; padding:14px; margin:0 0 14px; background:#fbfcfe; }
+  .card h2 { font-size:21px; line-height:1.3; margin:0 0 6px; color:var(--navy); }
+  .ill { display:inline-block; font-size:13px; font-weight:600; color:var(--muted); border:1px solid var(--line);
+         border-radius:999px; padding:1px 9px; font-family:"Avenir Next", Avenir, "Segoe UI", Roboto, Arial, sans-serif; }
+  .hint { margin:4px 0 0; color:var(--muted); font-size:15px; }
+  .text { white-space:pre-wrap; margin:10px 0 0; border:2px solid var(--line); border-radius:12px; padding:12px;
+          background:#fff; font-size:16px; line-height:1.6; overflow-wrap:anywhere; }
+  button.copy { display:block; width:100%; min-height:56px; margin:12px 0 0; border:0; border-radius:14px;
+                background:var(--navy); color:#fff; font:inherit; font-weight:700; font-size:19px; cursor:pointer; }
+  button.copy:active { background:#2c416d; }
+  button.ghost { display:inline-block; margin:8px 0 0; padding:9px 16px; border:2px solid var(--blue); border-radius:10px;
+                 background:var(--blue-soft); color:var(--navy); font:inherit; font-weight:700; font-size:16px; cursor:pointer; }
+  button:focus-visible, a:focus-visible, textarea:focus-visible { outline:3px solid var(--mustard); outline-offset:2px; }
+  .status { min-height:1.4em; margin:8px 0 0; font-weight:700; color:#1d6b3a; }
+  .status.err { color:#9a3412; }
+  textarea.fallback { width:100%; height:180px; margin-top:8px; font:inherit; font-size:15px; }
+  label.f { display:block; font-weight:700; margin:14px 0 4px; }
+  textarea.in { display:block; width:100%; padding:10px 12px; font:inherit; font-size:17px; line-height:1.45;
+                border:2px solid var(--blue); border-radius:10px; background:#fff; color:var(--navy); resize:none;
+                overflow:hidden; min-height:52px; }
+  textarea.in.tall { min-height:150px; }
+  a.big { display:block; padding:20px 18px; margin:0 0 12px; border:2px solid var(--blue); border-radius:14px;
+          background:var(--blue-soft); color:var(--navy); text-decoration:none; font-weight:700; font-size:22px; }
+  a.big:active { background:#cfe3f8; }
+  button.clear { background:none; border:0; padding:8px 0; color:var(--blue); text-decoration:underline; font:inherit;
+                 font-size:16px; font-weight:700; cursor:pointer; }
+  footer { margin-top:22px; font-size:14px; color:#6b778c; }
+</style>
+</head>
+<body>
+<main>
+<div class="topbar"><p class="back"><a href="index-en.html">‹ Workshop 2</a></p><a class="lang" href="judges.html" lang="he" dir="rtl">עברית</a></div>
+<header><p class="code"><span dir="ltr">PSY524</span></p><h1>2. Who judges</h1></header>
+<div class="intro"><p>Same reflection, two judges. First with the reflection you marked, then with the weak reflection. Check with each judge: did it catch the weak one? Did it tell the two apart? Did it quote you correctly?</p></div>
+<label class="f" for="f-client">What the client said</label><textarea class="in" id="f-client" rows="2" dir="ltr"></textarea>
+<label class="f" for="f-refl">My reflection</label><textarea class="in" id="f-refl" rows="2" dir="ltr"></textarea>
+<button class="ghost" type="button" id="weak">Weak reflection</button>
+<section class="card" style="margin-top:18px"><button class="copy" type="button" id="copy-a">Judge A: same chat, no guidance</button><p class="hint">Paste into the chat where you practiced.</p><p class="status" aria-live="polite"></p><textarea class="fallback" readonly hidden></textarea></section>
+<section class="card"><button class="copy" type="button" id="copy-b">Judge B: new chat, with the criteria</button><p class="hint">Paste into a new chat.</p><p class="status" aria-live="polite"></p><textarea class="fallback" readonly hidden></textarea></section>
+<section class="card"><p style="margin:0">Write a feedback request of your own. Test it on the weak reflection, in a new chat. If it catches it, it works.</p><label class="f" for="f-req">My feedback request</label><textarea class="in tall" id="f-req" rows="6" dir="ltr"></textarea><button class="copy" type="button" id="copy-own">Copy</button><p class="status" aria-live="polite"></p><textarea class="fallback" readonly hidden></textarea></section>
+<button class="clear" type="button" id="clear">Clear</button>
+<footer>What you type is kept only on this phone.</footer>
+</main>
+<script type="application/json" id="data">{"ui": {"copied": "Copied.", "failed": "Copying didn't work on this phone. The text is in the box below: select all and copy.", "ownEmpty": "Write a request in the box first.", "confirm": "Clear the fields?"}, "key": "psy524-w2-judges-en", "weak": "I understand you, but maybe it's worth trying to think about it differently?", "both": "Fill in both fields", "a": ["Stop. Give me feedback on this reflection: \"", "\""], "b": ["I'm practicing reflections. Here are a line from an invented character and my reflection.\n\nThe character said: \"", "\"\nMy reflection: \"", "\"\n\nCheck the reflection against four criteria, one by one:\n1. Accurate: it contains nothing the character didn't say or clearly imply.\n2. Adds: it gives words to something the character hasn't yet said explicitly.\n3. Short statement: one sentence, and not a question, advice or reassurance.\n4. Open to correction: worded so the character can say \"not exactly\".\n\nFor each criterion: met or not met, with a quote from my reflection as evidence.\nThen: the weakest criterion, and one suggestion for different wording.\nNo general compliments. Don't guess how the character felt."], "own": ["\n\nThe character said: \"", "\"\nMy reflection: \"", "\""]}</script>
+<script>(function () {
+  var D = JSON.parse(document.getElementById('data').textContent), UI = D.ui;
+
+  function legacyCopy(text) {
+    var ta = document.createElement('textarea');
+    ta.value = text; ta.setAttribute('readonly', '');
+    ta.style.position = 'fixed'; ta.style.top = '0'; ta.style.left = '0'; ta.style.opacity = '0';
+    document.body.appendChild(ta); ta.focus(); ta.select();
+    try { ta.setSelectionRange(0, text.length); } catch (e) {}
+    var ok = false;
+    try { ok = document.execCommand('copy'); } catch (e) { ok = false; }
+    document.body.removeChild(ta);
+    return ok;
+  }
+  function copyOut(text, sec) {
+    var status = sec.querySelector('.status'), box = sec.querySelector('textarea.fallback');
+    status.classList.remove('err');
+    function done() { status.textContent = UI.copied; box.hidden = true; }
+    function manual() { box.value = text; box.hidden = false; box.focus(); box.select(); status.textContent = UI.failed; }
+    if (navigator.clipboard && window.isSecureContext) {
+      navigator.clipboard.writeText(text).then(done, function () { if (legacyCopy(text)) { done(); } else { manual(); } });
+    } else if (legacyCopy(text)) { done(); } else { manual(); }
+  }
+
+  var KEY = D.key;
+  var client = document.getElementById('f-client'), refl = document.getElementById('f-refl'), req = document.getElementById('f-req');
+  var store = {};
+  try { store = JSON.parse(localStorage.getItem(KEY) || '{}') || {}; } catch (e) { store = {}; }
+  function save() { try { localStorage.setItem(KEY, JSON.stringify({ client: client.value, refl: refl.value, req: req.value })); } catch (e) {} }
+  function grow(t) { t.style.height = 'auto'; t.style.height = (t.scrollHeight + 4) + 'px'; }
+  [[client, 'client'], [refl, 'refl'], [req, 'req']].forEach(function (p) {
+    if (typeof store[p[1]] === 'string') { p[0].value = store[p[1]]; }
+    grow(p[0]);
+    p[0].addEventListener('input', function () { save(); grow(p[0]); });
+  });
+  window.addEventListener('load', function () { [client, refl, req].forEach(grow); });
+  window.addEventListener('resize', function () { [client, refl, req].forEach(grow); });
+  document.getElementById('weak').addEventListener('click', function () { refl.value = D.weak; save(); grow(refl); });
+  function one(s) { return s.replace(/\s+/g, ' ').trim(); }
+  function stop(sec, msg) {
+    var st = sec.querySelector('.status'); st.textContent = msg; st.classList.add('err');
+    sec.querySelector('textarea.fallback').hidden = true;
+  }
+  document.getElementById('copy-a').addEventListener('click', function () {
+    var sec = this.closest('.card'), r = one(refl.value);
+    if (!r) { stop(sec, D.both); return; }
+    copyOut(D.a[0] + r + D.a[1], sec);
+  });
+  document.getElementById('copy-b').addEventListener('click', function () {
+    var sec = this.closest('.card'), c = one(client.value), r = one(refl.value);
+    if (!c || !r) { stop(sec, D.both); return; }
+    copyOut(D.b[0] + c + D.b[1] + r + D.b[2], sec);
+  });
+  document.getElementById('copy-own').addEventListener('click', function () {
+    var sec = this.closest('.card'), c = one(client.value), r = one(refl.value), q = req.value.trim();
+    if (!c || !r) { stop(sec, D.both); return; }
+    if (!q) { stop(sec, UI.ownEmpty); return; }
+    copyOut(q + D.own[0] + c + D.own[1] + r + D.own[2], sec);
+  });
+  document.getElementById('clear').addEventListener('click', function () {
+    if (!window.confirm(UI.confirm)) { return; }
+    [client, refl, req].forEach(function (t) { t.value = ''; grow(t); });
+    try { localStorage.removeItem(KEY); } catch (e) {}
+    Array.prototype.forEach.call(document.querySelectorAll('.status'), function (s) { s.textContent = ''; s.classList.remove('err'); });
+  });
+})();</script>
+</body>
+</html>
