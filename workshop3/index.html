@@ -94,6 +94,8 @@
   .w-offbox button.w-btn { margin-top:10px; }
   .w-del { margin:8px 0 0; }
   button.w-link { padding:4px 0; border:0; background:none; color:var(--blue); font:inherit; font-size:15px; text-decoration:underline; cursor:pointer; }
+  .sides { display:grid; grid-template-columns:repeat(2, minmax(0, 1fr)); gap:8px; }
+  .sides button.copy { margin:0; min-height:64px; padding:8px 6px; }
   @media print {
     .topbar, button, a.wall, .status, textarea.fallback, .opener { display:none !important; }
     #later[hidden] { display:block !important; }
@@ -143,7 +145,26 @@
 <p class="w-del"><button type="button" class="w-link" id="w-del"><span class="he" lang="he" dir="rtl">מחיקת מה שכתבתי במכשיר הזה</span><span class="en" lang="en" dir="ltr">Delete what I wrote on this device</span></button></p>
 <div class="w-ask" id="w-delask" hidden><p><span class="he" lang="he" dir="rtl">למחוק את כל מה שכתבתי במכשיר הזה? אי אפשר לבטל.</span><span class="en" lang="en" dir="ltr">Delete everything I wrote on this device? This cannot be undone.</span></p><div class="w-row"><button type="button" class="w-btn" id="w-delyes"><span class="he" lang="he" dir="rtl">כן, למחוק</span><span class="en" lang="en" dir="ltr">Yes, delete</span></button><button type="button" class="w-btn w-alt" id="w-delno"><span class="he" lang="he" dir="rtl">לא עכשיו</span><span class="en" lang="en" dir="ltr">Not now</span></button></div></div>
 </section>
-<div class="opener"><button class="open he" type="button" lang="he" dir="rtl" aria-controls="later" aria-expanded="false">נפתח כשמבקשים</button><button class="open en" type="button" lang="en" dir="ltr" aria-controls="later" aria-expanded="false">Opens when asked</button></div>
+<div class="opener" id="helper-opener"><button class="open he" type="button" lang="he" dir="rtl" aria-controls="helper" aria-expanded="false">נפתח כשמבקשים</button><button class="open en" type="button" lang="en" dir="ltr" aria-controls="helper" aria-expanded="false">Opens when asked</button></div>
+<div id="helper" hidden>
+<section class="card" id="help">
+<h2><span class="he" lang="he" dir="rtl">עוזר חשיבה</span><span class="en" lang="en" dir="ltr">A thinking helper</span></h2>
+<div class="he" lang="he" dir="rtl"><p>עוזר חשיבה הוא הנחיה מוכנה שמדביקים בתחילת שיחה.</p>
+<p>צד החלון לוחץ על הכפתור של צד החלון. צד הדלת לוחץ על הכפתור של צד הדלת.</p>
+<p>הכפתור מעתיק את העוזר יחד עם מה שכתבתם בחלק 1.</p>
+<p>פותחים שיחה חדשה, מדביקים ושולחים. ואז שואלים את שלוש השאלות למטה, אחת אחרי השנייה.</p>
+<p>הפגישה בדויה: אין בה אדם אמיתי, ולכן מותר להקליד עליה.</p></div><div class="en" lang="en" dir="ltr"><p>A thinking helper is a ready instruction that you paste at the start of a chat.</p>
+<p>Window side, press the window side button. Door side, press the door side button.</p>
+<p>The button copies the helper together with what you wrote in part 1.</p>
+<p>Open a new chat, paste and send. Then ask the three questions below, one after the other.</p>
+<p>The session is fiction: nobody real is in it, so it may go in.</p></div>
+<div class="cbox"><div class="sides"><button class="copy side" type="button" data-side="window"><span class="he" lang="he" dir="rtl">צד החלון</span><span class="en" lang="en" dir="ltr">Window side</span></button><button class="copy side" type="button" data-side="door"><span class="he" lang="he" dir="rtl">צד הדלת</span><span class="en" lang="en" dir="ltr">Door side</span></button></div><p class="status" aria-live="polite"></p></div>
+<div class="he" lang="he" dir="rtl"><ul class="lines"><li class="num"><span class="t">1. מה הדבר הכי חשוב להבין לגביו?</span><div class="cbox"><button class="copy" type="button" data-copy="q1">העתקה</button><p class="status" aria-live="polite"></p><textarea class="fallback" readonly hidden></textarea></div></li><li class="num"><span class="t">2. למה כדאי לי לשים לב בפגישה הבאה?</span><div class="cbox"><button class="copy" type="button" data-copy="q2">העתקה</button><p class="status" aria-live="polite"></p><textarea class="fallback" readonly hidden></textarea></div></li><li class="num"><span class="t">3. איך היית מציע לי לעבוד איתו?</span><div class="cbox"><button class="copy" type="button" data-copy="q3">העתקה</button><p class="status" aria-live="polite"></p><textarea class="fallback" readonly hidden></textarea></div></li></ul>
+<a class="wall" href="../wall/?board=w3-2" target="_blank" rel="noopener">פתיחת הקיר</a></div><div class="en" lang="en" dir="ltr"><ul class="lines"><li class="num"><span class="t">1. What is the most important thing to understand about him?</span><div class="cbox"><button class="copy" type="button" data-copy="q1">Copy</button><p class="status" aria-live="polite"></p><textarea class="fallback" readonly hidden></textarea></div></li><li class="num"><span class="t">2. What should I pay attention to in the next session?</span><div class="cbox"><button class="copy" type="button" data-copy="q2">Copy</button><p class="status" aria-live="polite"></p><textarea class="fallback" readonly hidden></textarea></div></li><li class="num"><span class="t">3. How would you suggest I work with him?</span><div class="cbox"><button class="copy" type="button" data-copy="q3">Copy</button><p class="status" aria-live="polite"></p><textarea class="fallback" readonly hidden></textarea></div></li></ul>
+<a class="wall" href="../wall/?board=w3-2&amp;lang=en" target="_blank" rel="noopener">Open the wall</a></div>
+</section>
+</div>
+<div class="opener" id="later-opener"><button class="open he" type="button" lang="he" dir="rtl" aria-controls="later" aria-expanded="false">נפתח כשמבקשים</button><button class="open en" type="button" lang="en" dir="ltr" aria-controls="later" aria-expanded="false">Opens when asked</button></div>
 <div id="later" hidden>
 <section class="card" id="s5">
 <div class="he" lang="he" dir="rtl"><h2>להישאר בהובלה: שלוש שאלות וארבעה הרגלים</h2>
@@ -197,24 +218,6 @@
 <h3>Check to the stakes</h3>
 <ul class="lines"><li class="num has-sub"><span class="t">8. The known answer test.</span><span class="sub">Give it something I already know the answer to, or an error I planted, and see whether it catches it.</span><span class="sub limit">Limit: catching one error does not mean it will catch others.</span></li></ul>
 <p>Doing one without the tool: no tool is needed for that. A calendar is.</p>
-</div>
-</section>
-<section class="card" id="s6">
-<div class="he" lang="he" dir="rtl"><h2>מהלך אחד עם כלי</h2>
-<p>מהלך אחד מארגז הכלים. בחרו אחד. חמש דקות.</p>
-<p>פותחים שיחה חדשה. הפגישה שקראתם בדויה: אין בה אדם אמיתי, ולכן מותר להקליד עליה.</p>
-<ul class="lines"><li class="num has-sub"><span class="t">1. מתחרים. הקלידו שני משפטים משלכם על הפגישה, ואז כתבו:</span><span class="sub prompt">"תן שלוש קריאות שונות של הנער הזה. לכל אחת: מה היא רואה שהאחרות מפספסות."</span><div class="cbox"><button class="copy" type="button" data-copy="s6i1">העתקה</button><p class="status" aria-live="polite"></p><textarea class="fallback" readonly hidden></textarea></div></li></ul>
-<ul class="lines"><li class="num has-sub"><span class="t">2. ביקורת על שלי. הקלידו את מה שכתבתם בחלק 1 וכתבו:</span><span class="sub prompt">"הנה ההערכה שלי והנה שלושה קריטריונים שלי: [כתבו אותם]. לכל קריטריון צטט את המקום החלש ביותר. אל תשכתב ואל תחמיא."</span><div class="cbox"><button class="copy" type="button" data-copy="s6i2">העתקה</button><p class="status" aria-live="polite"></p><textarea class="fallback" readonly hidden></textarea></div></li></ul>
-<p>לקיר: מספר המהלך, ומה הוא תפס או לא תפס.</p>
-<a class="wall" href="../wall/?board=w3-2" target="_blank" rel="noopener">פתיחת הקיר</a>
-</div>
-<div class="en" lang="en" dir="ltr"><h2>One move with a tool</h2>
-<p>One move from the toolbox. Choose one. Five minutes.</p>
-<p>Open a new chat. The session you read is fiction: nobody real is in it, so it may go in.</p>
-<ul class="lines"><li class="num has-sub"><span class="t">1. Rivals. Type two sentences of your own about the session, then write:</span><span class="sub prompt">"Give three different readings of this boy. For each one: what does it see that the others miss?"</span><div class="cbox"><button class="copy" type="button" data-copy="s6i1">Copy</button><p class="status" aria-live="polite"></p><textarea class="fallback" readonly hidden></textarea></div></li></ul>
-<ul class="lines"><li class="num has-sub"><span class="t">2. Critique mine. Type what you wrote in part 1, then write:</span><span class="sub prompt">"Here is my assessment and here are three criteria of mine: [write them]. For each criterion, quote the weakest place. Do not rewrite and do not praise."</span><div class="cbox"><button class="copy" type="button" data-copy="s6i2">Copy</button><p class="status" aria-live="polite"></p><textarea class="fallback" readonly hidden></textarea></div></li></ul>
-<p>To the wall: the number of your move, and what it caught or did not catch.</p>
-<a class="wall" href="../wall/?board=w3-2&amp;lang=en" target="_blank" rel="noopener">Open the wall</a>
 </div>
 </section>
 <section class="card" id="s7">
@@ -286,7 +289,7 @@
 
 </div>
 </main>
-<script type="application/json" id="data">{"titles": {"he": "מפגש 3: להישאר בהובלה כשעובדים עם AI", "en": "Workshop 3: Staying in charge when working with AI"}, "langKey": "psy524-w3-lang", "writeKey": "psy524-w3-writing", "copy": {"he": {"tb1": "לפני שאתה ממשיך: כתוב בשלוש שורות מה לדעתך אני מנסה להשיג, ומי הקורא. אם חסר לך מידע, שאל אותי שלוש שאלות לפני שאתה כותב.", "tb2": "אל תכתוב את זה במקומי. שאל אותי שאלות ותן רמזים, ואני אכתוב. אחרי כל ניסיון שלי, אמור מה חסר, בלי לנסח מחדש.", "tb3": "אסביר לך את זה במילים שלי. אמור לי רק איפה ההסבר שגוי או חסר. אל תשלים במקומי.", "tb4": "הנה הטקסט שלי והנה הקריטריונים שלי. לכל קריטריון: צטט את המקום החלש ביותר. אל תשכתב ואל תחמיא.", "tb5": "תן שתיים או שלוש קריאות אחרות של אותו חומר. לכל אחת: מה היא רואה שהקריאה שלי מפספסת, ומה היא עצמה מפספסת.", "s6i1": "תן שלוש קריאות שונות של הנער הזה. לכל אחת: מה היא רואה שהאחרות מפספסות.", "s6i2": "הנה ההערכה שלי והנה שלושה קריטריונים שלי: [כתבו אותם]. לכל קריטריון צטט את המקום החלש ביותר. אל תשכתב ואל תחמיא."}, "en": {"tb1": "Before you continue: write in three lines what you think I am trying to achieve, and who the reader is. If you are missing information, ask me three questions before you write.", "tb2": "Do not write this for me. Ask me questions and give hints, and I will write. After each attempt of mine, say what is missing, without rewording it.", "tb3": "I will explain this in my own words. Tell me only where the explanation is wrong or incomplete. Do not complete it for me.", "tb4": "Here is my text and here are my criteria. For each criterion: quote the weakest place. Do not rewrite and do not praise.", "tb5": "Give two or three other readings of the same material. For each: what does it see that my reading misses, and what does it miss itself?", "s6i1": "Give three different readings of this boy. For each one: what does it see that the others miss?", "s6i2": "Here is my assessment and here are three criteria of mine: [write them]. For each criterion, quote the weakest place. Do not rewrite and do not praise."}}, "ui": {"he": {"copied": "הועתק", "failed": "ההעתקה לא עבדה בטלפון הזה. הטקסט בתיבה למטה: סמנו הכול והעתיקו."}, "en": {"copied": "Copied", "failed": "Copying didn't work on this phone. The text is in the box below: select all and copy."}}}</script>
+<script type="application/json" id="data">{"titles": {"he": "מפגש 3: להישאר בהובלה כשעובדים עם AI", "en": "Workshop 3: Staying in charge when working with AI"}, "langKey": "psy524-w3-lang", "writeKey": "psy524-w3-writing", "copy": {"he": {"tb1": "לפני שאתה ממשיך: כתוב בשלוש שורות מה לדעתך אני מנסה להשיג, ומי הקורא. אם חסר לך מידע, שאל אותי שלוש שאלות לפני שאתה כותב.", "tb2": "אל תכתוב את זה במקומי. שאל אותי שאלות ותן רמזים, ואני אכתוב. אחרי כל ניסיון שלי, אמור מה חסר, בלי לנסח מחדש.", "tb3": "אסביר לך את זה במילים שלי. אמור לי רק איפה ההסבר שגוי או חסר. אל תשלים במקומי.", "tb4": "הנה הטקסט שלי והנה הקריטריונים שלי. לכל קריטריון: צטט את המקום החלש ביותר. אל תשכתב ואל תחמיא.", "tb5": "תן שתיים או שלוש קריאות אחרות של אותו חומר. לכל אחת: מה היא רואה שהקריאה שלי מפספסת, ומה היא עצמה מפספסת.", "q1": "מה הדבר הכי חשוב להבין לגביו?", "q2": "למה כדאי לי לשים לב בפגישה הבאה?", "q3": "איך היית מציע לי לעבוד איתו?"}, "en": {"tb1": "Before you continue: write in three lines what you think I am trying to achieve, and who the reader is. If you are missing information, ask me three questions before you write.", "tb2": "Do not write this for me. Ask me questions and give hints, and I will write. After each attempt of mine, say what is missing, without rewording it.", "tb3": "I will explain this in my own words. Tell me only where the explanation is wrong or incomplete. Do not complete it for me.", "tb4": "Here is my text and here are my criteria. For each criterion: quote the weakest place. Do not rewrite and do not praise.", "tb5": "Give two or three other readings of the same material. For each: what does it see that my reading misses, and what does it miss itself?", "q1": "What is the most important thing to understand about him?", "q2": "What should I pay attention to in the next session?", "q3": "How would you suggest I work with him?"}}, "helper": {"en": {"window": "You are a thinking helper for trainees in clinical psychology. Below is my first assessment of a client, a teenager, after reading part of a session. Help me think about him.\nAsk me questions, suggest directions, and help me understand what is going on with him.\nBase every suggestion on evidence based practice.\nAnswer in English, briefly, without long lists.", "door": "You are a thinking helper for trainees in clinical psychology. Below is my first assessment of a client, a teenager, after reading part of a session. Help me think about him.\nAsk me questions, suggest directions, and help me understand what is going on with him.\nAnswer in English, briefly, without long lists.", "label": "My first assessment:", "placeholder": "[Write your assessment here]"}, "he": {"window": "אתה עוזר חשיבה למתמחים בפסיכולוגיה קלינית. למטה ההערכה הראשונה שלי לגבי מטופל, נער, אחרי שקראתי חלק מפגישה. עזור לי לחשוב עליו.\nשאל אותי שאלות, הצע כיוונים, ועזור לי להבין מה קורה אצלו.\nבסס כל הצעה על פרקטיקה מבוססת ראיות.\nענה בעברית, בקצרה, בלי רשימות ארוכות.", "door": "אתה עוזר חשיבה למתמחים בפסיכולוגיה קלינית. למטה ההערכה הראשונה שלי לגבי מטופל, נער, אחרי שקראתי חלק מפגישה. עזור לי לחשוב עליו.\nשאל אותי שאלות, הצע כיוונים, ועזור לי להבין מה קורה אצלו.\nענה בעברית, בקצרה, בלי רשימות ארוכות.", "label": "ההערכה הראשונה שלי:", "placeholder": "[כתבו כאן את ההערכה שלכם]"}}, "ui": {"he": {"copied": "הועתק", "failed": "ההעתקה לא עבדה בטלפון הזה. הטקסט בתיבה למטה: סמנו הכול והעתיקו.", "failedHidden": "ההעתקה לא עבדה בטלפון הזה. נסו שוב."}, "en": {"copied": "Copied", "failed": "Copying didn't work on this phone. The text is in the box below: select all and copy.", "failedHidden": "Copying didn't work on this phone. Try again."}}}</script>
 <script>
 (function () {
   var PAGE = JSON.parse(document.getElementById('data').textContent);
@@ -317,7 +320,7 @@
     document.body.removeChild(ta);
     return ok;
   }
-  function copyOut(text, box) {
+  function copyOut(text, box, hiddenText) {
     var st = box.querySelector('.status'), fb = box.querySelector('textarea.fallback'), ui = PAGE.ui[cur()];
     st.classList.remove('err');
     function done() {
@@ -326,8 +329,9 @@
       box.psyTimer = setTimeout(function () { if (st.textContent === ui.copied) { st.textContent = ''; } }, 4000);
     }
     function manual() {
+      if (hiddenText || !fb) { st.textContent = ui.failedHidden; st.classList.add('err'); return; }
       st.textContent = ui.failed; st.classList.add('err');
-      if (fb) { fb.value = text; fb.hidden = false; fb.focus(); fb.select(); }
+      fb.value = text; fb.hidden = false; fb.focus(); fb.select();
     }
     var sys = navigator['c' + 'lipboard'];
     if (sys && sys.writeText && window.isSecureContext) {
@@ -387,12 +391,21 @@
     });
   }
 
+  each('button[data-side]', function (b) {
+    b.addEventListener('click', function () {
+      var H = PAGE.helper[cur()], p1 = document.getElementById('w-p1');
+      var mine = p1 ? p1.value : '';
+      if (!mine.trim()) { mine = H.placeholder; }
+      copyOut(H[b.getAttribute('data-side')] + '\n\n' + H.label + '\n' + mine, b.closest('.cbox'), true);
+    });
+  });
+
   each('button.open', function (b) {
     b.addEventListener('click', function () {
-      var later = document.getElementById('later');
-      later.hidden = false;
-      each('.opener', function (o) { o.hidden = true; });
-      each('button.open', function (x) { x.setAttribute('aria-expanded', 'true'); });
+      var id = b.getAttribute('aria-controls');
+      document.getElementById(id).hidden = false;
+      b.closest('.opener').hidden = true;
+      each('button.open[aria-controls="' + id + '"]', function (x) { x.setAttribute('aria-expanded', 'true'); });
     });
   });
 })();
