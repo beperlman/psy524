@@ -60,12 +60,23 @@
   nav.boards a.big { display:block; padding:18px; margin:0 0 6px; border:2px solid var(--blue); border-radius:14px;
                      background:var(--blue-soft); color:var(--navy); text-decoration:none; font-weight:700; font-size:21px; }
   nav.boards a.small { display:block; margin:0 0 14px; color:var(--blue); font-weight:700; font-size:15px; }
+  .q2 { margin:6px 0 0; font-size:18px; line-height:1.35; font-weight:600; color:var(--muted); }
+  nav.boards a.big .sub2 { display:block; margin-top:4px; font-size:15px; line-height:1.35; font-weight:600; color:var(--muted); }
+  .qrbox { display:none; }
+  .qrover { position:fixed; inset:0; z-index:10; display:flex; align-items:center; justify-content:center;
+            background:rgba(27,42,74,0.88); cursor:zoom-out; }
+  .qrover .qrbig { width:70vh; height:70vh; max-width:94vw; max-height:94vw; background:#fff; }
+  .qrbox svg, .qrover svg { display:block; width:100%; height:100%; }
 
   /* Classroom screen: ?view=projector */
   body.proj main { max-width:none; padding:22px 32px 32px; }
   body.proj header { margin-bottom:18px; }
   body.proj .code { font-size:18px; }
   body.proj h1 { font-size:48px; line-height:1.15; }
+  body.proj .q2 { font-size:34px; line-height:1.2; margin-top:10px; }
+  body.proj header.hasqr { display:flex; align-items:flex-start; gap:28px; }
+  body.proj header .htext { flex:1 1 auto; min-width:0; }
+  body.proj .qrbox { display:block; flex:0 0 auto; width:200px; height:200px; padding:0; border:0; background:#fff; cursor:zoom-in; }
   body.proj ol.posts { grid-template-columns:repeat(auto-fill, minmax(min(100%, 380px), 1fr)); gap:14px; }
   body.proj li.post { font-size:var(--pfs); line-height:1.3; padding:14px 16px; border-width:3px; }
   body.proj .n { min-width:calc(var(--pfs) * 0.95); height:calc(var(--pfs) * 0.95); font-size:calc(var(--pfs) * 0.5); }
@@ -75,14 +86,14 @@
 </head>
 <body>
 <main>
-  <header><p class="code"><span dir="ltr">PSY524</span> · הקיר</p><h1 id="q"></h1></header>
+  <header id="hdr"><div class="htext"><p class="code" id="code"><span dir="ltr">PSY524</span> · הקיר</p><h1 id="q"></h1><p class="q2" id="q2" hidden></p></div><button class="qrbox" type="button" id="qrbox" aria-label="QR" hidden></button></header>
 
   <section id="compose" hidden>
     <textarea class="in" id="t" rows="3" dir="auto" placeholder="כתבו כאן" aria-labelledby="q"></textarea>
     <div class="meta"><span class="count" id="count" dir="ltr">0/300</span></div>
     <button class="send" type="button" id="send">שליחה</button>
     <p class="status" id="status" aria-live="polite"></p>
-    <p class="hint">אנונימי. לא נשמר שם או פרט מזהה. אל תכתבו פרטים על מטופלים.</p>
+    <p class="hint" id="hint">אנונימי. לא נשמר שם או פרט מזהה. אל תכתבו פרטים על מטופלים.</p>
   </section>
 
   <div class="adminbar" id="adminbar" hidden>
@@ -104,7 +115,20 @@
   'use strict';
   var MAX = 300;
   var AKEY = 'psy524-wall-admin';
+  var STUDENT_BASE = 'https://beperlman.github.io/psy524/wall/';
   var qs = new URLSearchParams(location.search);
+  var EN = qs.get('lang') === 'en';
+  var STR = EN ? {
+    wall: 'The wall', noBoard: 'There is no board with this name', loadFail: "The page didn't load. Refresh the page.",
+    notConnected: 'The wall is not connected yet.', writeFirst: 'Write something first.', sent: 'Sent',
+    sendFail: "Sending didn't work. Try again.",
+    tooLong: function (n) { return 'Too long: up to 300 characters' + (n ? ' (now ' + n + ').' : '.'); }
+  } : {
+    wall: 'הקיר', noBoard: 'אין לוח בשם הזה', loadFail: 'הדף לא נטען. רעננו את הדף.',
+    notConnected: 'הקיר עוד לא מחובר.', writeFirst: 'כתבו משהו קודם.', sent: 'נשלח',
+    sendFail: 'השליחה לא עברה. נסו שוב.',
+    tooLong: function (n) { return 'ארוך מדי: עד 300 תווים' + (n ? ' (כרגע ' + n + ').' : '.'); }
+  };
   var boardId = (qs.get('board') || '').trim();
   var proj = qs.get('view') === 'projector';
   var adminKey = '';
@@ -123,7 +147,27 @@
   var el = { q: $('q'), compose: $('compose'), t: $('t'), count: $('count'), send: $('send'), status: $('status'),
              net: $('net'), wallh: $('wallh'), posts: $('posts'), empty: $('empty'), boards: $('boards'),
              adminbar: $('adminbar'), clearBoard: $('clear-board'), exp: $('export'), adminExit: $('admin-exit'),
-             adminStatus: $('admin-status') };
+             adminStatus: $('admin-status'), hdr: $('hdr'), code: $('code'), q2: $('q2'), qrbox: $('qrbox'), hint: $('hint') };
+
+  if (EN) {
+    document.documentElement.lang = 'en'; document.documentElement.dir = 'ltr';
+    document.title = 'The wall · PSY524';
+    el.code.lastChild.textContent = ' · The wall';
+    el.t.placeholder = 'Write here';
+    el.send.textContent = 'Send';
+    el.hint.textContent = 'Anonymous. No name or identifying detail is stored. Do not write details about clients.';
+    el.wallh.textContent = 'On the wall';
+    el.empty.textContent = 'Nothing here yet.';
+    el.net.textContent = 'No connection right now. Trying again.';
+  }
+  function langOf(node, code) { node.lang = code; node.dir = code === 'he' ? 'rtl' : 'ltr'; }
+  // The board's prompts in reading order: [text, language]. Hebrew first, unless ?lang=en.
+  function prompts(b) {
+    var he = String(b.question || ''), en = String(b.question_en || '');
+    if (EN && en) { return [[en, 'en'], [he, 'he']]; }
+    return en ? [[he, 'he'], [en, 'en']] : [[he, 'he']];
+  }
+  var LQ = EN ? '&lang=en' : '';
 
   var endpoint = '', boards = [], board = null;
   var version = '', timer = null, inflight = false, failures = 0, firstRender = true, adminOk = null;
@@ -145,12 +189,17 @@
     el.q.textContent = title;
     el.boards.textContent = '';
     boards.forEach(function (b) {
-      var a = document.createElement('a');
-      a.className = 'big'; a.href = '?board=' + encodeURIComponent(b.id); a.textContent = b.question;
+      var a = document.createElement('a'), pr = prompts(b);
+      a.className = 'big'; a.href = '?board=' + encodeURIComponent(b.id) + LQ; a.textContent = pr[0][0];
+      langOf(a, pr[0][1]);
+      if (pr[1]) {
+        var s2 = document.createElement('span'); s2.className = 'sub2'; s2.textContent = pr[1][0]; langOf(s2, pr[1][1]);
+        a.appendChild(s2);
+      }
       el.boards.appendChild(a);
       if (adminKey) {
         var p = document.createElement('a');
-        p.className = 'small'; p.href = '?board=' + encodeURIComponent(b.id) + '&view=projector'; p.textContent = 'מסך הכיתה';
+        p.className = 'small'; p.href = '?board=' + encodeURIComponent(b.id) + '&view=projector' + LQ; p.textContent = 'מסך הכיתה';
         el.boards.appendChild(p);
       }
     });
@@ -235,9 +284,9 @@
     var okTimer = null;
     el.send.addEventListener('click', function () {
       var text = el.t.value.replace(/\r\n?/g, '\n').trim();
-      if (!text) { say(el.status, 'כתבו משהו קודם.', true); return; }
+      if (!text) { say(el.status, STR.writeFirst, true); return; }
       var n = chars(text);
-      if (n > MAX) { say(el.status, 'ארוך מדי: עד 300 תווים (כרגע ' + n + ').', true); return; }
+      if (n > MAX) { say(el.status, STR.tooLong(n), true); return; }
       el.send.disabled = true; say(el.status, '', false);
       request('/posts', { board: board.id, text: text }).then(function (d) {
         el.send.disabled = false;
@@ -245,18 +294,18 @@
           el.t.value = '';
           try { localStorage.removeItem(DKEY); } catch (e) {}
           grow(); count();
-          say(el.status, 'נשלח', false);
+          say(el.status, STR.sent, false);
           clearTimeout(okTimer);
-          okTimer = setTimeout(function () { if (el.status.textContent === 'נשלח') { say(el.status, '', false); } }, 4000);
+          okTimer = setTimeout(function () { if (el.status.textContent === STR.sent) { say(el.status, '', false); } }, 4000);
           version = ''; poll(true);
         } else if (d && d.error === 'too_long') {
-          say(el.status, 'ארוך מדי: עד 300 תווים' + (d.length ? ' (כרגע ' + d.length + ').' : '.'), true);
+          say(el.status, STR.tooLong(d.length), true);
         } else if (d && d.error === 'empty') {
-          say(el.status, 'כתבו משהו קודם.', true);
+          say(el.status, STR.writeFirst, true);
         } else {
-          say(el.status, 'השליחה לא עברה. נסו שוב.', true);
+          say(el.status, STR.sendFail, true);
         }
-      }, function () { el.send.disabled = false; say(el.status, 'השליחה לא עברה. נסו שוב.', true); });
+      }, function () { el.send.disabled = false; say(el.status, STR.sendFail, true); });
     });
   }
 
@@ -286,16 +335,63 @@
     request('/admin', { key: adminKey, action: 'check' }).then(function (d) {
       if (d && d.ok) { adminOk = true; } else { badKey(); }
     }, function () {});
+    // A board marked "purge" in boards.json is deleted for good; any other board is only hidden.
+    var purge = board.purge === true;
+    var A = purge
+      ? { label: 'מחיקת הלוח', confirm: 'למחוק את כל מה שנכתב בלוח הזה? המחיקה סופית.', action: 'purge',
+          ok: 'הלוח נמחק.', fail: 'המחיקה לא עברה. נסו שוב.' }
+      : { label: 'ניקוי הלוח', confirm: 'לנקות את כל הלוח?', action: 'clear',
+          ok: 'הלוח נוקה.', fail: 'הניקוי לא עבר. נסו שוב.' };
+    el.clearBoard.textContent = A.label;
     el.clearBoard.addEventListener('click', function () {
-      if (!window.confirm('לנקות את כל הלוח?')) { return; }
+      if (!window.confirm(A.confirm)) { return; }
       el.clearBoard.disabled = true;
-      request('/admin', { key: adminKey, action: 'clear', board: board.id }).then(function (d) {
+      request('/admin', { key: adminKey, action: A.action, board: board.id }).then(function (d) {
         el.clearBoard.disabled = false;
-        if (d && d.ok) { say(el.adminStatus, 'הלוח נוקה.', false); version = ''; poll(true); }
+        if (d && d.ok) { say(el.adminStatus, A.ok, false); version = ''; poll(true); }
         else if (d && d.error === 'forbidden') { badKey(); }
-        else { say(el.adminStatus, 'הניקוי לא עבר. נסו שוב.', true); }
-      }, function () { el.clearBoard.disabled = false; say(el.adminStatus, 'הניקוי לא עבר. נסו שוב.', true); });
+        else { say(el.adminStatus, A.fail, true); }
+      }, function () { el.clearBoard.disabled = false; say(el.adminStatus, A.fail, true); });
     });
+  }
+
+  function qrSvg(qr) {
+    var NS = 'http://www.w3.org/2000/svg', n = qr.getModuleCount(), m = 4, size = n + 2 * m, d = '';
+    for (var r = 0; r < n; r++) { for (var c = 0; c < n; c++) { if (qr.isDark(r, c)) { d += 'M' + (c + m) + ' ' + (r + m) + 'h1v1h-1z'; } } }
+    var svg = document.createElementNS(NS, 'svg');
+    svg.setAttribute('viewBox', '0 0 ' + size + ' ' + size);
+    svg.setAttribute('shape-rendering', 'crispEdges');
+    svg.setAttribute('aria-hidden', 'true');
+    var bg = document.createElementNS(NS, 'rect');
+    bg.setAttribute('width', String(size)); bg.setAttribute('height', String(size)); bg.setAttribute('fill', '#fff');
+    var path = document.createElementNS(NS, 'path');
+    path.setAttribute('d', d); path.setAttribute('fill', '#000');
+    svg.appendChild(bg); svg.appendChild(path);
+    return svg;
+  }
+  function setupQr() {
+    var s = document.createElement('script');
+    s.src = 'qrcode.min.js';
+    s.onload = function () {
+      try {
+        if (typeof window.qrcode !== 'function') { return; }
+        var qr = window.qrcode(0, 'M');
+        qr.addData(STUDENT_BASE + '?board=' + encodeURIComponent(board.id));
+        qr.make();
+        el.qrbox.appendChild(qrSvg(qr));
+        var over = document.createElement('div'), big = document.createElement('div');
+        over.className = 'qrover'; over.id = 'qrover'; over.hidden = true;
+        big.className = 'qrbig'; big.appendChild(qrSvg(qr)); over.appendChild(big);
+        document.body.appendChild(over);
+        el.qrbox.addEventListener('click', function () { over.hidden = false; });
+        over.addEventListener('click', function () { over.hidden = true; });
+        document.addEventListener('keydown', function (e) { if (e.key === 'Escape') { over.hidden = true; } });
+        el.hdr.classList.add('hasqr');
+        el.qrbox.hidden = false;
+        fit();
+      } catch (e) { /* no QR: the wall still works */ }
+    };
+    document.head.appendChild(s);
   }
 
   fetch('boards.json', { cache: 'no-store' })
@@ -303,17 +399,20 @@
     .then(function (cfg) {
       endpoint = String(cfg.endpoint || '').replace(/\/+$/, '');
       boards = Array.isArray(cfg.boards) ? cfg.boards : [];
-      if (!boardId) { showBoards('הקיר'); return; }
+      if (!boardId) { showBoards(STR.wall); return; }
       board = boards.filter(function (b) { return b.id === boardId; })[0] || null;
-      if (!board) { showBoards('אין לוח בשם הזה'); return; }
-      document.title = board.question + ' · הקיר';
-      el.q.textContent = board.question;
-      if (!endpoint) { el.compose.hidden = false; el.send.disabled = true; say(el.status, 'הקיר עוד לא מחובר.', true); return; }
+      if (!board) { showBoards(STR.noBoard); return; }
+      var pr = prompts(board);
+      document.title = pr[0][0] + ' · ' + STR.wall;
+      el.q.textContent = pr[0][0]; langOf(el.q, pr[0][1]);
+      if (pr[1]) { el.q2.textContent = pr[1][0]; langOf(el.q2, pr[1][1]); el.q2.hidden = false; }
+      if (proj) { setupQr(); }
+      if (!endpoint) { el.compose.hidden = false; el.send.disabled = true; say(el.status, STR.notConnected, true); return; }
       if (!proj) { setupCompose(); el.wallh.hidden = false; }
       if (adminKey) { setupAdmin(); }
       poll(true);
     })
-    .catch(function () { el.q.textContent = 'הדף לא נטען. רעננו את הדף.'; });
+    .catch(function () { el.q.textContent = STR.loadFail; });
 })();
 </script>
 </body>

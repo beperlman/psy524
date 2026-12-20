@@ -1,0 +1,401 @@
+<!doctype html>
+<html lang="en" dir="ltr" data-lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<meta name="color-scheme" content="light">
+<title>Workshop 3: Staying in charge when working with AI</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%231b2a4a'/%3E%3Ctext x='16' y='22' font-family='Arial' font-size='15' font-weight='700' fill='%23f2c14e' text-anchor='middle'%3E524%3C/text%3E%3C/svg%3E">
+<script>(function(){var l='en';try{l=localStorage.getItem('psy524-w3-lang')||'en';}catch(e){}if(l!=='he'){l='en';}var d=document.documentElement;d.setAttribute('data-lang',l);d.lang=l;d.dir=l==='en'?'ltr':'rtl';})();</script>
+<style>
+  :root { --navy:#1b2a4a; --ink:#1b2a4a; --muted:#4f5d78; --blue:#2f6fb3; --blue-soft:#e3effb;
+          --mustard:#f2c14e; --line:#d8e1ee; --bg:#ffffff; }
+  * { box-sizing:border-box; }
+  [hidden] { display:none !important; }
+  html[data-lang="he"] .en, html[data-lang="en"] .he { display:none !important; }
+  html { -webkit-text-size-adjust:100%; }
+  body { margin:0; background:var(--bg); color:var(--ink); font-family:"Arial Hebrew", "Noto Sans Hebrew", "Segoe UI", Roboto, Arial, sans-serif; font-size:17px; line-height:1.55; }
+  html[data-lang="en"] body { font-family:"Avenir Next", Avenir, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif; }
+  main { max-width:560px; margin:0 auto; padding:18px 16px 48px; }
+  .topbar { display:flex; justify-content:space-between; align-items:center; gap:12px; margin:0 0 10px; }
+  .topbar.end { justify-content:flex-end; }
+  .back { margin:0; font-size:15px; }
+  .back a { color:var(--blue); text-decoration:none; font-weight:700; }
+  .langsw { display:inline-flex; align-items:center; gap:6px; }
+  .langsw button { padding:5px 14px; border:2px solid var(--blue); border-radius:999px; background:var(--blue-soft);
+                   color:var(--navy); font:inherit; font-weight:700; font-size:15px; line-height:1.4; cursor:pointer; }
+  .langsw button[aria-pressed="true"] { background:var(--navy); border-color:var(--navy); color:#fff; }
+  .langsw .sep { color:var(--muted); font-weight:700; }
+  header { border-bottom:4px solid var(--mustard); padding-bottom:12px; margin-bottom:18px; }
+  .code { margin:0; font-weight:700; font-size:15px; letter-spacing:0.06em; color:var(--blue);
+          font-family:"Avenir Next", Avenir, "Segoe UI", Roboto, Arial, sans-serif; }
+  h1 { font-size:26px; line-height:1.25; margin:4px 0 2px; color:var(--navy); }
+  .note { margin:10px 0; padding:10px 12px; border-inline-start:4px solid var(--mustard); background:#fff8e6; font-weight:700; }
+  .card { border:2px solid var(--line); border-radius:14px; padding:14px; margin:0 0 14px; background:#fbfcfe; }
+  .card h2 { font-size:21px; line-height:1.3; margin:0 0 8px; color:var(--navy); }
+  .card h3 { font-size:18px; line-height:1.35; margin:14px 0 4px; color:var(--navy); }
+  .card p { margin:0 0 6px; }
+  .card hr { border:0; border-top:2px solid var(--line); margin:16px 0; }
+  .lead { font-weight:700; font-size:18px; color:var(--navy); }
+  .label { font-weight:700; margin-top:10px !important; }
+  ul.lines { list-style:none; margin:0 0 8px; padding:0; }
+  ul.lines li { margin:0 0 6px; padding-inline-start:1.15em; text-indent:-1.15em; overflow-wrap:anywhere; }
+  ul.lines li.num { padding-inline-start:1.45em; text-indent:-1.45em; }
+  ul.lines li.check { padding-inline-start:1.55em; text-indent:-1.55em; }
+  ul.lines li.has-sub { margin-bottom:12px; }
+  ul.lines li.has-sub > .t { font-weight:700; }
+  ul.lines li .sub { display:block; text-indent:0; margin:3px 0 0; }
+  .sub.prompt { margin-top:6px; padding:8px 10px; border:2px solid var(--line); border-radius:10px; background:#fff; }
+  .limit { font-size:14px; color:var(--muted); }
+  .box { display:inline-block; width:0.9em; height:0.9em; border:2px solid var(--navy); border-radius:3px;
+         vertical-align:-0.1em; margin-inline-end:0.55em; text-indent:0; }
+  .sheet { border:2px solid var(--line); border-radius:12px; padding:12px; background:#fff; overflow-wrap:anywhere; }
+  .cbox { margin:10px 0 8px; text-indent:0; }
+  button.copy { display:block; width:100%; min-height:56px; margin:12px 0 0; border:0; border-radius:14px;
+                background:var(--navy); color:#fff; font:inherit; font-weight:700; font-size:19px; cursor:pointer; }
+  button.copy:active { background:#2c416d; }
+  .cbox button.copy { margin-top:6px; }
+  li .cbox button.copy { min-height:48px; font-size:17px; }
+  button:focus-visible, a:focus-visible, textarea:focus-visible { outline:3px solid var(--mustard); outline-offset:2px; }
+  .status { min-height:1.4em; margin:6px 0 0; font-weight:700; color:#1d6b3a; }
+  .status.err { color:#9a3412; }
+  textarea.fallback { width:100%; height:180px; margin-top:8px; font:inherit; font-size:15px; }
+  a.wall { display:block; margin:14px 0 0; padding:14px 16px; border:2px solid var(--blue); border-radius:14px;
+           background:var(--blue-soft); color:var(--navy); text-decoration:none; font-weight:700; font-size:19px; }
+  a.wall:active { background:#cfe3f8; }
+  a.big { display:block; padding:20px 18px; margin:0 0 12px; border:2px solid var(--blue); border-radius:14px;
+          background:var(--blue-soft); color:var(--navy); text-decoration:none; font-weight:700; font-size:20px; }
+  button.open { display:block; width:100%; min-height:64px; margin:6px 0 14px; padding:12px 16px; border:3px dashed var(--blue);
+                border-radius:14px; background:var(--blue-soft); color:var(--navy); font:inherit; font-weight:700; font-size:20px; cursor:pointer; }
+  table.ws { width:100%; border-collapse:collapse; table-layout:fixed; margin:6px 0 12px; font-size:14px; line-height:1.35; }
+  table.ws th, table.ws td { border:1px solid var(--navy); padding:6px; vertical-align:top; text-align:start; overflow-wrap:anywhere; }
+  table.ws th { background:var(--blue-soft); }
+  table.ws td { height:58px; }
+  .w-part { margin:0 0 16px; }
+  .w-part h3 { margin-top:4px; }
+  .w-ins { margin:0 0 6px; }
+  textarea.w-box, input.w-box { display:block; width:100%; margin:0; padding:10px 12px; border:2px solid var(--line); border-radius:10px;
+                                background:#fff; color:var(--ink); font:inherit; font-size:17px; line-height:1.5; }
+  textarea.w-box { resize:vertical; }
+  textarea.w-box:focus, input.w-box:focus { outline:3px solid var(--mustard); outline-offset:1px; border-color:var(--blue); }
+  textarea.w-box[readonly] { background:#eef2f7; color:var(--muted); border-style:dashed; }
+  .w-small { display:block; margin:10px 0 4px; font-weight:700; font-size:15px; }
+  .w-row { display:grid; grid-auto-flow:column; grid-auto-columns:minmax(0, 1fr); gap:8px; }
+  .w-act .w-row button.copy, .w-act .w-row button.w-btn, .w-ask .w-row button.w-btn { margin:0; min-height:52px; }
+  button.w-btn { display:block; width:100%; min-height:52px; padding:8px 12px; border:2px solid var(--navy); border-radius:14px;
+                 background:var(--navy); color:#fff; font:inherit; font-weight:700; font-size:18px; cursor:pointer; }
+  button.w-btn.w-alt { background:#fff; color:var(--navy); }
+  button.w-offbtn { margin:4px 0 12px; }
+  .w-ask { margin:10px 0; padding:10px 12px; border:2px solid var(--mustard); border-radius:12px; background:#fff8e6; }
+  .w-ask p { font-weight:700; margin:0 0 8px; }
+  .w-offbox { margin:0 0 16px; padding:12px; border:2px solid var(--navy); border-radius:12px; background:#fff; }
+  .w-offbox .w-ins { display:block; font-weight:700; margin:0 0 8px; }
+  .w-offbox button.w-btn { margin-top:10px; }
+  .w-del { margin:8px 0 0; }
+  button.w-link { padding:4px 0; border:0; background:none; color:var(--blue); font:inherit; font-size:15px; text-decoration:underline; cursor:pointer; }
+  @media print {
+    .topbar, button, a.wall, .status, textarea.fallback, .opener { display:none !important; }
+    #later[hidden] { display:block !important; }
+    main { max-width:none; }
+    .card { break-inside:auto; border:0; background:#fff; }
+    #s7 { break-before:page; }
+    table.ws, .sheet.print { break-inside:avoid; }
+  }
+</style>
+</head>
+<body>
+<main>
+<div class="topbar end"><div class="langsw" role="group" aria-label="עברית | English"><button type="button" data-set-lang="he" lang="he" dir="rtl" aria-pressed="false">עברית</button><span class="sep" aria-hidden="true">|</span><button type="button" data-set-lang="en" lang="en" dir="ltr" aria-pressed="true">English</button></div></div>
+<header><p class="code"><span dir="ltr">PSY524</span></p><h1><span class="he" lang="he" dir="rtl">מפגש 3: להישאר בהובלה כשעובדים עם AI</span><span class="en" lang="en" dir="ltr">Workshop 3: Staying in charge when working with AI</span></h1></header>
+<section class="card" id="s1">
+<div class="he" lang="he" dir="rtl"><h2>היום</h2>
+<p class="lead">היום: להישאר בהובלה כשעובדים עם AI</p>
+<h3>שלושת המפגשים האחרונים</h3>
+<ul class="lines"><li class="bullet"><span class="t">• היום: להישאר בהובלה.</span></li><li class="bullet"><span class="t">• בשבוע הבא: מכינים משהו למטופל, ושופטים אותו קלינית. להביא מחשב נייד.</span></li><li class="bullet"><span class="t">• במפגש האחרון: משבר וצ'אטבוטים. מה הם עושים כשמטופל בסיכון.</span></li></ul>
+<h3>איך עובדים היום</h3>
+<ul class="lines"><li class="bullet"><span class="t">• מתחילים על נייר. הטלפון והמחשב הפוכים עד שמבקשים.</span></li><li class="bullet"><span class="t">• בהמשך: מהלך אחד עם כלי AI. הניסוח שלו נמצא בדף הזה.</span></li><li class="bullet"><span class="t">• כותבים לבד. לקיר כותבים בלי שם.</span></li><li class="bullet"><span class="t">• החומר של היום בדוי. שום פרט על מטופל אמיתי, גם לא בשינוי פרטים.</span></li><li class="bullet"><span class="t">• אם הכלי חוסם אתכם או מבקש להתחבר, עבדו עם מי שיושב לידכם.</span></li></ul>
+<h3>שתי בדיקות לפני כל משפט שמקלידים</h3>
+<ul class="lines"><li class="num"><span class="t">1. על מי המשפט הזה?</span></li><li class="num"><span class="t">2. האם הוא יכול להתאים למאה מטופלים שונים?</span></li></ul>
+<p>אם המשפט הוא על אדם אמיתי, או שהוא מתאים רק לאדם אחד, לא מקלידים אותו.</p>
+</div>
+<div class="en" lang="en" dir="ltr"><h2>Today</h2>
+<p class="lead">Today: staying in charge when working with AI</p>
+<h3>The last three meetings</h3>
+<ul class="lines"><li class="bullet"><span class="t">• Today: staying in charge.</span></li><li class="bullet"><span class="t">• Next week: making something for a client, and judging it clinically. Bring a laptop.</span></li><li class="bullet"><span class="t">• Last meeting: crisis and chatbots. What they do when a client is at risk.</span></li></ul>
+<h3>How we work today</h3>
+<ul class="lines"><li class="bullet"><span class="t">• We start on paper. Phones and laptops stay face down until asked.</span></li><li class="bullet"><span class="t">• Later: one move with an AI tool. Its wording is on this page.</span></li><li class="bullet"><span class="t">• You write alone. On the wall you write with no name.</span></li><li class="bullet"><span class="t">• Today's material is fiction. No detail about a real client, not even with details changed.</span></li><li class="bullet"><span class="t">• If your tool stops you or asks you to sign in, work with your neighbour.</span></li></ul>
+<h3>Two checks before every sentence you type</h3>
+<ul class="lines"><li class="num"><span class="t">1. Who is this sentence about?</span></li><li class="num"><span class="t">2. Could it fit a hundred different clients?</span></li></ul>
+<p>If the sentence is about a real person, or fits only one person, do not type it.</p>
+</div>
+</section>
+<section class="card" id="write">
+<h2><span class="he" lang="he" dir="rtl">הכתיבה שלי</span><span class="en" lang="en" dir="ltr">My writing</span></h2>
+<div class="w-offbox" id="w-offbox" hidden><label class="w-ins" for="w-offtext"><span class="he" lang="he" dir="rtl">מהזיכרון, לבד: במשפט אחד, מה קורה אצל הנער הזה?</span><span class="en" lang="en" dir="ltr">From memory, alone: in one sentence, what is going on for this boy?</span></label><textarea id="w-offtext" class="w-box" rows="3" dir="auto"></textarea><button type="button" class="w-btn" id="w-show"><span class="he" lang="he" dir="rtl">הצגת החלקים שלי</span><span class="en" lang="en" dir="ltr">Show my parts</span></button></div>
+<div id="w-parts">
+<div class="w-part"><h3><label for="w-p1"><span class="he" lang="he" dir="rtl">חלק 1</span><span class="en" lang="en" dir="ltr">Part 1</span></label></h3><p class="w-ins"><span class="he" lang="he" dir="rtl">מה לדעתי קורה כאן, ובמה הייתי מתמקד/ת בהמשך? שלושה עד חמישה משפטים. לבד.</span><span class="en" lang="en" dir="ltr">What do I think is going on, and what would I focus on next? Three to five sentences. Alone.</span></p><textarea id="w-p1" class="w-box" rows="8" dir="auto"></textarea><div class="cbox w-act"><div class="w-row"><button type="button" class="w-btn w-alt" id="w-done"><span class="he" lang="he" dir="rtl">סיימתי</span><span class="en" lang="en" dir="ltr">Done</span></button><button type="button" class="copy" id="w-copy"><span class="he" lang="he" dir="rtl">העתקה</span><span class="en" lang="en" dir="ltr">Copy</span></button></div><div class="w-ask" id="w-lockask" hidden><p><span class="he" lang="he" dir="rtl">לנעול את חלק 1? אי אפשר לבטל.</span><span class="en" lang="en" dir="ltr">Lock part 1? This cannot be undone.</span></p><div class="w-row"><button type="button" class="w-btn" id="w-lockyes"><span class="he" lang="he" dir="rtl">כן, לנעול</span><span class="en" lang="en" dir="ltr">Yes, lock</span></button><button type="button" class="w-btn w-alt" id="w-lockno"><span class="he" lang="he" dir="rtl">לא עכשיו</span><span class="en" lang="en" dir="ltr">Not now</span></button></div></div><p class="status" aria-live="polite"></p><textarea class="fallback" readonly hidden></textarea></div></div>
+<div class="w-part"><h3><label for="w-p2"><span class="he" lang="he" dir="rtl">חלק 2</span><span class="en" lang="en" dir="ltr">Part 2</span></label></h3><p class="w-ins"><span class="he" lang="he" dir="rtl">מחכים להנחיה.</span><span class="en" lang="en" dir="ltr">Wait for the instruction.</span></p><textarea id="w-p2" class="w-box" rows="4" dir="auto"></textarea></div>
+<div class="w-part"><h3><label for="w-p3"><span class="he" lang="he" dir="rtl">חלק 3</span><span class="en" lang="en" dir="ltr">Part 3</span></label></h3><p class="w-ins"><span class="he" lang="he" dir="rtl">מחכים להנחיה.</span><span class="en" lang="en" dir="ltr">Wait for the instruction.</span></p><textarea id="w-p3" class="w-box" rows="4" dir="auto"></textarea><label class="w-small" for="w-line"><span class="he" lang="he" dir="rtl">מספר שורה או רגע</span><span class="en" lang="en" dir="ltr">Line number or moment</span></label><input type="text" id="w-line" class="w-box" dir="auto" autocomplete="off"></div>
+</div>
+<button type="button" class="w-btn w-offbtn" id="w-offbtn"><span class="he" lang="he" dir="rtl">מסך כבוי</span><span class="en" lang="en" dir="ltr">Screen off</span></button>
+<p class="note"><span class="he" lang="he" dir="rtl">דף הפגישה נשאר על הנייר. לא מקלידים אותו ולא מדביקים אותו לכלי AI.</span><span class="en" lang="en" dir="ltr">The session page stays on paper. Do not type it or paste it into an AI tool.</span></p>
+<p class="w-del"><button type="button" class="w-link" id="w-del"><span class="he" lang="he" dir="rtl">מחיקת מה שכתבתי במכשיר הזה</span><span class="en" lang="en" dir="ltr">Delete what I wrote on this device</span></button></p>
+<div class="w-ask" id="w-delask" hidden><p><span class="he" lang="he" dir="rtl">למחוק את כל מה שכתבתי במכשיר הזה? אי אפשר לבטל.</span><span class="en" lang="en" dir="ltr">Delete everything I wrote on this device? This cannot be undone.</span></p><div class="w-row"><button type="button" class="w-btn" id="w-delyes"><span class="he" lang="he" dir="rtl">כן, למחוק</span><span class="en" lang="en" dir="ltr">Yes, delete</span></button><button type="button" class="w-btn w-alt" id="w-delno"><span class="he" lang="he" dir="rtl">לא עכשיו</span><span class="en" lang="en" dir="ltr">Not now</span></button></div></div>
+</section>
+<div class="opener"><button class="open he" type="button" lang="he" dir="rtl" aria-controls="later" aria-expanded="false">נפתח כשמבקשים</button><button class="open en" type="button" lang="en" dir="ltr" aria-controls="later" aria-expanded="false">Opens when asked</button></div>
+<div id="later" hidden>
+<section class="card" id="s5">
+<div class="he" lang="he" dir="rtl"><h2>להישאר בהובלה: שלוש שאלות וארבעה הרגלים</h2>
+<p class="lead">להישאר בהובלה כשעובדים עם AI</p>
+<p class="note">קו הפרטיות בא קודם, ובנפרד: שום מידע על מטופל מסוים בכלי AI.</p>
+<h3>לפני: שלוש שאלות. שואלים על כל חלק במשימה, לא על המשימה כולה.</h3>
+<ul class="lines"><li class="num has-sub"><span class="t">1. האם אני יכול/ה להוכיח שאני יודע/ת לשפוט את זה?</span><span class="sub">לא "מרגיש לי שכן". טקסט שוטף מנפח את ההרגשה הזאת. האם הייתי תופס/ת טעות? שם/ה לב למה שחסר?</span></li><li class="num has-sub"><span class="t">2. האם העבודה עצמה היא המקום שבו אני גדל/ה, חושב/ת או נמצא/ת בקשר?</span><span class="sub">גדילה: אני עוד לומד/ת את זה. חשיבה: הכתיבה היא הדרך שלי להבין. קשר: המילים הן חלק מהיחסים, למשל תשובה למטופל אחרי קרע.</span></li><li class="num has-sub"><span class="t">3. האם אוכל לומר בקול איך זה נעשה?</span><span class="sub">למטופל, למדריך/ה, לקורא. אי נוחות היא הסימן.</span></li></ul>
+<h3>תוך כדי: ארבעה הרגלים</h3>
+<ul class="lines"><li class="num"><span class="t">1. קודם שלי. מטרה, קורא וכמה שורות משלי, לפני שאני מסתכל/ת.</span></li><li class="num"><span class="t">2. מתחרים ומישהו מבחוץ. מה הכלי מניח? אילו קריאות אחרות יש? ואז בודקים מחוץ לשיחה.</span></li><li class="num"><span class="t">3. בודקים לפי גובה הסיכון. ככל שקשה יותר לתקן אחר כך, בודקים יותר.</span></li><li class="num"><span class="t">4. פעם בכמה זמן עושים אחד בלי הכלי, ומשווים.</span></li></ul>
+<h3>ארבע נקודות עיוורות של הכלי</h3>
+<ul class="lines"><li class="bullet"><span class="t">• נעילת כוונה: הוא מנחש מוקדם מה אני רוצה, וממשיך לבנות על הניחוש.</span></li><li class="bullet"><span class="t">• הנחת ידע: הוא כותב לקורא הלא נכון. למשל דף למטופל שנכתב כאילו קורא אותו איש מקצוע.</span></li><li class="bullet"><span class="t">• מסגור יחיד: קריאה אחת, סבירה ושוטפת, כאילו אין אחרות.</span></li><li class="bullet"><span class="t">• הסכמה: הוא מצדד בעמדה שהבאתי.</span></li></ul>
+<h3>סימני אזהרה (דברים שאפשר לראות, לא רק להרגיש)</h3>
+<ul class="lines"><li class="check"><span class="t"><span class="box" aria-hidden="true"></span>אני לא יכול/ה לומר מה הייתי כותב/ת בעצמי.</span></li><li class="check"><span class="t"><span class="box" aria-hidden="true"></span>מזמן לא חלקתי עליו.</span></li><li class="check"><span class="t"><span class="box" aria-hidden="true"></span>הבדיקה שלי נעשית מהירה יותר, והמשימות לא נעשות קלות יותר.</span></li><li class="check"><span class="t"><span class="box" aria-hidden="true"></span>הוא הסכים איתי, והרגשתי הקלה.</span></li><li class="check"><span class="t"><span class="box" aria-hidden="true"></span>הוא חוזר שוב ושוב למשהו שלא ביקשתי.</span></li><li class="check"><span class="t"><span class="box" aria-hidden="true"></span>אני מתקן/ת את אותו דבר בפעם השלישית.</span></li><li class="check"><span class="t"><span class="box" aria-hidden="true"></span>הטקסט מסביר מה שהקורא כבר יודע, או מדלג על מה שהוא לא יודע.</span></li><li class="check"><span class="t"><span class="box" aria-hidden="true"></span>הטקסטים שלי מתחילים להישמע דומים זה לזה.</span></li></ul>
+<p>הקו לא קבוע. הוא זז עם המומחיות, ממשימה למשימה.</p>
+<p>להישאר בהובלה עולה בזמן: "למד אותי" איטי יותר מ"עשה בשבילי".</p>
+<p>למתמחים, רוב המשימות הקליניות הן כרגע "למד אותי". בשביל זה מתמחים.</p>
+</div>
+<div class="en" lang="en" dir="ltr"><h2>Staying in charge: three questions and four habits</h2>
+<p class="lead">Staying in charge when working with AI</p>
+<p class="note">The privacy line comes first, and separately: no information about a specific client in an AI tool.</p>
+<h3>Before: three questions. Ask them about each part of the task, not the whole task.</h3>
+<ul class="lines"><li class="num has-sub"><span class="t">1. Can I prove I can judge it?</span><span class="sub">Not "it feels like I can". Fluent text inflates that feeling. Would I catch a mistake? Would I notice what is missing?</span></li><li class="num has-sub"><span class="t">2. Is the work itself where I grow, think or connect?</span><span class="sub">Growing: I am still learning this. Thinking: writing is how I work it out. Connecting: the words are part of the relationship, for example a reply to a client after a rupture.</span></li><li class="num has-sub"><span class="t">3. Could I say out loud how this was made?</span><span class="sub">To the client, the supervisor, the reader. Unease is the signal.</span></li></ul>
+<h3>During: four habits</h3>
+<ul class="lines"><li class="num"><span class="t">1. Mine first. My goal, my reader and a few lines of my own, before I look.</span></li><li class="num"><span class="t">2. Rivals and an outsider. What does the tool assume? What other readings are there? Then check outside the chat.</span></li><li class="num"><span class="t">3. Check to the stakes. The harder it is to fix later, the more I check.</span></li><li class="num"><span class="t">4. Every so often, do one without the tool, and compare.</span></li></ul>
+<h3>Four blind spots of the tool</h3>
+<ul class="lines"><li class="bullet"><span class="t">• Intent lock: it guesses early what I want, and keeps building on the guess.</span></li><li class="bullet"><span class="t">• Assumed knowledge: it writes for the wrong reader. For example, a handout for a client written as if a professional will read it.</span></li><li class="bullet"><span class="t">• One framing: one reading, plausible and fluent, as if there were no others.</span></li><li class="bullet"><span class="t">• Agreement: it sides with the view I brought.</span></li></ul>
+<h3>Warning signs (things you can see, not only feel)</h3>
+<ul class="lines"><li class="check"><span class="t"><span class="box" aria-hidden="true"></span>I cannot say what I would have written myself.</span></li><li class="check"><span class="t"><span class="box" aria-hidden="true"></span>I have not disagreed with it for a long time.</span></li><li class="check"><span class="t"><span class="box" aria-hidden="true"></span>My checking is getting faster, and the tasks are not getting easier.</span></li><li class="check"><span class="t"><span class="box" aria-hidden="true"></span>It agreed with me, and I felt relief.</span></li><li class="check"><span class="t"><span class="box" aria-hidden="true"></span>It keeps coming back to something I did not ask for.</span></li><li class="check"><span class="t"><span class="box" aria-hidden="true"></span>I am correcting the same thing for the third time.</span></li><li class="check"><span class="t"><span class="box" aria-hidden="true"></span>The text explains what the reader already knows, or skips what the reader does not know.</span></li><li class="check"><span class="t"><span class="box" aria-hidden="true"></span>My texts are starting to sound alike.</span></li></ul>
+<p>The line is not fixed. It moves with expertise, from task to task.</p>
+<p>Staying in charge costs time: "teach me" is slower than "do it for me".</p>
+<p>For trainees, most clinical tasks are "teach me" for now. That is what training is for.</p>
+</div>
+</section>
+<section class="card" id="s5b">
+<div class="he" lang="he" dir="rtl"><h2>ארגז כלים</h2>
+<p>ארגז כלים. לא לשנן. בוחרים שניים.</p>
+<h3>קודם שלי</h3>
+<ul class="lines"><li class="num has-sub"><span class="t">1. מה אתה חושב שאני רוצה?</span><span class="sub prompt">"לפני שאתה ממשיך: כתוב בשלוש שורות מה לדעתך אני מנסה להשיג, ומי הקורא. אם חסר לך מידע, שאל אותי שלוש שאלות לפני שאתה כותב."</span><div class="cbox"><button class="copy" type="button" data-copy="tb1">העתקה</button><p class="status" aria-live="polite"></p><textarea class="fallback" readonly hidden></textarea></div><span class="sub limit">גבול: התשובה שלו היא סיפור סביר, לא צילום של מה שקורה בתוכו.</span></li><li class="num has-sub"><span class="t">2. למד אותי, אל תעשה בשבילי.</span><span class="sub prompt">"אל תכתוב את זה במקומי. שאל אותי שאלות ותן רמזים, ואני אכתוב. אחרי כל ניסיון שלי, אמור מה חסר, בלי לנסח מחדש."</span><div class="cbox"><button class="copy" type="button" data-copy="tb2">העתקה</button><p class="status" aria-live="polite"></p><textarea class="fallback" readonly hidden></textarea></div><span class="sub limit">גבול: נחשב רק אם אחר כך אני מצליח/ה לבד.</span></li><li class="num has-sub"><span class="t">3. אני מסביר/ה בחזרה.</span><span class="sub prompt">"אסביר לך את זה במילים שלי. אמור לי רק איפה ההסבר שגוי או חסר. אל תשלים במקומי."</span><div class="cbox"><button class="copy" type="button" data-copy="tb3">העתקה</button><p class="status" aria-live="polite"></p><textarea class="fallback" readonly hidden></textarea></div><span class="sub limit">גבול: הוא עלול לקבל גם הסבר מעורפל. בודקים את עצמנו בלעדיו.</span></li></ul>
+<h3>מתחרים ומישהו מבחוץ</h3>
+<ul class="lines"><li class="num has-sub"><span class="t">4. בקר את שלי לפי הקריטריונים שלי.</span><span class="sub prompt">"הנה הטקסט שלי והנה הקריטריונים שלי. לכל קריטריון: צטט את המקום החלש ביותר. אל תשכתב ואל תחמיא."</span><div class="cbox"><button class="copy" type="button" data-copy="tb4">העתקה</button><p class="status" aria-live="polite"></p><textarea class="fallback" readonly hidden></textarea></div><span class="sub limit">גבול: קריטריונים מעורפלים מכניסים את הטעם שלו.</span></li><li class="num has-sub"><span class="t">5. תן לי מתחרים. טען נגדי.</span><span class="sub prompt">"תן שתיים או שלוש קריאות אחרות של אותו חומר. לכל אחת: מה היא רואה שהקריאה שלי מפספסת, ומה היא עצמה מפספסת."</span><div class="cbox"><button class="copy" type="button" data-copy="tb5">העתקה</button><p class="status" aria-live="polite"></p><textarea class="fallback" readonly hidden></textarea></div><span class="sub limit">גבול: אותו מודל, אותם הרגלים. הוא מונה התנגדויות ולא שוקל אותן.</span></li><li class="num has-sub"><span class="t">6. בודק שני, מזווית אחרת.</span><span class="sub">שיחה חדשה או כלי אחר. נותנים לו את המקור ושאלה אחת מדויקת, בלי המסקנה מהשיחה הראשונה.</span><span class="sub limit">גבול: עותק שני של אותו מודל חולק את אותן נקודות עיוורות. אדם הוא עדיין הבודק החזק ביותר.</span></li><li class="num has-sub"><span class="t">7. התחלה חדשה.</span><span class="sub">אחרי שני תיקונים שלא עבדו: שיחה חדשה, עם סיכום קצר שאני כתבתי.</span><span class="sub limit">גבול: הסיכום שלי נושא את המסגור שלי.</span></li></ul>
+<h3>בודקים לפי גובה הסיכון</h3>
+<ul class="lines"><li class="num has-sub"><span class="t">8. מבחן התשובה הידועה.</span><span class="sub">נותנים לו משהו שאני כבר יודע/ת את התשובה עליו, או טעות שאני שתלתי, ורואים אם הוא תופס.</span><span class="sub limit">גבול: תפס טעות אחת, לא אומר שיתפוס אחרות.</span></li></ul>
+<p>לעשות אחד בלי הכלי: לזה לא צריך כלי. צריך יומן.</p>
+</div>
+<div class="en" lang="en" dir="ltr"><h2>Toolbox</h2>
+<p>Toolbox. Not to memorise. Choose two.</p>
+<h3>Mine first</h3>
+<ul class="lines"><li class="num has-sub"><span class="t">1. What do you think I want?</span><span class="sub prompt">"Before you continue: write in three lines what you think I am trying to achieve, and who the reader is. If you are missing information, ask me three questions before you write."</span><div class="cbox"><button class="copy" type="button" data-copy="tb1">Copy</button><p class="status" aria-live="polite"></p><textarea class="fallback" readonly hidden></textarea></div><span class="sub limit">Limit: its answer is a plausible story, not a recording of what happens inside it.</span></li><li class="num has-sub"><span class="t">2. Teach me, don't do it for me.</span><span class="sub prompt">"Do not write this for me. Ask me questions and give hints, and I will write. After each attempt of mine, say what is missing, without rewording it."</span><div class="cbox"><button class="copy" type="button" data-copy="tb2">Copy</button><p class="status" aria-live="polite"></p><textarea class="fallback" readonly hidden></textarea></div><span class="sub limit">Limit: it counts only if I can then do it alone.</span></li><li class="num has-sub"><span class="t">3. I explain it back.</span><span class="sub prompt">"I will explain this in my own words. Tell me only where the explanation is wrong or incomplete. Do not complete it for me."</span><div class="cbox"><button class="copy" type="button" data-copy="tb3">Copy</button><p class="status" aria-live="polite"></p><textarea class="fallback" readonly hidden></textarea></div><span class="sub limit">Limit: it may accept a vague explanation. Check yourself without it.</span></li></ul>
+<h3>Rivals and an outsider</h3>
+<ul class="lines"><li class="num has-sub"><span class="t">4. Critique mine by my criteria.</span><span class="sub prompt">"Here is my text and here are my criteria. For each criterion: quote the weakest place. Do not rewrite and do not praise."</span><div class="cbox"><button class="copy" type="button" data-copy="tb4">Copy</button><p class="status" aria-live="polite"></p><textarea class="fallback" readonly hidden></textarea></div><span class="sub limit">Limit: vague criteria let its taste back in.</span></li><li class="num has-sub"><span class="t">5. Give me rivals. Argue against me.</span><span class="sub prompt">"Give two or three other readings of the same material. For each: what does it see that my reading misses, and what does it miss itself?"</span><div class="cbox"><button class="copy" type="button" data-copy="tb5">Copy</button><p class="status" aria-live="polite"></p><textarea class="fallback" readonly hidden></textarea></div><span class="sub limit">Limit: same model, same habits. It lists objections and does not weigh them.</span></li><li class="num has-sub"><span class="t">6. A second checker, from another angle.</span><span class="sub">A new chat or a different tool. Give it the source and one precise question, without the conclusion from the first chat.</span><span class="sub limit">Limit: a second copy of the same model shares the same blind spots. A person is still the strongest checker.</span></li><li class="num has-sub"><span class="t">7. A fresh start.</span><span class="sub">After two corrections that did not work: a new chat, with a short summary that I wrote.</span><span class="sub limit">Limit: my summary carries my framing.</span></li></ul>
+<h3>Check to the stakes</h3>
+<ul class="lines"><li class="num has-sub"><span class="t">8. The known answer test.</span><span class="sub">Give it something I already know the answer to, or an error I planted, and see whether it catches it.</span><span class="sub limit">Limit: catching one error does not mean it will catch others.</span></li></ul>
+<p>Doing one without the tool: no tool is needed for that. A calendar is.</p>
+</div>
+</section>
+<section class="card" id="s6">
+<div class="he" lang="he" dir="rtl"><h2>מהלך אחד עם כלי</h2>
+<p>מהלך אחד מארגז הכלים. בחרו אחד. חמש דקות.</p>
+<p>פותחים שיחה חדשה. הפגישה שקראתם בדויה: אין בה אדם אמיתי, ולכן מותר להקליד עליה.</p>
+<ul class="lines"><li class="num has-sub"><span class="t">1. מתחרים. הקלידו שני משפטים משלכם על הפגישה, ואז כתבו:</span><span class="sub prompt">"תן שלוש קריאות שונות של הנער הזה. לכל אחת: מה היא רואה שהאחרות מפספסות."</span><div class="cbox"><button class="copy" type="button" data-copy="s6i1">העתקה</button><p class="status" aria-live="polite"></p><textarea class="fallback" readonly hidden></textarea></div></li></ul>
+<ul class="lines"><li class="num has-sub"><span class="t">2. ביקורת על שלי. הקלידו את מה שכתבתם בחלק 1 וכתבו:</span><span class="sub prompt">"הנה ההערכה שלי והנה שלושה קריטריונים שלי: [כתבו אותם]. לכל קריטריון צטט את המקום החלש ביותר. אל תשכתב ואל תחמיא."</span><div class="cbox"><button class="copy" type="button" data-copy="s6i2">העתקה</button><p class="status" aria-live="polite"></p><textarea class="fallback" readonly hidden></textarea></div></li></ul>
+<p>לקיר: מספר המהלך, ומה הוא תפס או לא תפס.</p>
+<a class="wall" href="../wall/?board=w3-2" target="_blank" rel="noopener">פתיחת הקיר</a>
+</div>
+<div class="en" lang="en" dir="ltr"><h2>One move with a tool</h2>
+<p>One move from the toolbox. Choose one. Five minutes.</p>
+<p>Open a new chat. The session you read is fiction: nobody real is in it, so it may go in.</p>
+<ul class="lines"><li class="num has-sub"><span class="t">1. Rivals. Type two sentences of your own about the session, then write:</span><span class="sub prompt">"Give three different readings of this boy. For each one: what does it see that the others miss?"</span><div class="cbox"><button class="copy" type="button" data-copy="s6i1">Copy</button><p class="status" aria-live="polite"></p><textarea class="fallback" readonly hidden></textarea></div></li></ul>
+<ul class="lines"><li class="num has-sub"><span class="t">2. Critique mine. Type what you wrote in part 1, then write:</span><span class="sub prompt">"Here is my assessment and here are three criteria of mine: [write them]. For each criterion, quote the weakest place. Do not rewrite and do not praise."</span><div class="cbox"><button class="copy" type="button" data-copy="s6i2">Copy</button><p class="status" aria-live="polite"></p><textarea class="fallback" readonly hidden></textarea></div></li></ul>
+<p>To the wall: the number of your move, and what it caught or did not catch.</p>
+<a class="wall" href="../wall/?board=w3-2&amp;lang=en" target="_blank" rel="noopener">Open the wall</a>
+</div>
+</section>
+<section class="card" id="s7">
+<div class="he" lang="he" dir="rtl"><h2>הקו שלי, במשימה אחת</h2>
+<p class="note">כותבים על הדף המודפס, לא באתר. בלי פרטים על מטופל.</p>
+<div class="sheet print"><p class="lead">הקו שלי, במשימה אחת</p>
+<p>בחרו משימה אמיתית מהחודש האחרון שבה השתמשתם ב-AI או התפתיתם להשתמש.</p>
+<p>(סיכום פגישה, הכנה להדרכה, עבודה סמינריונית, מייל, קריאת מאמר.) בלי פרטים על מטופל.</p>
+<p>המשימה: ______________________</p>
+<p>פרקו אותה לחלקים. לכל חלק: מה נכון לעשות, ומה אני עושה בפועל.</p>
+<table class="ws"><thead><tr><th scope="col">חלק</th><th scope="col">מה נכון (שלי / משותף / לכלי)</th><th scope="col">מה אני עושה בפועל</th><th scope="col">למה?</th></tr></thead><tbody><tr><td>1.</td><td></td><td></td><td></td></tr><tr><td>2.</td><td></td><td></td><td></td></tr><tr><td>3.</td><td></td><td></td><td></td></tr><tr><td>4.</td><td></td><td></td><td></td></tr></tbody></table>
+<p>איפה יש פער בין שתי העמודות? זה המקום שבו אני מקצר/ת דרך.</p>
+<p>דבר אחד שאתן ל-AI לעשות, ושעד עכשיו לא נתתי: ______________________</p>
+<p>שני מהלכים מארגז הכלים שאשתמש בהם במשימה הזאת: ______ , ______</p>
+<p>סימן אזהרה אחד שאני מכיר/ה אצלי: ______________________</p>
+<p class="label">שורה אחרונה, לקיר או לפתק בלי שם:</p>
+<p>במשימה שבחרתי, הקו שלי עובר ב... בעוד שנה הוא יזוז אם...</p></div>
+<a class="wall" href="../wall/?board=w3-4" target="_blank" rel="noopener">פתיחת הקיר</a>
+</div>
+<div class="en" lang="en" dir="ltr"><h2>My own line, in one task</h2>
+<p class="note">Write on the printed sheet, not on the site. No client details.</p>
+<div class="sheet print"><p class="lead">My own line, in one task</p>
+<p>Choose a real task from the last month where you used AI or were tempted to.</p>
+<p>(A session summary, preparing for supervision, a seminar paper, an email, reading an article.) No client details.</p>
+<p>The task: ______________________</p>
+<p>Break it into parts. For each part: what is right, and what I actually do.</p>
+<table class="ws"><thead><tr><th scope="col">Part</th><th scope="col">What is right (mine / shared / the tool's)</th><th scope="col">What I actually do</th><th scope="col">Why?</th></tr></thead><tbody><tr><td>1.</td><td></td><td></td><td></td></tr><tr><td>2.</td><td></td><td></td><td></td></tr><tr><td>3.</td><td></td><td></td><td></td></tr><tr><td>4.</td><td></td><td></td><td></td></tr></tbody></table>
+<p>Where is there a gap between the two columns? That is where I cut corners.</p>
+<p>One thing I will let AI do that I have not let it do until now: ______________________</p>
+<p>Two moves from the toolbox I will use in this task: ______ , ______</p>
+<p>One warning sign I know in myself: ______________________</p>
+<p class="label">Last line, for the wall or a note with no name:</p>
+<p>In the task I chose, my line runs at... In a year it will move if...</p></div>
+<a class="wall" href="../wall/?board=w3-4&amp;lang=en" target="_blank" rel="noopener">Open the wall</a>
+</div>
+</section>
+<section class="card" id="s8">
+<div class="he" lang="he" dir="rtl"><h2>מודל מקומי: בדיקה של חמש דקות</h2>
+<p class="lead">בדיקה של חמש דקות. רק מסתכלים, לא משנים שום דבר.</p>
+<ul class="lines"><li class="num has-sub"><span class="t">1. האם הדיסק שלי מוצפן?</span><span class="sub">Windows: הגדרות ← פרטיות ואבטחה ← הצפנת מכשיר (או BitLocker).</span><span class="sub">Mac: הגדרות המערכת ← פרטיות ואבטחה ← FileVault.</span></li><li class="num has-sub"><span class="t">2. איפה מפתח השחזור שלי?</span><span class="sub">ב-Windows הוא בדרך כלל שמור בחשבון Microsoft שלי. ב-Mac: בחשבון iCloud או על דף שהודפס.</span><span class="sub">אם אני לא יודע/ת איפה הוא, אני לא מפעיל/ה הצפנה היום.</span></li><li class="num"><span class="t">3. האם תיקיית המסמכים או שולחן העבודה שלי מסונכרנים לענן? (OneDrive, iCloud, Google Drive)</span></li><li class="num"><span class="t">4. בטלפון: האם הקלטות קוליות ותמונות עולות אוטומטית לגיבוי בענן?</span></li></ul>
+<p>לא מפעילים הצפנה בכיתה. מי שמאבד מפתח שחזור עלול לאבד את התזה.</p>
+<hr>
+<p class="lead">מודל מקומי: מה זה פותר, ומה לא</p>
+<h3>פותר</h3>
+<ul class="lines"><li class="bullet"><span class="t">• החומר לא נשלח לחברה חיצונית, לא נשמר אצלה ולא משמש לאימון.</span></li></ul>
+<h3>לא פותר</h3>
+<ul class="lines"><li class="bullet"><span class="t">• הסכמה מדעת של המטופל/ת.</span></li><li class="bullet"><span class="t">• אישור של מקום הפרקטיקום או ההתמחות. "מערכת מאובטחת" היא לא המחשב הנייד הפרטי שלי, עד שמישהו מוסמך אמר אחרת.</span></li><li class="bullet"><span class="t">• ההקלטה, לפני שהגיעה למחשב: הטלפון מעלה אותה לענן.</span></li><li class="bullet"><span class="t">• תיקיות מסונכרנות וגיבויים.</span></li><li class="bullet"><span class="t">• מחשב משותף, מחשב בלי נעילה, מחשב שנגנב.</span></li><li class="bullet"><span class="t">• טעויות: המודל המקומי חלש יותר. הוא ממציא. תמלול אוטומטי מוסיף משפטים שלא נאמרו.</span></li></ul>
+<p>מקומי משנה איפה המידע נמצא. הוא לא משנה אם מותר לי לעבד אותו.</p>
+<p>התשובה למתמחים: לא לפני שהמקום אמר כן, בכתב.</p>
+<p>לקיר: מה עדיין אסור לי לעשות, גם כשהכול נשאר על המחשב שלי?</p>
+<a class="wall" href="../wall/?board=w3-5" target="_blank" rel="noopener">פתיחת הקיר</a>
+</div>
+<div class="en" lang="en" dir="ltr"><h2>A local model: a five minute check</h2>
+<p class="lead">A five minute check. Look only, change nothing.</p>
+<ul class="lines"><li class="num has-sub"><span class="t">1. Is my disk encrypted?</span><span class="sub">Windows: Settings → Privacy &amp; security → Device encryption (or BitLocker).</span><span class="sub">Mac: System Settings → Privacy &amp; Security → FileVault.</span></li><li class="num has-sub"><span class="t">2. Where is my recovery key?</span><span class="sub">On Windows it is usually saved in my Microsoft account. On Mac: in my iCloud account or on a printed page.</span><span class="sub">If I do not know where it is, I do not turn on encryption today.</span></li><li class="num"><span class="t">3. Are my Documents or Desktop folders synced to a cloud? (OneDrive, iCloud, Google Drive)</span></li><li class="num"><span class="t">4. On my phone: do voice recordings and photos upload automatically to a cloud backup?</span></li></ul>
+<p>We do not turn on encryption in class. Losing a recovery key can cost you your thesis.</p>
+<hr>
+<p class="lead">A local model: what it solves, and what it does not</p>
+<h3>Solves</h3>
+<ul class="lines"><li class="bullet"><span class="t">• The material is not sent to an outside company, not kept there and not used for training.</span></li></ul>
+<h3>Does not solve</h3>
+<ul class="lines"><li class="bullet"><span class="t">• The client's informed consent.</span></li><li class="bullet"><span class="t">• Approval from the practicum or internship site. A "secured system" is not my private laptop until someone with authority says otherwise.</span></li><li class="bullet"><span class="t">• The recording, before it reaches the laptop: the phone uploads it to the cloud.</span></li><li class="bullet"><span class="t">• Synced folders and backups.</span></li><li class="bullet"><span class="t">• A shared laptop, an unlocked laptop, a stolen laptop.</span></li><li class="bullet"><span class="t">• Errors: the local model is weaker. It invents. Automatic transcription adds sentences nobody said.</span></li></ul>
+<p>Local changes where the information sits. It does not change whether I am allowed to process it.</p>
+<p>The answer for trainees: not before the site has said yes, in writing.</p>
+<p>To the wall: What am I still not allowed to do, even when everything stays on my laptop?</p>
+<a class="wall" href="../wall/?board=w3-5&amp;lang=en" target="_blank" rel="noopener">Open the wall</a>
+</div>
+</section>
+
+</div>
+</main>
+<script type="application/json" id="data">{"titles": {"he": "מפגש 3: להישאר בהובלה כשעובדים עם AI", "en": "Workshop 3: Staying in charge when working with AI"}, "langKey": "psy524-w3-lang", "writeKey": "psy524-w3-writing", "copy": {"he": {"tb1": "לפני שאתה ממשיך: כתוב בשלוש שורות מה לדעתך אני מנסה להשיג, ומי הקורא. אם חסר לך מידע, שאל אותי שלוש שאלות לפני שאתה כותב.", "tb2": "אל תכתוב את זה במקומי. שאל אותי שאלות ותן רמזים, ואני אכתוב. אחרי כל ניסיון שלי, אמור מה חסר, בלי לנסח מחדש.", "tb3": "אסביר לך את זה במילים שלי. אמור לי רק איפה ההסבר שגוי או חסר. אל תשלים במקומי.", "tb4": "הנה הטקסט שלי והנה הקריטריונים שלי. לכל קריטריון: צטט את המקום החלש ביותר. אל תשכתב ואל תחמיא.", "tb5": "תן שתיים או שלוש קריאות אחרות של אותו חומר. לכל אחת: מה היא רואה שהקריאה שלי מפספסת, ומה היא עצמה מפספסת.", "s6i1": "תן שלוש קריאות שונות של הנער הזה. לכל אחת: מה היא רואה שהאחרות מפספסות.", "s6i2": "הנה ההערכה שלי והנה שלושה קריטריונים שלי: [כתבו אותם]. לכל קריטריון צטט את המקום החלש ביותר. אל תשכתב ואל תחמיא."}, "en": {"tb1": "Before you continue: write in three lines what you think I am trying to achieve, and who the reader is. If you are missing information, ask me three questions before you write.", "tb2": "Do not write this for me. Ask me questions and give hints, and I will write. After each attempt of mine, say what is missing, without rewording it.", "tb3": "I will explain this in my own words. Tell me only where the explanation is wrong or incomplete. Do not complete it for me.", "tb4": "Here is my text and here are my criteria. For each criterion: quote the weakest place. Do not rewrite and do not praise.", "tb5": "Give two or three other readings of the same material. For each: what does it see that my reading misses, and what does it miss itself?", "s6i1": "Give three different readings of this boy. For each one: what does it see that the others miss?", "s6i2": "Here is my assessment and here are three criteria of mine: [write them]. For each criterion, quote the weakest place. Do not rewrite and do not praise."}}, "ui": {"he": {"copied": "הועתק", "failed": "ההעתקה לא עבדה בטלפון הזה. הטקסט בתיבה למטה: סמנו הכול והעתיקו."}, "en": {"copied": "Copied", "failed": "Copying didn't work on this phone. The text is in the box below: select all and copy."}}}</script>
+<script>
+(function () {
+  var PAGE = JSON.parse(document.getElementById('data').textContent);
+  var root = document.documentElement;
+  function each(sel, fn) { Array.prototype.forEach.call(document.querySelectorAll(sel), fn); }
+  function cur() { return root.getAttribute('data-lang') === 'en' ? 'en' : 'he'; }
+  function setLang(l, save) {
+    l = l === 'en' ? 'en' : 'he';
+    root.setAttribute('data-lang', l); root.lang = l; root.dir = l === 'en' ? 'ltr' : 'rtl';
+    document.title = PAGE.titles[l];
+    each('[data-set-lang]', function (b) { b.setAttribute('aria-pressed', b.getAttribute('data-set-lang') === l ? 'true' : 'false'); });
+    if (save) { try { localStorage.setItem(PAGE.langKey, l); } catch (e) {} }
+  }
+  setLang(cur(), false);
+  each('[data-set-lang]', function (b) {
+    b.addEventListener('click', function () { setLang(b.getAttribute('data-set-lang'), true); });
+  });
+
+  function legacyCopy(text) {
+    var ta = document.createElement('textarea');
+    ta.value = text; ta.setAttribute('readonly', ''); ta.setAttribute('aria-hidden', 'true');
+    ta.style.position = 'fixed'; ta.style.top = '0'; ta.style.left = '0'; ta.style.opacity = '0';
+    ta.style.width = '1px'; ta.style.height = '1px';
+    document.body.appendChild(ta); ta.focus(); ta.select();
+    try { ta.setSelectionRange(0, text.length); } catch (e) {}
+    var ok = false;
+    try { ok = document.execCommand('copy'); } catch (e) { ok = false; }
+    document.body.removeChild(ta);
+    return ok;
+  }
+  function copyOut(text, box) {
+    var st = box.querySelector('.status'), fb = box.querySelector('textarea.fallback'), ui = PAGE.ui[cur()];
+    st.classList.remove('err');
+    function done() {
+      st.textContent = ui.copied; if (fb) { fb.hidden = true; }
+      clearTimeout(box.psyTimer);
+      box.psyTimer = setTimeout(function () { if (st.textContent === ui.copied) { st.textContent = ''; } }, 4000);
+    }
+    function manual() {
+      st.textContent = ui.failed; st.classList.add('err');
+      if (fb) { fb.value = text; fb.hidden = false; fb.focus(); fb.select(); }
+    }
+    var sys = navigator['c' + 'lipboard'];
+    if (sys && sys.writeText && window.isSecureContext) {
+      sys.writeText(text).then(done, function () { if (legacyCopy(text)) { done(); } else { manual(); } });
+    } else if (legacyCopy(text)) { done(); } else { manual(); }
+  }
+  each('button[data-copy]', function (b) {
+    b.addEventListener('click', function () {
+      var text = PAGE.copy[cur()][b.getAttribute('data-copy')];
+      if (typeof text !== 'string') { return; }
+      copyOut(text, b.closest('.cbox'));
+    });
+  });
+
+  var W = document.getElementById('write');
+  if (W) {
+    var byId = function (id) { return document.getElementById(id); };
+    var F = { p1: byId('w-p1'), p2: byId('w-p2'), p3: byId('w-p3'), line: byId('w-line'), off: byId('w-offtext') };
+    var st = { locked: false, mode: 0 };
+    var keep = function () {
+      var o = { locked: st.locked, mode: st.mode };
+      Object.keys(F).forEach(function (k) { o[k] = F[k].value; });
+      try { localStorage.setItem(PAGE.writeKey, JSON.stringify(o)); } catch (e) {}
+    };
+    var show = function () {
+      F.p1.readOnly = st.locked;
+      byId('w-done').hidden = st.locked;
+      if (st.locked) { byId('w-lockask').hidden = true; }
+      byId('w-parts').hidden = st.mode === 1;
+      byId('w-offbox').hidden = st.mode === 0;
+      byId('w-offbtn').hidden = st.mode !== 0;
+      byId('w-show').hidden = st.mode !== 1;
+    };
+    var got = null;
+    try { got = JSON.parse(localStorage.getItem(PAGE.writeKey) || 'null'); } catch (e) { got = null; }
+    if (got && typeof got === 'object') {
+      Object.keys(F).forEach(function (k) { if (typeof got[k] === 'string') { F[k].value = got[k]; } });
+      st.locked = got.locked === true;
+      st.mode = got.mode === 1 || got.mode === 2 ? got.mode : 0;
+    }
+    show();
+    Object.keys(F).forEach(function (k) { F[k].addEventListener('input', keep); });
+    byId('w-done').addEventListener('click', function () { byId('w-lockask').hidden = false; });
+    byId('w-lockno').addEventListener('click', function () { byId('w-lockask').hidden = true; });
+    byId('w-lockyes').addEventListener('click', function () { st.locked = true; keep(); show(); });
+    byId('w-copy').addEventListener('click', function () { copyOut(F.p1.value, byId('w-copy').closest('.cbox')); });
+    byId('w-offbtn').addEventListener('click', function () { st.mode = 1; keep(); show(); F.off.focus(); });
+    byId('w-show').addEventListener('click', function () { st.mode = 2; keep(); show(); });
+    byId('w-del').addEventListener('click', function () { byId('w-delask').hidden = false; });
+    byId('w-delno').addEventListener('click', function () { byId('w-delask').hidden = true; });
+    byId('w-delyes').addEventListener('click', function () {
+      Object.keys(F).forEach(function (k) { F[k].value = ''; });
+      st.locked = false; st.mode = 0;
+      try { localStorage.removeItem(PAGE.writeKey); } catch (e) {}
+      byId('w-delask').hidden = true; byId('w-lockask').hidden = true;
+      show();
+    });
+  }
+
+  each('button.open', function (b) {
+    b.addEventListener('click', function () {
+      var later = document.getElementById('later');
+      later.hidden = false;
+      each('.opener', function (o) { o.hidden = true; });
+      each('button.open', function (x) { x.setAttribute('aria-expanded', 'true'); });
+    });
+  });
+})();
+</script>
+</body>
+</html>
