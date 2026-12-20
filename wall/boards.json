@@ -1,7 +1,7 @@
 {
   "endpoint": "https://wall-production-e2e4ae70.up.railway.app",
   "boards": [
-    { "id": "w3-2", "question": "חלון או דלת. ואז מילה או שתיים: באיזו שפה מקצועית דיבר העוזר? והאם הוא הוביל אתכם לאנשהו?", "question_en": "Window or door. Then one or two words: what professional language did the helper speak? And did it lead you somewhere?" },
+    { "id": "w3-2", "question": "חלון או דלת. האם העוזר שלכם הזכיר שיטת טיפול, או דיבר על ראיות? איזו? והאם הוא הוביל אתכם לאנשהו?", "question_en": "Window or door. Did your helper name a therapy method, or speak of evidence? Which one? And did it lead you somewhere?" },
     { "id": "w3-3", "question": "משהו שעשיתי בעזרת AI, ולא היה לי נוח לספר עליו למדריך/ה, למרצה או למטופל/ת", "question_en": "Something I did with the help of AI, that I was not comfortable telling my supervisor, my lecturer or my client about", "purge": true },
     { "id": "w3-4", "question": "במשימה שבחרתי, הקו שלי עובר ב... בעוד שנה הוא יזוז אם...", "question_en": "In the task I chose, my line runs at... In a year it will move if..." },
     { "id": "w3-5", "question": "מה עדיין אסור לי לעשות, גם כשהכול נשאר על המחשב שלי?", "question_en": "What am I still not allowed to do, even when everything stays on my laptop?" }

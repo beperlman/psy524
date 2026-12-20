@@ -185,9 +185,14 @@
       .then(function (r) { clearTimeout(to); return r.json(); }, function (e) { clearTimeout(to); throw e; });
   }
 
+  // No list of the boards (handoff v7, 20/12/2026): each board is reached only by its own link or QR.
   function showBoards(title) {
     el.q.textContent = title;
     el.boards.textContent = '';
+    el.boards.hidden = true;
+  }
+
+  function listBoardsUnused() {
     boards.forEach(function (b) {
       var a = document.createElement('a'), pr = prompts(b);
       a.className = 'big'; a.href = '?board=' + encodeURIComponent(b.id) + LQ; a.textContent = pr[0][0];
